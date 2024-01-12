@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+    <title>{{title}}</title>
+
+    <!-- For DC properties -->
+    <meta name="dc.language" content="VI"/>
+    <meta name="dc.source" content="{{dc_source}}"/>
+    <meta name="dc.creator" content="{{dc_creator}}"/>
+    <meta name="distribution" content="Global"/>
+
+    <!-- For GEO properties -->
+    <meta name="geo.placename" content="Vietnamese"/>
+    <meta name="geo.region" content="Vietnamese"/>
+
+    <!-- For indentify properties -->
+    <meta name="title" content="{{title}}"/>
+    <meta name="description" content="{{description}}"/>
+    <meta name="keywords" content="{{keyword}}"/>
+    <meta name="news_keywords" content="{{keyword}}"/>
+    <meta name="author" content="{{author}}"/>
+
+    <!-- For search machine properties -->
+    <meta name="robots" content="index, follow"/>
+    <meta name='revisit-after' content='1 days'/>
+
+    <!-- For social properties -->
+    <meta property="og:locale" content="vi_VN"/>
+    <meta property="og:site_name" content="{{og_sitename}}"/>
+    <meta property="og:url" content="{{og_url}}"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="{{og_title}}"/>
+    <meta property="og:description" content="{{og_description}}"/>
+    <meta property="og:image" content="{{og_image}}"/>
+
+    <!-- For display properties -->
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#d2c5ff"/>
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+    <link rel="canonical" href="{{canoncial}}"/>
+
+    <!-- For assets -->
+    <base href="{{baseurl}}">
+    {{data.css|html}}
+</head>
+<body class="mainbody">
+<div id="bodyloading-affect-box">
+    <div id="bodyloading-affect-icon"></div>
+</div>
+<div class="page-cover"></div>
+<header>
+    <div class="padding-3 border-bottom border-color-ccc">
+        <div class="max-width-page">
+            <div class="header-main">
+                <div class="header-logo-area">
+                    <a href="">
+                        <img src='assets/img/system/lazyload-small.gif'
+                             data-original="assets/img/system/liviLogo.png"
+                             alt="Logo"
+                             class="lazyload header-logo"
+                             height="50"/>
+                    </a>
+
+                </div>
+
+                <div class="header-menu-box">
+                    <span class="float-left header-menu-btnshow">
+                        <span class="header-menu-btnshow-top"></span>
+                        <span class="header-menu-btnshow-middle"></span>
+                        <span class="header-menu-btnshow-bottom"></span>
+                    </span>
+                    <div class="align-left header-menu header-menu-display-desktop">
+                        <ul>{{header_menus|html}}</ul>
+                    </div>
+                </div>
+                <div class="header-lang">
+                    <img src='assets/img/system/lazyload-small.gif'
+                         data-original="assets/img/page/public/lang-eng.png"
+                         alt="Logo"
+                         class="lazyload header-logo"
+                         height="40"
+                         width="40"/>
+                </div>
+                <div class="header-info">
+                    <div class="header-user-area">
+                        {{header_user_area|html}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="main">
+    {{dynamic_content|html}}
+</div>
+
+<footer>
+    <div class="footer-bg">
+        <div class="max-width-page">
+            <div class="footer-logo-area padding-top-3 margin-bottom-5">
+                <img src='assets/img/system/lazyload-small.gif'
+                     data-original="assets/img/system/liviLogo.png"
+                     alt="Logo"
+                     class="lazyload header-logo"
+                     height="50"/>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-9 col-lg-4 margin-vertical-3">
+                    <div class="display-flex-nowrap">
+                        <span class="margin-right-2">Adress: </span>
+                        <span>Room 802, 20, Seongsuil-ro 12-gil, Seongdong-gu, Seoul (Seongsu-dong 2-ga, Seongdonsim Shopping Center)</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">Business registration number:</span>
+                        <span>613-87-01219</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">Representative: </span>
+                        <span>Jinha Jeong</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">Phone number: </span>
+                        <span>070-8734-7900</span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3 col-lg-4 margin-vertical-3">
+                    <div class="footer-border-frame">
+
+                        <a href="#" class="footer-link-home footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Home
+                            </span>
+                        </a>
+                        <a href="#" class="footer-link-service footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Service
+                            </span>
+                        </a>
+                        <a href="#" class="footer-link-technology footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Technology
+                            </span>
+                        </a>
+                        <a href="#" class="footer-link-recruitment footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Recruitment
+                            </span>
+                        </a>
+                        <a href="#" class="footer-link-contact footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Contact
+                            </span>
+                        </a>
+                        <a href="#" class="footer-link-privacyPolicy footer-hover-affect footer-line">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                Privacy policy
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 margin-vertical-3">
+                    <form action="javascript:void(0)" class="footer-quickContact">
+                        <div class="">
+                            <input type="text" class="footer-quickContact-item footer-quickContact-name"
+                                   placeholder="Name" required>
+                        </div>
+                        <div class="margin-top-3">
+                            <input type="email" class="footer-quickContact-item footer-quickContact-email"
+                                   placeholder="Email" required>
+                        </div>
+                        <div class="margin-top-3">
+                            <textarea class="footer-quickContact-item footer-quickContact-content" placeholder="Content"
+                                      required></textarea>
+                        </div>
+                        <div class="margin-bottom-3 align-right">
+                            <button type="submit" class="btn margin-vertical-3 footer-quickQuestion-btn">
+                                <span class="myicon myicon-send margin-right"></span>
+                                Gửi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-copyRight margin-top-5">
+                <p class="footer-copyRight-content">{{author}} &copy; {{year}}</p>
+            </div>
+        </div>
+    </div>
+</footer>
+<div id="dialogs"></div>
+<div id="showMsg-main"></div>
+<div class="public-fast-contact">
+    <a rel="noreferrer" href="tel:07087347900" class="public-fast-contact-btn phone" title="Gọi điện">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+             viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+                <circle cx="256" cy="256" r="256" fill="#ffffff"></circle>
+            <g>
+                    <g>
+                        <path d="M436.992,74.953c-99.989-99.959-262.08-99.935-362.039,0.055s-99.935,262.08,0.055,362.039s262.08,99.935,362.039-0.055
+                              c48.006-48.021,74.968-113.146,74.953-181.047C511.986,188.055,485.005,122.951,436.992,74.953z M387.703,356.605
+                              c-0.011,0.011-0.022,0.023-0.034,0.034v-0.085l-12.971,12.885c-16.775,16.987-41.206,23.976-64.427,18.432
+                              c-23.395-6.262-45.635-16.23-65.877-29.525c-18.806-12.019-36.234-26.069-51.968-41.899
+                              c-14.477-14.371-27.483-30.151-38.827-47.104c-12.408-18.242-22.229-38.114-29.184-59.051
+                              c-7.973-24.596-1.366-51.585,17.067-69.717l15.189-15.189c4.223-4.242,11.085-4.257,15.326-0.034
+                              c0.011,0.011,0.023,0.022,0.034,0.034l47.957,47.957c4.242,4.223,4.257,11.085,0.034,15.326c-0.011,0.011-0.022,0.022-0.034,0.034
+                              l-28.16,28.16c-8.08,7.992-9.096,20.692-2.389,29.867c10.185,13.978,21.456,27.131,33.707,39.339
+                              c13.659,13.718,28.508,26.197,44.373,37.291c9.167,6.394,21.595,5.316,29.525-2.56l27.221-27.648
+                              c4.223-4.242,11.085-4.257,15.326-0.034c0.011,0.011,0.022,0.022,0.034,0.034l48.043,48.128
+                              C391.911,345.502,391.926,352.363,387.703,356.605z" style="fill: #26a1dd;"></path>
+                    </g>
+                </g>
+            </svg>
+    </a>
+    <a rel="noreferrer" href="https://zalo.me/0967258243" target="_blank" class="public-fast-contact-btn zalo"
+       title="Zalo chat">
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+             x="0px" y="0px" viewBox="0 0 512.007 512.007" style="enable-background:new 0 0 512.007 512.007;"
+             xml:space="preserve">
+                <circle style="fill:#E6EFF4;" cx="256.003" cy="256.003" r="256.003"></circle>
+            <path style="fill:#B6D1DD;" d="M385.581,107.256L385.581,107.256c-5.101-5.102-12.148-8.258-19.932-8.258H146.354
+                      c-15.567,0-28.187,12.619-28.187,28.187v219.295c0,7.785,3.156,14.832,8.258,19.933l0,0l145.105,145.105
+                      C405.682,503.489,512.001,392.169,512.001,256c0-8.086-0.393-16.081-1.126-23.976L385.581,107.256z"></path>
+            <path style="fill:#41A0D7;" d="M365.647,98.999H146.353c-15.567,0-28.187,12.619-28.187,28.187v219.294
+                      c0,15.567,12.619,28.187,28.187,28.187h43.971v38.334l53.377-38.334h121.946c15.567,0,28.187-12.619,28.187-28.187V127.185
+                      C393.834,111.618,381.215,98.999,365.647,98.999z"></path>
+            <path style="fill:#FFFFFF;" d="M393.834,340.942v-44.17c-5.73-5.85-13.714-9.484-22.55-9.484h-64.188l86.738-118.175V131.24
+                      c-4.466-3.988-10.304-6.31-16.5-6.31h-131.2c-17.435,0-31.57,14.135-31.57,31.57s14.135,31.57,31.57,31.57h55.168L212,311.089
+                      c-5.474,7.539-6.255,17.512-2.024,25.812c4.231,8.3,12.76,13.526,22.077,13.526h139.232
+                      C380.121,350.426,388.104,346.792,393.834,340.942z"></path>
+            <circle style="fill: transparent;stroke: #26a1dd;stroke-width: 10px;" cx="256.003" cy="256.003"
+                    r="246.003"></circle>
+            </svg>
+    </a>
+</div>
+<div
+        class="hide"
+        id="pageSetting"
+        data-ga-show="{{pageSetting_gaShow}}"
+        data-ga-id="{{pageSetting_gaID}}"></div>
+{{data.js_body_end|html}}
+</body>
+</html>

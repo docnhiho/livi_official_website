@@ -1,0 +1,12 @@
+{{domain_name|html}}
+Đặt lại mật khẩu
+
+Chào {{user_name}}.
+
+Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn
+Để thực hiện đặt lại mật khẩu, vui lòng truy cập liên kết sau từ trình duyệt của bạn.
+{{link|html}}
+
+Nếu bạn không có nhu cầu đặt lại mật khẩu cho tài khoản của mình, vui lòng bỏ qua email này.
+
+Trân trọng!

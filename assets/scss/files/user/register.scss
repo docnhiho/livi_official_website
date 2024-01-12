@@ -1,0 +1,200 @@
+@import "../../_common.scss";
+$requireColor: red;
+
+.register-form{
+
+    position: relative;
+    &:after{
+        content: "";
+        background-image: url("assets/img/page/user/register/bg.jpg");
+        background-repeat: repeat-y;
+        background-size: cover;
+        opacity: 0.6;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        position: absolute;
+        z-index: -1;
+    }
+
+    /*general */
+    .register-lineStep-desktop{
+        display: none;
+    }
+    .register-lineStep-mobile{
+        display: block;
+        svg{
+            display: inline-block;
+        }
+        .register-lineStep{
+            display: inline-block;
+
+        }
+        .step-active{
+            circle{
+                fill: $main-color-blue;
+            }
+        }
+    }
+    .error-border{
+        border-color: red;
+    }
+    .error-text{
+        color: red;
+        margin-bottom: 15px;
+    }
+    @include responsiveMin(570px){
+        .register-lineStep-desktop{
+            display: block;
+            .register-lineStep{
+                display: inline-block;
+                opacity: 0.5;
+            }
+            .step-active{
+                opacity: 1;
+                svg{
+                    text{
+                        font-style: italic;
+                        fill: #fff;
+                    }
+                }
+            }
+        }
+        .register-lineStep-mobile{
+            display: none;
+        }
+    }
+
+    .register-fullscreen{
+        display: none;
+        top:0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        &.register-active{
+            display: block;
+        }
+    }
+    .register-btnGroup{
+        .register-border-right{
+            border-right: 1px $main-color-violet dotted;
+        }
+        .register-step{
+        }
+        .register-continue-btn, .register-submit-btn{
+            box-shadow: 5px 5px lighten($main-color-blue-light, 15%);
+        }
+        .register-cancel-btn{
+            box-shadow: 5px 5px lighten($main-color-pink-light, 15%);
+        }
+    }
+    
+    /* step 1: infomation of accout */
+    .register-infoAccount{
+        @include posCenter;
+
+        .register-leftPage-infoAccount{
+            .register-sayHi{
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+            .register-foreword{
+                font-style: italic;
+                margin-bottom: 30px;
+                .register-transLogin{
+                    color: $main-color-blue;
+                    font:{
+                        style: normal;
+                        weight:600;
+                    }
+                }
+            }
+        }
+
+        .register-rightPage-infoAccount{
+
+            .register-infoAccount-item-title{
+                .register-enterRequire{
+                    color: $requireColor;
+                }
+            }
+            .register-infoAccount-item{
+                padding-left: 0px;
+                padding-right: 0px;
+                .register-infoAccount-item-title{
+                    margin-bottom: 10px;
+                    padding-left: 0px;
+                    padding-right: 0px;
+                }
+            }
+        }
+        @include responsiveMin(576px){
+
+            .register-leftPage-infoAccount{
+                border-right: dotted 1px #000;
+
+            }
+        }
+    }
+
+
+    /* step 2: infomation of user */
+    .register-infoUser{
+        @include posCenter;
+        .register-infoUser-item{
+            .register-infoUser-item-title{
+                display: flex;
+                align-items: center;
+                padding-left: 0px;
+                padding-right: 0px;
+                margin-bottom: 15px;
+            }
+        }
+    }
+
+
+    /* step 3: enter the capcha */
+
+    .register-capcha{
+        @include posCenter;
+        .register-capcha-content{
+            .register-capcha-preface{
+                margin-bottom: 30px;
+
+            }
+            .reregister-capcha-main{
+                margin-bottom: 30px;
+                .register-capcha-img{
+                    display: inline-block;
+                    height: 40px;
+                }
+                #register-capcha-value{
+                    display: inline-block;
+                    width: 50%;
+                    margin-left: 30px;
+                }
+            }
+            .register-capcha-condition{
+                margin-bottom: 30px;
+                label[for='register-capcha-checkbox'] {
+                    font-style: italic;
+                    margin-left: 15px;
+                }
+                .register-capcha-highlight{
+                    font-style: normal;
+                    color: $main-color-blue;
+                }
+            }
+        }
+    }
+}
+@include responsiveMin(576px){
+    .register-form{
+        background-repeat: no-repeat;
+        .register-leftPage-infoAccount{
+            border-right: dotted 1px #000;
+        }
+    }
+}

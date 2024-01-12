@@ -1,0 +1,123 @@
+<div class="user-page">
+    <div class="max-width-page">
+        <div class="user-main">
+            <div class="user-info">
+                <div class="user-info-content">
+                    <div class="user-info-content-box user-info-content-box-first"></div>
+                    <div class="user-info-content-box user-info-content-box-second"></div>
+                    <div class="user-info-content-main">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="user-info-basic-main">
+                                    <div class="user-info-basic">
+                                        <div class="user-info-basic-avatar user-info-basic-item">
+                                            <div class="img-box-1-1">
+                                                <img 
+                                                    class="lazyload" 
+                                                    src="assets/img/system/lazyload.gif" 
+                                                    data-original="{{avata}}"
+                                                    alt="{{name}}"
+                                                    />
+                                            </div>
+                                            <span class="myicon myicon-camera user-avatar-update-btn"></span>
+                                            <input id="user-upload-avatar-default-btn" type="file" hidden>
+
+                                        </div>
+
+                                        <div class="user-info-basic-detail user-info-basic-item">
+                                            <span class="myicon myicon-id-card user-item-icon"></span>
+                                            <span class="user-info-basic-name">{{name}}</span>
+                                            <span> - </span>
+                                            <span class="user-info-basic-birthday">{{birthday}}</span>
+                                        </div>
+
+                                        <a href="user/profile/{{id}}" class="user-info-basic-public user-info-basic-item">
+                                            <span class="myicon myicon-globe user-item-icon"></span>
+                                            Xem trang công khai
+                                        </a> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="user-point-main">
+                                    <p class="user-info-main-title">Role</p>
+                                    <span class="myicon myicon-users-gear user-item-icon"></span>
+                                    <span class="user-info-data-item">{{role_text}}</span>
+
+                                    <p class="user-info-main-title">Tham gia vào</p>
+                                    <span class="myicon myicon-calender-check user-item-icon"></span>
+                                    <span class="user-info-data-item">{{register_date}}</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-edit-info">
+
+                <h2 class="single-Title">Chỉnh sửa thông tin cá nhân</h2>
+
+                <div class="user-edit-main">
+                    <div class="user-edit-content">
+                        <input type="hidden" class="" id="user-edit-id" value="{{id}}">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="user-edit-item user-edit-name">
+                                    <p class="user-edit-item-title">Họ và tên</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-name" value="{{name}}">
+                                </div>
+                                <div class="user-edit-item user-edit-gender">
+                                    <p class="user-edit-item-title">Giới tính</p>
+                                    <select class="margin-bottom-3" id="user-edit-gender">
+                                        <option value="1" {{gender_male_selected|html}}>Nam</option>
+                                        <option value="2" {{gender_female_selected|html}}>Nữ</option>
+                                    </select>
+                                </div>
+                                <div class="user-edit-item user-edit-birthday">
+                                    <p class="user-edit-item-title">Ngày sinh</p>
+                                    <input type="date" class="margin-bottom-3" id="user-edit-birthday" value="{{birthday}}">
+                                </div>
+                                <div class="user-edit-item user-edit-password">
+                                    <p class="user-edit-item-title">Thay đổi mật khẩu</p>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-old" placeholder="Mật khẩu cũ">
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-new" placeholder="Mật khẩu mới">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="user-edit-item user-edit-phone">
+                                    <p class="user-edit-item-title">Số điện thoại</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-phone" value="{{phone}}">
+                                </div>
+                                <div class="user-edit-item user-edit-email">
+                                    <p class="user-edit-item-title">Email:</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-email" value="{{email}}">
+                                </div>
+                                <div class="user-edit-item user-edit-provine">
+                                    <p class="user-edit-item-title">Tỉnh/thành phố</p>
+                                    <select name="user-edit-province" class="margin-bottom-3" id="user-edit-provine">
+                                        {{provinces|html}}
+                                    </select>
+                                </div>
+                                <div class="user-edit-item user-edit-address">
+                                    <p class="user-edit-item-title">Địa chỉ</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-address" value="{{address}}">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn  margin-vertical-3 float-right" id="user-edit-btn">Cập nhật thông tin</button>
+                        <div class="clear-both"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

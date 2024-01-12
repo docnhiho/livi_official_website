@@ -1,0 +1,15 @@
+exports.list = {
+    "files/common.scss":                  "../css/common.css",
+    // "files/errors/notFound.scss":         "../css/errors/notFound.css",
+    // "files/user/register.scss":           "../css/user/register.css",
+    // "files/user/login.scss":              "../css/user/login.css",
+    // "files/user/profile.scss":            "../css/user/profile.css",
+    // "files/user/index.scss":              "../css/user/index.css",
+    // "files/user/profileNotFound.scss":    "../css/user/profileNotFound.css",
+    // "files/admin/common.scss":            "../css/admin/common.css",
+    // "files/admin/dashboard.scss":         "../css/admin/dashboard.css",
+    // "files/admin/settingParam.scss":      "../css/admin/settingParam.css",
+    // "files/admin/user.scss":              "../css/admin/user.css",
+    "files/home/index.scss":              "../css/home/index.css",
+     "files/contact/index.scss":           "../css/contact/index.css",
+}

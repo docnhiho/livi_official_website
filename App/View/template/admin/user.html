@@ -1,0 +1,72 @@
+<div class="admin-user-page">
+    <div class="admin-content-title">
+        <div>
+            <i class="fa fa-angle-left admin-open-btn"></i>
+            <p class="admin-content-title-text">
+                Người dùng
+            </p>
+        </div>
+    </div>
+    <div class="admin-user-content">
+        <div id="admin-user-bulkaction">
+            <select id="admin-user-bulkaction-select" class="width-auto margin-right-2 margin-vertical-3">
+                <option value="">-- Tác vụ --</option>
+                <option value="lock">Khóa</option>
+                <option value="unlock">Mở khóa</option>
+                <option value="delete">xóa</option>
+            </select>
+            <span class="btn" id="admin-user-bulkaction-btn">Thực hiện</span>
+        </div>
+
+        <table id="admin-user-list">
+            <thead class="list-header">
+                <tr>
+                    <th>
+                        <input type="checkbox" id="admin-user-checkAll" data-checkallfor="#admin-user-list .list-item-check">
+                    </th>
+                    <th>Tên</th>
+                    <th>Tác vụ</th>
+                </tr>
+            </thead>
+            <tbody class="list-content"></tbody>
+        </table>
+    </div>
+
+    <template id="admin-user-template-list-item-empty">
+        <tr class="list-item-empty">
+            <td colspan="3">Danh sách người dùng trống</td>
+        </tr>
+    </template>
+
+    <template id="admin-user-template-list-item">
+        <tr class="list-item">
+            <td class="col-3 col-md-2">
+                <input type="checkbox" class="list-item-check" data-id="[[id]]">
+            </td>
+            <td class="col-5 col-md-6">
+                [[name]]
+            </td>
+            <td class="col-4 col-md-4">
+                <span class="btn margin-bottom item-btn-open-edit" data-id="[[id]]">
+                    <span class="list-item-text">Sửa</span>
+                    <i class="fa-solid fa-pencil list-item-icon"></i>
+                </span>
+                <span class="btn btn-colorNegative item-btn-delete" data-id="[[id]]">
+                    <span class="list-item-text">Xóa</span>
+                    <i class="fa-regular fa-trash-can list-item-icon"></i>
+                </span>
+            </td>
+
+        </tr>
+    </template>
+
+    <template id="admin-user-template-form-edit">
+        <div id="admin-user-formEdit">
+            <label for="admin-user-formEdit-role">Phân quyền: </label>
+            <select id="admin-user-formEdit-role" data-options="{{roles|html}}" class="width-auto margin-left-3"></select>
+            <div class="margin-top-3 align-right">
+                <span class="btn" id="admin-user-formEdit-btn-save" data-id="[[id]]">Lưu</span>
+            </div>
+        </div>
+    </template>
+</div>

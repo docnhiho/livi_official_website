@@ -1,0 +1,69 @@
+<div class="admin-contactForm-page">
+    <div class="admin-content-title">
+        <div>
+            <i class="fa fa-angle-left admin-open-btn"></i>
+            <p class="admin-content-title-text">
+                Form liên hệ
+            </p>
+        </div>
+    </div>
+    <div class="admin-contactForm-content padding-vertical-3">
+        <div id="admin-contactForm-bulkaction" class="display-flex">
+            <div class="margin-right margin-bottom-3">
+                <select id="admin-contactForm-bulkaction-select">
+                    <option value="">-- Tác vụ --</option>
+                    <option value="delete">Xóa</option>
+                </select>
+            </div>
+            <span class="btn margin-bottom-3" id="admin-contactForm-bulkaction-btn">Thực hiện</span>
+        </div>
+
+        <div id="admin-contactForm-list">
+            <table class="admin-contactForm-list-table">
+                <tr class="padding-horizontal-3 padding-vertical-3 list-header">
+                    <th class="align-left">
+                        <input type="checkbox" id="admin-contactForm-checkAll" data-checkallfor="#admin-contactForm-list .list-item-check">
+                    </th>
+                    <th>
+                        Email
+                    </th>
+                    <th>
+                        Nội dung
+                    </th>
+                    <th>
+                        Thời gian
+                    </th>
+                    <th>
+                        Người dùng
+                    </th>
+                    <th>
+                        Nguồn
+                    </th>
+                </tr>
+                <tbody class="list-content">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <template id="admin-contactForm-template-list-item-empty">
+        <tr class="padding-horizontal-3 padding-vertical-1 list-item-empty">
+            <td colspan="7">
+                Chưa có dữ liệu
+            </td>
+        </tr>
+    </template>
+
+    <template id="admin-contactForm-template-list-item">
+        <tr class="padding-horizontal-3 padding-vertical-3 list-item align-items-center">
+            <td>
+                <input type="checkbox" class="list-item-check" data-id="[[id]]">
+            </td>
+            <td>[[email]]</td>
+            <td>[[content]]</td>
+            <td>[[time]]</td>
+            <td>[[user]]</td>
+            <td>[[fromlink]]</td>
+        </tr>
+    </template>
+</div>

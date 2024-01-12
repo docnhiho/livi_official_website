@@ -1,0 +1,58 @@
+$main-color-pink: #C14BFF;
+$main-color-violet: #916CFF;
+$main-color-blue: #5C8FFF;
+
+$main-color-pink-light: #c184f7;
+$main-color-violet-light: #b3a0fb;
+$main-color-blue-light: #7fb0f9;
+
+$main-color-dark: #1A2B6D;
+$main-color-light: #4682B4;
+
+$main-bg-dark: rgba($main-color-dark,0.5);
+$main-bg-light: lighten($main-color-light, 20%);
+// animation
+
+@mixin keyFrames($name){
+    @keyframes #{$name}{
+        @content;
+    }
+}
+
+// reponsive
+
+@mixin responsiveMax($maxW) {
+    @media only screen and (max-width: $maxW) {
+        @content;
+    }
+}
+
+@mixin responsiveMin($minW) {
+    @media only screen and (min-width: $minW) {
+        @content;
+    }
+}
+
+@mixin responsiveSpace($minW, $maxW) {
+    @media only screen and (min-width: $minW) and (max-width: $maxW) {
+        @content;
+    }
+}
+
+@mixin textColorLinear(){
+    background: linear-gradient($main-color-pink, $main-color-violet, $main-color-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@mixin btnModel($colorOfBtn){
+
+    background-color: rgba($colorOfBtn, 0.6);
+    box-shadow: 5px 5px rgba($colorOfBtn, 0.2);
+}
+@mixin posCenter{
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30px 15px;
+
+}

@@ -1,0 +1,163 @@
+(function ($) {
+    var user = function () {
+        var self = this;
+
+        $('.user-page #user-edit-btn').click(function () {
+            var idUser = $('.user-page #user-edit-id').val();
+            var fullname = $('.user-page #user-edit-name').val();
+            var gender = $('.user-page #user-edit-gender').val();
+            var birthday = $('.user-page #user-edit-birthday').val();
+            var passOld = $('.user-page #user-edit-password-old').val();
+            var passNew = $('.user-page #user-edit-password-new').val();
+            var phone = $('.user-page #user-edit-phone').val();
+            var email = $('.user-page #user-edit-email').val();
+            var provine = $('.user-page #user-edit-provine').val();
+//            var provine = 14;
+            var address = $('.user-page #user-edit-address').val();
+
+
+            var ajaxUtil = new ajaxCaller();
+            ajaxUtil
+                    .setUrl('user/apiUpdate')
+                    .setMethod('POST')
+                    .setContentType('application/json')
+
+                    .setData({
+                        "id": idUser,
+                        "oldPassword": passOld,
+                        "password": passNew,
+                        "name": fullname,
+                        "gender": gender,
+                        "birthday": birthday,
+                        "phone": phone,
+                        "email": email,
+                        "provinceCode": provine,
+                        "address": address
+                    })
+                    .setError(function () {
+                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                    })
+                    .setSuccess(function (result) {
+                        result = JSON.parse(result);
+                        if (result.status === "NG") {
+                            var errorArray = [];
+
+                            if (typeof (result.data.errors.m_password) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_password.length; i++) {
+                                    errorArray.push(result.data.errors.m_password[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.old_password) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.old_password.length; i++) {
+                                    errorArray.push(result.data.errors.old_password[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_name) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_name.length; i++) {
+                                    errorArray.push(result.data.errors.m_name[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_gender) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_gender.length; i++) {
+                                    errorArray.push(result.data.errors.m_gender[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_birthday) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_birthday.length; i++) {
+                                    errorArray.push(result.data.errors.m_birthday[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_phone) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_phone.length; i++) {
+                                    errorArray.push(result.data.errors.m_phone[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_email) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_email.length; i++) {
+                                    errorArray.push(result.data.errors.m_email[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_provinceCode) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_provinceCode.length; i++) {
+                                    errorArray.push(result.data.errors.m_provinceCode[i]);
+                                }
+                            }
+                            if (typeof (result.data.errors.m_address) !== "undefined") {
+                                for (var i = 0; i < result.data.errors.m_address.length; i++) {
+                                    errorArray.push(result.data.errors.m_address[i]);
+                                }
+                            }
+                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                        } else {
+                            showMessage("Cập nhật thông tin thành công!").msgSuccess();
+                        }
+                    })
+                    .ajaxCall();
+
+        });
+        /*upload avatar*/
+        var btnDefault = $('.user-page #user-upload-avatar-default-btn');
+        let regExp = /[0-9a-zA-Z\^\&\'\@\{\}\[\]\,\$\=\!\-\#\(\)\.\%\+\~\_ ]+$/;
+        $('.user-page .user-avatar-update-btn').click(function () {
+            btnDefault.click();
+        });
+        btnDefault.click(function () {
+            this.value = null;
+        });
+        btnDefault.change(function (inputEvent) {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const result = e.target.result;
+                    addDialog("Cập nhật ảnh đại diện", ""
+                            + "<div class='user-preview-new-avatar'>"
+                            + "<img src=" + result + " alt='New Avatar' class='user-preview-new-avatar-img '/>"
+                            + "</div>"
+                            + "<div class='align-center'>"
+                            + "<button class='btn btn-colorNegative margin-right-3 use-updata-new-avatar-cancel'>Quay lại</button>"
+                            + "<button class='btn  margin-left-3 use-updata-new-avatar-save'>Lưu</button>"
+                            + "</div>"
+                            );
+
+                    var btnSave = $('.common-dialog .use-updata-new-avatar-save');
+                    var btnCancel = $('.common-dialog .use-updata-new-avatar-cancel');
+                    btnCancel.click(function () {
+                        closeDialog();
+                    });
+                    btnSave.click(function () {
+
+                        var ajaxUtil = new ajaxCaller();
+                        ajaxUtil
+                                .setUrl('user/apiUpdateAvatar')
+                                .setMethod('POST')
+                                .setContentType('application/json')
+                                .setData({
+                                    "avatar": result
+                                })
+                                .setError(function () {
+                                    addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                })
+                                .setSuccess(function (resultReceive) {
+                                    resultReceive = JSON.parse(resultReceive);
+                                    if (resultReceive.status === "NG") {
+                                        addDialog('Đã có lỗi xảy ra!', 'Cập nhật ảnh đại diện không thành công, vui lòng thừ lại.');
+                                    } else {
+                                        window.location.href = "user";
+                                    }
+                                })
+                                .ajaxCall();
+
+                    });
+
+                };
+                reader.readAsDataURL(file);
+
+            }
+        });
+
+    };
+    $(document).ready(function () {
+        new user();
+    });
+})($);

@@ -1,0 +1,18 @@
+<div class="max-width-page">
+    <h1 class="main-title">Đặt lại mật khẩu</h1>
+    <div>
+        Chào
+        <b>{{user_name}} !</b>
+    </div>
+
+
+    <p class="margin-vertical-2">Thông tin đặt lại mật khẩu của bạn đã được xác nhận.</p>
+    <p class="margin-bottom-2">Bạn có thể tạo mật khẩu mới để tiếp tục sử dụng.</p>
+
+    <form action="{{link}}" method="post">
+        <input type="password" name="password" class="margin-bottom-2 width-auto display-block" placeholder="Nhập mật khẩu mới">
+        <input type="password" name="repassword" class="width-auto display-block margin-bottom-2" placeholder="Lặp lại mật khẩu">
+        <p class="redColor">{{errors|html}}</p>
+        <button class="btn margin-top-2 margin-bottom-3" type="submit" name="submit" value="ok">OK</button>
+    </form>
+</div>

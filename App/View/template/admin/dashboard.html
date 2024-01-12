@@ -1,0 +1,104 @@
+<div class="admin-content-page">
+    <div class="admin-content-title">
+        <div class="padding-horizontal-3">
+            <i class="fa fa-angle-left admin-open-btn"></i>
+            <p class="admin-content-title-text">
+                Thống kê
+            </p>
+        </div>
+    </div>
+    <div class="admin-dashboard-content padding-vertical-3">
+        <div class="admin-dashboard-sumary-wrapper">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 admin-dashboard-sumary">
+                    <div class="admin-dashboard-sumary-bg">
+                        <div class="padding-3 admin-dashboard-sumary-avatar">
+                            <i class="fa fa-eye"></i>
+                        </div>
+                        <div class="padding-3 admin-dashboard-sumary-info">
+                            <p class="margin-bottom-2 admin-dashboard-sumary-number total-access">
+                                0
+                            </p>
+                            <p class="admin-dashboard-sumary-title">
+                                Lượt truy cập
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 admin-dashboard-sumary">
+                    <div class="admin-dashboard-sumary-bg">
+                        <div class="padding-3 admin-dashboard-sumary-avatar">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <div class="padding-3 admin-dashboard-sumary-info">
+                            <p class="margin-bottom-2 admin-dashboard-sumary-number total-user">
+                                0
+                            </p>
+                            <p class="admin-dashboard-sumary-title">
+                                Thành viên
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 admin-dashboard-sumary">
+                    <div class="admin-dashboard-sumary-bg">
+                        <div class="padding-3 admin-dashboard-sumary-avatar">
+                            <i class="fa fa-database"></i>
+                        </div>
+                        <div class="padding-3 admin-dashboard-sumary-info">
+                            <p class="margin-bottom-2 admin-dashboard-sumary-number total-contact">
+                                0
+                            </p>
+                            <p class="admin-dashboard-sumary-title">
+                                Liên hệ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="admin-dashboard-user-wrapper">
+            <div class="row">
+                <div class="col-12 col-lg-6"> 
+                    <h2 class="main-title">Thành viên mới</h2>
+                    <div id="admin-dashboard-new-user-list" class="display-flex"></div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <h2 class="main-title">Online gần đây</h2>
+                    <div id="admin-dashboard-online-user-list" class="display-flex"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<template id="admin-dashboard-template-user-new">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img 
+                class="lazyload" 
+                src="assets/img/system/lazyload-small.gif" 
+                data-original="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-date">[[register-date]]</p>
+    </div>
+</template>
+
+<template id="admin-dashboard-template-user-online">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img 
+                class="lazyload" 
+                src="assets/img/system/lazyload-small.gif" 
+                data-original="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-time">[[online-time]]</p>
+    </div>
+</template>

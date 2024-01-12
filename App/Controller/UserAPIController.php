@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Controller;
+
+use App\Model\UserModel as UserModel;
+use App\Model\ParamModel as ParamModel;
+use App\Model\ResetPassModel as ResetPassModel;
+use App\Helper\TemplateUtil as TemplateUtil;
+use App\Config\Routes as Routes;
+use App\Config\Mail as MailConfig;
+
+class UserAPIController extends \App\Base\Controller\APIController {
+
+    public function __construct() {
+        parent::__construct();
+        return $this;
+    }
+
+    public function index() {
+        //
+    }
+
+    // For reset pass
+
+    public function addResetPass() {
+        $this->api->msg = 'Gửi thông tin thành công';
+        $resetPassModel = new ResetPassModel();
+        $userModel = new UserModel();
+        $token = '';
+        $errors = [];
+        $userInfo = [];
+        $ret = $resetPassModel->createInfo($userModel, $this->rawJson['email'], $errors, $token);
+
+        if ($ret !== true) {
+            $this->api->setNG('Không gửi được thông tin');
+            $this->api->data = [
+                'errors' => $errors
+            ];
+        } else {
+            // Send email
+
+            $templateUtil = new TemplateUtil();
+            $paramModel = new ParamModel();
+
+            $domainName = $paramModel->getValueByName('website.domain');
+            $link = Routes::getBaseUrl() . 'user/resetPass/' . $userModel->fieldId->getValue() . '/' . $token;
+
+            try {
+                $mail = MailConfig::getInfoAccount();
+
+                //Recipients
+                $mail->addAddress($this->rawJson['email'], $userModel->fieldName->getValue());
+
+                //Content
+                $mail->isHTML(true);
+                $mail->Subject = 'Đặt lại mật khẩu';
+                $mail->Body = $templateUtil->getFromTemplateFile('user/email-reset-pass.html', [
+                    'domain_name' => $domainName,
+                    'user_name'   => $userModel->fieldName->getValue(),
+                    'link'        => $link
+                ]);
+                $mail->AltBody = $templateUtil->getFromTemplateFile('user/email-reset-pass-plain.txt', [
+                    'domain_name' => $domainName,
+                    'user_name'   => $userModel->fieldName->getValue(),
+                    'link'        => $link
+                ]);
+
+                $mail->send();
+            } catch (\Exception $ex) {
+
+                $this->api->setNG("Không gửi được thông tin xác thực");
+            }
+        }
+
+        echo $this->api->output();
+    }
+}

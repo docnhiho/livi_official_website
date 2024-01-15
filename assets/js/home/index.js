@@ -1,17 +1,9 @@
 (function ($) {
     let home = function () {
         let self = this;
-        this.ajaxUtil = new ajaxCaller();
-        $('.home-achievement-item').ObserveInteracted(function (e) {
-            $(e).addClass('interacted');
-        });
+        let runSlide = 1;
 
-        // setInterval(function (){
-//     $('.home-partner .home-partner-item').addClass('run');
-//     setTimeout(function (){
-//         $('.home-partner .home-partner-item').removeClass('run');
-//     },2000);
-// },3000);
+        this.ajaxUtil = new ajaxCaller();
 
         let partnerPath = 'assets/data/partner.json';
         let partnerList;
@@ -26,37 +18,46 @@
             .setSuccess(function (result) {
                 partnerList = result;
                 self.renderPartner();
-                self.partnerSlide();
+                setInterval(self.partnerSlide, 2000);
             })
             .ajaxCall();
 
-        this.renderPartner = function (){
-            for (let i = 0; i<partnerList.length; i++ ){
+        this.renderPartner = function () {
+            for (let i = 0; i < partnerList.length; i++) {
                 partnerListSelector.append('<div class="home-partner-item align-center">' +
                     '                    <div class="home-partner-item-logo margin-bottom-3">' +
-                    '                        <img src="'+partnerList[i].urlImg+'"' +
+                    '                        <img src="' + partnerList[i].urlImg + '"' +
                     '                             alt="Logo"' +
                     '                             class="home-partner-item-logo-img"' +
                     '                        />' +
                     '                    </div>' +
-                    '                    <p class="home-partner-item-name textColor-dark">'+partnerList[i].nameEn+'</p>' +
+                    '                    <p class="home-partner-item-name textColor-dark">' + partnerList[i].nameEn + '</p>' +
                     '                </div>');
             }
         }
 
-        this.partnerSlide = function(){
-            var run = Math.ceil(partnerList.length/2);
-            let partnetItemSelector = $('.home-partner .home-partner-item');
-            for (let i =1; i<= run; i++){
-                setTimeout(function (){
-                    var translateNumber = (-2*100*i) + '%';
-                    partnetItemSelector.css({
-                        transform: translateX(-2*100*i + '%')
-                    });
-                }, 2000);
-
+        this.partnerSlide = function () {
+            let partnerItemSelector = $('.home-partner .home-partner-item');
+            let runSlideMax = Math.ceil(partnerList.length / 2);
+            if (runSlide < runSlideMax) {
+                var translateNumber = (-2 * 100 * runSlide) + '%';
+                partnerItemSelector.css({
+                    'transform': 'translateX(' + translateNumber + ')'
+                });
+                runSlide++;
+            }else{
+                partnerItemSelector.css({
+                    'transform': 'translateX(0px)'
+                });
+                runSlide = 1;
             }
         }
+
+
+////////// Event ////////////
+        $('.home-achievement-item').ObserveInteracted(function (e) {
+            $(e).addClass('interacted');
+        });
 
     };
 

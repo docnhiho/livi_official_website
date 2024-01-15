@@ -162,17 +162,18 @@
 }
 .home .home-partner .home-partner-list .home-partner-item {
   display: flex;
-  flex: 0 0 25%;
+  flex: 0 0 50%;
   flex-direction: column;
   justify-content: space-between;
   padding-right: 1%;
   padding-left: 1%;
   margin-bottom: 30px;
-}
-.home .home-partner .home-partner-list .home-partner-item.run {
-  transform: translateX(-300%);
   transition-duration: 1s;
-  animation-fill-mode: forwards;
+}
+@media only screen and (min-width: 768px) {
+  .home .home-partner .home-partner-list .home-partner-item {
+    flex: 0 0 25%;
+  }
 }
 .home .home-partner .home-partner-list .home-partner-item .home-partner-item-logo {
   width: 70%;

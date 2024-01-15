@@ -18,7 +18,7 @@
             .setSuccess(function (result) {
                 partnerList = result;
                 self.renderPartner();
-                setInterval(self.partnerSlide, 2000);
+                setInterval(self.partnerSlide, 3000);
             })
             .ajaxCall();
 
@@ -39,14 +39,16 @@
         this.partnerSlide = function () {
             let partnerItemSelector = $('.home-partner .home-partner-item');
             let runSlideMax = Math.ceil(partnerList.length / 2);
+            let itemWidth = partnerItemSelector.css('width').replace('px','');
+            console.log(itemWidth);
             if (runSlide < runSlideMax) {
-                var translateNumber = (-2 * 100 * runSlide) + '%';
-                partnerItemSelector.css({
+                var translateNumber = (-itemWidth* 2 * runSlide) + 'px';
+                partnerListSelector.css({
                     'transform': 'translateX(' + translateNumber + ')'
                 });
                 runSlide++;
-            }else{
-                partnerItemSelector.css({
+            } else {
+                partnerListSelector.css({
                     'transform': 'translateX(0px)'
                 });
                 runSlide = 1;

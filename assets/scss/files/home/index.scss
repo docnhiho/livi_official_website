@@ -82,16 +82,17 @@
 
   .home-achievement {
     margin-bottom: 100px;
-    @include keyFrames(openBox){
-      0%{
+    @include keyFrames(openBox) {
+      0% {
         transform: rotateX(120deg);
         transform-origin: bottom;
       }
-      100%{
+      100% {
         transform: rotateX(0deg);
         transform-origin: bottom;
       }
     }
+
     .home-achievement-box {
       perspective: 500px;
 
@@ -108,6 +109,7 @@
         &.interacted {
           animation-name: openBox;
         }
+
         &.delay {
           animation-delay: 0.8s;
         }
@@ -175,34 +177,41 @@
       }
     }
   }
-  .home-partner{
+
+  .home-partner {
     background: $main-bg-light;
     margin-bottom: 100px;
-    .home-partner-list{
-      display: flex;
-      flex-wrap: nowrap;
-      overflow: hidden;
-      .home-partner-item{
-        display: flex;
-        flex: 0 0 50%;
-        flex-direction: column;
-        justify-content: space-between;
-        padding-right: 1%;
-        padding-left: 1%;
-        margin-bottom: 30px;
-        transition-duration: 1s;
-        @include responsiveMin(768px){
-          flex: 0 0 25%;
-        }
-        .home-partner-item-logo{
-          width: 70%;
-          margin-right: auto;
-          margin-left: auto;
-          padding: 7.5px 15px;
-        }
-        .home-partner-item-name{
-          font-weight: 600;
 
+    .home-partner-hidderOverflow {
+      overflow: hidden;
+
+      .home-partner-list {
+        display: flex;
+        flex-wrap: nowrap;
+        transition-duration: 0.6s;
+        .home-partner-item {
+          display: flex;
+          flex: 0 0 50%;
+          flex-direction: column;
+          justify-content: space-between;
+          padding-right: 1%;
+          padding-left: 1%;
+          margin-bottom: 30px;
+          @include responsiveMin(768px) {
+            flex: 0 0 25%;
+          }
+
+          .home-partner-item-logo {
+            width: 70%;
+            margin-right: auto;
+            margin-left: auto;
+            padding: 7.5px 15px;
+          }
+
+          .home-partner-item-name {
+            font-weight: 600;
+
+          }
         }
       }
     }

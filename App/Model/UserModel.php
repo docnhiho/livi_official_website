@@ -100,9 +100,9 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
         $this->fieldRole = $this->sf::number('m_role', 'Phân quyền')
             ->setNullAble(false)
             ->setEnum([
-                self::VALUE_ROLE__USER      => "Thành viên",
-                self::VALUE_ROLE__ASSISTANT => "Cộng tác viên",
-                self::VALUE_ROLE__ADMIN     => "Quản trị viên"
+                self::VALUE_ROLE__USER      => "Member",
+                self::VALUE_ROLE__ASSISTANT => "Collaborators",
+                self::VALUE_ROLE__ADMIN     => "Admin"
             ])
             ->createField();
 

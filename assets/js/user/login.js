@@ -1,16 +1,12 @@
 (function ($) {
     var login = function () {
-        console.log("LogIn start");
         var self = this;
         this.ajaxUtil = new ajaxCaller();
 
-        this.login = function () {
-            alert("Dang nhap tai khoan");
-        };
         this.forgetPasswordSend = function(){
             var email = $('.login-forgetPassword-data').val();
             if (email == ''){
-                addDialog('Tác vụ thất bại', 'Vui lòng nhập vào email liên kết với tài khoản của bạn');
+                addDialog('An error has occurred!', 'Please enter the email associated with your account.');
                 return false;
             }
             this.ajaxUtil
@@ -21,14 +17,14 @@
                     email: email
                 })
                 .setBeforeSend(function(){
-                    $('#login-forgetPassword-form').text('Đang xử lý, vui lòng chờ...');
+                    $('#login-forgetPassword-form').text('Processing, please wait...');
                 })
                 .setSuccess(function(result){
                     result = JSON.parse(result);
                     if (result.status == 'NG'){
                         $('#login-forgetPassword-form').html(result.data.errors.join('<br>'));
                     } else {
-                        $('#login-forgetPassword-form').text('Thông tin đặt lại mật khẩu đã được gửi thành công, vui lòng kiểm tra email và làm theo hướng dẫn');
+                        $('#login-forgetPassword-form').text('Password reset information has been sent successfully, please check your email and follow the instructions.');
                     }
                 })
                 .ajaxCall();
@@ -36,11 +32,11 @@
 
         // catch event
         $('.login-forgetPassword').click(function () {
-            addDialog("Quên mật khẩu", ""
+            addDialog("Forget password", ""
                     + "<div id='login-forgetPassword-form'>"
-                    + "    <p class='margin-bottom-3'>Nhập email:</p>"
+                    + "    <p class='margin-bottom-3'>Enter email:</p>"
                     + "    <input type='email' class='login-forgetPassword-data'>"
-                    + "    <button type='button' class='btn float-right margin-vertical-3' id='login-forgetPassword-btn-send'>Tiếp tục</button>"
+                    + "    <button type='button' class='btn float-right margin-vertical-3' id='login-forgetPassword-btn-send'>Next</button>"
                     + "</div>");
             $("#login-forgetPassword-btn-send").click(function(){
                 self.forgetPasswordSend();
@@ -60,7 +56,7 @@
                     password: password
                 },
                 error: function () {
-                    addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                    addDialog('An error has occurred!', 'Please try again later.');
                 },
                 success: function (result) {
                     result = JSON.parse(result);
@@ -78,7 +74,7 @@
                                 errorArray.push(result.data.errors.usernameOrPassword[i]);
                             }
                         }
-                        addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                        addDialog('An error has occurred!', errorArray.join("<br>"));
                     } else {
                         window.location.href = "";
                     }

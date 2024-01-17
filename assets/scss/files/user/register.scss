@@ -33,7 +33,7 @@ $requireColor: red;
         }
         .step-active{
             circle{
-                fill: $main-color-blue;
+                fill: $main-color-light;
             }
         }
     }
@@ -79,12 +79,12 @@ $requireColor: red;
     }
     .register-btnGroup{
         .register-border-right{
-            border-right: 1px $main-color-violet dotted;
+            border-right: 1px $main-color-dark dotted;
         }
         .register-step{
         }
         .register-continue-btn, .register-submit-btn{
-            box-shadow: 5px 5px lighten($main-color-blue-light, 15%);
+            box-shadow: 5px 5px lighten($main-color-light, 15%);
         }
         .register-cancel-btn{
             box-shadow: 5px 5px lighten($main-color-pink-light, 15%);

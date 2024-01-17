@@ -40,7 +40,6 @@
             let partnerItemSelector = $('.home-partner .home-partner-item');
             let runSlideMax = Math.ceil(partnerList.length / 2);
             let itemWidth = partnerItemSelector.css('width').replace('px','');
-            console.log(itemWidth);
             if (runSlide < runSlideMax) {
                 var translateNumber = (-itemWidth* 2 * runSlide) + 'px';
                 partnerListSelector.css({

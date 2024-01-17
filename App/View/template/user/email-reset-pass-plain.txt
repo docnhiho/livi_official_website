@@ -1,12 +1,12 @@
 {{domain_name|html}}
-Đặt lại mật khẩu
+Reset password
 
-Chào {{user_name}}.
+Hello {{user_name}}.
 
-Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn
-Để thực hiện đặt lại mật khẩu, vui lòng truy cập liên kết sau từ trình duyệt của bạn.
+We received a request to reset the password for your account
+To reset your password reset, please visit the following link from your browser.
 {{link|html}}
 
-Nếu bạn không có nhu cầu đặt lại mật khẩu cho tài khoản của mình, vui lòng bỏ qua email này.
+If you do not need to reset the password for your account, please ignore this email.
 
-Trân trọng!
+Best regards!

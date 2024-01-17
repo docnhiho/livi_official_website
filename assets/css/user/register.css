@@ -31,7 +31,7 @@
   display: inline-block;
 }
 .register-form .register-lineStep-mobile .step-active circle {
-  fill: #5C8FFF;
+  fill: #4682B4;
 }
 .register-form .error-border {
   border-color: red;
@@ -71,10 +71,10 @@
   display: block;
 }
 .register-form .register-btnGroup .register-border-right {
-  border-right: 1px #916CFF dotted;
+  border-right: 1px #1A2B6D dotted;
 }
 .register-form .register-btnGroup .register-continue-btn, .register-form .register-btnGroup .register-submit-btn {
-  box-shadow: 5px 5px #c8ddfc;
+  box-shadow: 5px 5px #7ba7cc;
 }
 .register-form .register-btnGroup .register-cancel-btn {
   box-shadow: 5px 5px #e5ccfc;

@@ -44,22 +44,22 @@
             //check username
             if (username === "") {
                 usernameSelector.addClass('error-border');
-                $('.register-infoAccount .register-username-error').html("Vui lòng nhập tên đăng nhập!");
+                $('.register-infoAccount .register-username-error').html("Please enter your username!");
                 checkFlag1 = false;
             } else if (username.length > 25) {
                 usernameSelector.addClass('error-border');
-                $('.register-infoAccount .register-username-error').html("Tên đăng nhập quá dài.");
+                $('.register-infoAccount .register-username-error').html("Username is too long.");
                 checkFlag1 = false;
             }
 
 //check password
             if (password === "") {
                 passwordSelector.addClass('error-border');
-                $('.register-infoAccount .register-password-error').html("Vui lòng nhập mật khẩu!");
+                $('.register-infoAccount .register-password-error').html("Please enter your password!");
                 checkFlag1 = false;
             } else if (password.length > 255) {
                 passwordSelector.addClass('error-border');
-                $('.register-infoAccount .register-password-error').html("Mật khẩu quá dài!");
+                $('.register-infoAccount .register-password-error').html("Password is too long!");
                 checkFlag1 = false;
             }
 
@@ -67,7 +67,7 @@
             if (password !== passwordRepeat) {
                 passwordSelector.addClass('error-border');
                 passwordRepeatSelector.addClass('error-border');
-                $('.register-infoAccount .register-passwordRepeat-error').html("Mật khẩu không trùng khớp!");
+                $('.register-infoAccount .register-passwordRepeat-error').html("Passwords do not match!");
                 checkFlag1 = false;
             }
 
@@ -92,25 +92,25 @@
             $('.register-infoUser .register-address-error').html("");
             if (fullname.length > 255) {
                 fullnameSelector.addClass('error-border');
-                $('.register-infoUser .register-fullname-error').html("Họ và tên quá dài!");
+                $('.register-infoUser .register-fullname-error').html("Full name is too long!");
                 checkFlag2 = false;
             }
 
             if (phone !== "" && (phone.length < 9 || phone.length > 12)) {
                 phoneSelector.addClass('error-border');
-                $('.register-infoUser .register-phone-error').html("Số điện thoại không hợp lệ!");
+                $('.register-infoUser .register-phone-error').html("Invalid phone number!");
                 checkFlag2 = false;
             }
 
             if (email.length > 255) {
                 emailSelector.addClass('error-border');
-                $('.register-infoUser .register-email-error').html("Email quá dài!");
+                $('.register-infoUser .register-email-error').html("Email is too long!");
                 checkFlag2 = false;
             }
 
             if (address.length > 500) {
                 addressSelector.addClass('error-border');
-                $('.register-infoUser .register-address-error').html("Địa chỉ quá dài!");
+                $('.register-infoUser .register-address-error').html("Address is too long!");
                 checkFlag2 = false;
             }
 
@@ -123,7 +123,7 @@
         $('.register-form .register-submit-btn').click(function () {
             var acceptPolicy = $('.register-capcha #register-capcha-checkbox');
             if (acceptPolicy.is(":not(:checked)")) {
-                addDialog('Đăng ký thất bại', 'Vui lòng đồng ý với điều khoảng sử dụng.');
+                addDialog('Registration failed', 'Please agree to the terms of use.');
             } else {
 
                 var username = usernameSelector.val();
@@ -156,7 +156,7 @@
                             "address": address
                         })
                         .setError(function () {
-                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                            addDialog('An error has occurred!', 'Please try again later.');
                         })
                         .setSuccess(function (result) {
                             result = JSON.parse(result);
@@ -212,7 +212,7 @@
                                         errorArray.push(result.data.errors.m_address[i]);
                                     }
                                 }
-                                addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                                addDialog('An error has occurred!', errorArray.join("<br>"));
                             } else {
                                 window.location.href = "";
                             }

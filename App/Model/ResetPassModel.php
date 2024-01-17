@@ -38,7 +38,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldEmail->setValue($email);
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()) {
-            $errors = ['Không có người dùng liên kết với địa chỉ email'];
+            $errors = ['There is no user associated with the email address'];
             return false;
         }
         // Check if exists information before
@@ -47,7 +47,7 @@ class ResetPassModel extends \App\Base\Model {
         $resetPassModel = $resetPassModel->findOne();
 
         if (!$resetPassModel->isEmpty()) {
-            $errors = ['Thông tin cấp lại mật khẩu đã được tạo trước đó, vui lòng kiểm tra lại email, hoặc thực hiện lại sau.'];
+            $errors = ['Password reset information has been previously created, please check your email again, or try again later.'];
             return false;
         }
 
@@ -59,7 +59,7 @@ class ResetPassModel extends \App\Base\Model {
         $this->fieldToken->setValue($token);
         $this->fieldTime->setValue(time());
         if (!$this->add()) {
-            $errors = ['Đã có lỗi xảy ra, vui lòng thực hiện lại sau!'];
+            $errors = ['An error occurred, please try again later!'];
             return false;
         }
 
@@ -71,7 +71,7 @@ class ResetPassModel extends \App\Base\Model {
         // Check record exist
         $resetPass = $this->findOne($errors, [$this->fieldIdUser]);
         if ($resetPass->isEmpty()){
-            $errors = ['Không tìm thấy thông tin đặt lại mật khẩu!'];
+            $errors = ['Password reset information not found!'];
             return $userModel;
         }
         $token = $this->fieldToken->getValue();
@@ -79,14 +79,14 @@ class ResetPassModel extends \App\Base\Model {
 
         // Check time is in 1 hour
         if (time() - $this->fieldTime->getValue() > 60 * 60){
-            $errors = ['Đã quá hạn đặt lại mật khẩu, vui lòng thực hiện lại!'];
+            $errors = ['The password reset deadline has passed, please try again!'];
             $this->delete();
             return $userModel;
         }
 
         // Check token is correct
         if ($token != $this->fieldToken->getValue()){
-            $errors = ['Mã xác thực không chính xác, vui lòng kiểm tra lại thông tin!'];
+            $errors = ['The authentication code is incorrect, please check the information again!'];
             if ($this->fieldNumcheck->getValue() >= 3){
                 $this->delete();
             } else{
@@ -103,7 +103,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldId->setValue($this->fieldIdUser->getValue());
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()){
-            $errors = ['Không tìm thấy thông tin người dùng!'];
+            $errors = ['User information not found!'];
             $this->delete();
             return $userModel;
         }

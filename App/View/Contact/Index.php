@@ -6,8 +6,8 @@ use App\Base\View\MetaData as MetaData;
 class Index extends \App\Base\ViewPublic{
 
     protected function init() {
-        $this->metaData->title = 'Liên hệ';
-        $this->metaData->description = 'Liên hệ với chúng tôi';
+        $this->metaData->title = 'Contact';
+        $this->metaData->description = 'Contact us';
 
         $this->metaData->addCSS(MetaData::ASSET_FOLDER . 'css/contact/index.min.css');
         $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/contact/index.js');

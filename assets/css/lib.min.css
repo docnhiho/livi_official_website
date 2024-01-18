@@ -168,6 +168,50 @@
     content: "\2b";
 }
 
+.myicon-check-cicle:before {
+    content: "\f336";
+}
+
+.myicon-share:before {
+    content: "\F14D";
+}
+
+.myicon-pan-parking:before {
+    content: "\F616";
+}
+
+.myicon-auto:before {
+    content: "\E0B6";
+}
+
+.myicon-target:before {
+    content: "\F648";
+}
+
+.myicon-light:before {
+    content: "\F0EB";
+}
+
+.myicon-plane:before {
+    content: "\F5B0";
+}
+
+.myicon-infinity:before {
+    content: "\F534";
+}
+
+.myicon-local:before {
+    content: "\F3C5";
+}
+
+.myicon-building-check:before {
+    content: "\E4D2";
+}
+
+.myicon-bussiness-man:before {
+    content: "\F508";
+}
+
 /*!
  * Bootstrap Grid v4.6.0 (https://getbootstrap.com/)
  * Copyright 2011-2021 The Bootstrap Authors

@@ -143,6 +143,7 @@ input[type=checkbox], input[type=radio] {
 
 img {
   max-width: 100%;
+  font-size: 0;
 }
 
 table {
@@ -706,6 +707,22 @@ label {
   background: #fff;
 }
 
+.bg-dark-origin {
+  background: #1A2B6D;
+}
+
+.bg-light-origin {
+  background: #4682B4;
+}
+
+.bg-dark {
+  background: #2e4bbf;
+}
+
+.bg-light {
+  background: #8db3d3;
+}
+
 .border {
   border: 1px solid;
 }
@@ -857,15 +874,14 @@ label {
   }
 }
 
-.main-title {
+.main-title, .title-twoSide {
   display: inline-block;
   position: relative;
-  padding: 7.5px 0px;
+  padding: 7.5px 0;
   margin-bottom: 30px;
-  font-weight: 300;
   color: #001d5c;
 }
-.main-title:before, .main-title:after {
+.main-title:before, .title-twoSide:before, .main-title:after, .title-twoSide:after {
   content: "";
   position: absolute;
   width: 75%;
@@ -874,15 +890,50 @@ label {
   border-width: 0px 0px 1px 0px;
   border-image-slice: 1;
 }
-.main-title:before {
+.main-title:before, .title-twoSide:before {
   bottom: 0;
   left: 0;
-  border-image-source: linear-gradient(to right, #C14BFF, #916CFF, #5C8FFF);
+  border-image-source: linear-gradient(to right, #1A2B6D, #4682B4);
 }
-.main-title:after {
+.main-title:after, .title-twoSide:after {
   bottom: -3px;
   right: 0;
-  border-image-source: linear-gradient(to right, #5C8FFF, #C14BFF, #916CFF);
+  border-image-source: linear-gradient(to right, #4682B4, #1A2B6D);
+}
+
+@media only screen and (min-width: 768px) {
+  .title-twoSide {
+    display: block;
+    text-align: center;
+  }
+  .title-twoSide:before, .title-twoSide:after {
+    display: none;
+  }
+  .title-twoSide-main {
+    position: relative;
+    display: inline-block;
+    max-width: 32%;
+  }
+  .title-twoSide-main .theLine {
+    position: absolute;
+    border-bottom-style: solid;
+    border-width: 0 0 1px 0;
+    border-image-slice: 1;
+    border-image-source: #1A2B6D;
+  }
+  .title-twoSide-main .theLine.reverse {
+    left: 102%;
+  }
+  .title-twoSide-main .theLine-short {
+    width: 70%;
+    top: calc(50% - 1px);
+    left: -72%;
+  }
+  .title-twoSide-main .theLine-long {
+    width: 100%;
+    top: calc(50% + 1px);
+    left: -102%;
+  }
 }
 
 /* max width 1200px */

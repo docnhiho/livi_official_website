@@ -1,0 +1,177 @@
+@import "../../_common.scss";
+
+.service-aiParking{
+  &-item{
+    margin-bottom: 100px;
+  }
+  &-banner{}
+  &-define{
+    &-content{
+      &-logo{
+        margin-bottom: 30px;
+      }
+      @include responsiveMin(576px){
+        display: flex;
+        align-items: center;
+        &-logo{
+          margin-bottom: 0;
+          margin-right: 30px;
+        }
+      }
+    }
+  }
+  &-feature{
+    &-item{
+      perspective: 1000px;
+      height: 300px;
+      margin-bottom: 20px;
+      &-content{
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.5s ease;
+        .front, .back {
+          padding: 7.5px 15px;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          backface-visibility: hidden;
+          flex-direction: column;
+        }
+        .front {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .back {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transform: rotateY(180deg);
+          @include responsiveSpace(768px, 890px){
+            font-size: 14px;
+          }
+        }
+      }
+      &:hover{
+        .service-aiParking-feature-item-content{
+          transform: rotateY(180deg);
+        }
+      }
+    }
+  }
+  &-coreValue{
+    &-title{
+      position: relative;
+      width: fit-content;
+      padding: 7.5px 15px;
+      margin-bottom: 50px;
+      &:before, &:after{
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 100%;
+        border-bottom: 2px solid $main-color-dark;
+        border-left: 2px solid $main-color-dark;
+        border-bottom-left-radius: 5px;
+      }
+      &:before{
+        top: 0;
+        left: 0;
+      }
+      &:after{
+        top: 3px;
+        left: 3px;
+      }
+    }
+    &-content{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      &-item{
+        position: relative;
+        padding: 7.5px 15px;
+        border: 1px solid;
+        width: 300px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: $main-bg-light;
+        margin-bottom: 100px;
+        &:before, &:after{
+          content: "";
+          position: absolute;
+          height: 100px;
+          width: 100px;
+          border-left: 1px solid;
+          border-right: 1px solid;
+          bottom: -100px;
+          background: $main-color-light;
+        }
+        &:nth-child(1), &:nth-child(2), &:nth-child(4){
+          &:before{
+            display: none;
+          }
+          &:after{
+            left: 100px;
+          }
+        }
+        &:nth-child(3){
+          &:before{
+            left: 0;
+          }
+          &:after{
+            left: 200px;
+          }
+        }
+        &:nth-child(5){
+          &:before, &:after{
+            display: none;
+          }
+        }
+      }
+    }
+  }
+  &-demo{
+    &-title{
+      position: relative;
+      width: fit-content;
+      padding: 7.5px 15px;
+      margin-bottom: 50px;
+      &:before, &:after{
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: 100%;
+        border-bottom: 2px solid $main-color-dark;
+        border-right: 2px solid $main-color-dark;
+        border-bottom-right-radius: 5px;
+      }
+      &:before{
+        top: 0;
+        left: 0;
+      }
+      &:after{
+        top: 3px;
+        left: 3px;
+      }
+    }
+    &-content{
+      .service-aiParking-demo-moreInfo{
+        display: flex;
+        justify-content: center;
+        &-item{
+          text-align: center;
+          display: inline-block;
+          padding: 15px;
+          margin: 15px;
+          box-shadow: 0 0 10px 5px #ccc;
+          border-radius: 10px;
+        }
+      }
+    }
+  }
+}

@@ -182,7 +182,7 @@ abstract class ViewPublic extends View {
                 'title' => 'Home',
             ],
             'service' => [
-                'link'  => 'service.html',
+                'link'  => 'aiparking.html',
                 'title' => 'Service',
             ],
             'technology'    => [

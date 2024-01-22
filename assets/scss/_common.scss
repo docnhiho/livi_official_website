@@ -9,7 +9,7 @@ $main-color-blue-light: #7fb0f9;
 $main-color-dark: #1A2B6D;
 $main-color-light: #4682B4;
 
-$main-bg-dark: rgba($main-color-dark,0.5);
+$main-bg-dark: lighten($main-color-dark, 20%);
 $main-bg-light: lighten($main-color-light, 20%);
 // animation
 

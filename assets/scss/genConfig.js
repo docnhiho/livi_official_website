@@ -10,6 +10,7 @@ exports.list = {
     // "files/admin/dashboard.scss":         "../css/admin/dashboard.css",
     // "files/admin/settingParam.scss":      "../css/admin/settingParam.css",
     // "files/admin/user.scss":              "../css/admin/user.css",
-    "files/home/index.scss":              "../css/home/index.css",
-     "files/contact/index.scss":           "../css/contact/index.css",
+    // "files/home/index.scss":              "../css/home/index.css",
+    // "files/contact/index.scss":           "../css/contact/index.css",
+     "files/service/aiParking.scss":           "../css/service/aiParking.css",
 }

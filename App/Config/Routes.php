@@ -20,7 +20,11 @@ class Routes extends \Core\Config\Routes {
                 self::KEY_MODE => self::VALUE_MODE_REDIRECT
             ],
 
-
+            [
+                self::KEY_FROM => '^aiparking\.html',
+                self::KEY_TO => 'aiParking/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
             [
                 self::KEY_FROM => '^contact\.html',
                 self::KEY_TO => 'contact/index',

@@ -499,7 +499,7 @@ class Db implements DbIF {
             }
 
             $this->result = $this->statement->execute();
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             $this->result = false;
             $this->error = $ex->getCode();
             $this->errorText = $ex->getMessage();

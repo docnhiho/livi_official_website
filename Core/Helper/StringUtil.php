@@ -81,7 +81,7 @@ class StringUtil {
     }
 
     public static function toHtml(string $str): string{
-        // Double encode have to set as false, if change, let to considering
+        // Double encode have to set as true, if change, let to considering
         $str = \htmlspecialchars($str, ENT_HTML5 | ENT_QUOTES, 'utf-8', true);
         return $str;
     }

@@ -10,16 +10,7 @@ class Logger extends \Core\Config\Logger {
      * @return array
      */
     public static function logLevels(): array{
-        return [
-            LogLevel::EMERGENCY,
-            LogLevel::ALERT,
-            LogLevel::CRITICAL,
-            LogLevel::ERROR,
-            LogLevel::WARNING,
-            LogLevel::INFO,
-            LogLevel::DEBUG,
-            LogLevel::NOTICE
-        ];
+        return [];
     }
 
     /**
@@ -28,6 +19,6 @@ class Logger extends \Core\Config\Logger {
      */
     public static function logFile(): string {
         $now = date('Ymd');
-        return '';
+        return __DIR__ . '/../logs/log_' . $now . '.txt';
     }
 }

@@ -28,6 +28,6 @@ class Logger extends \Core\Config\Logger {
      */
     public static function logFile(): string {
         $now = date('Ymd');
-        return __DIR__ . '/../logs/log_' . $now . '.txt';
+        return '';
     }
 }

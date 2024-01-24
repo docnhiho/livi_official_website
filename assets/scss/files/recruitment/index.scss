@@ -1,0 +1,53 @@
+@import "../../_common.scss";
+
+.recruitment{
+  &-item{
+    margin-bottom: 100px;
+    position: relative;
+  }
+  &-shape{
+    display: flex;
+    justify-content: center;
+    &-frame{
+      display: flex;
+      align-items: center;
+      height: 50px;
+      padding: 7.5px 15px;
+      background: $main-bg-light;
+      border-bottom: 2px solid #fff;
+      &:last-child{
+        border-bottom: none;
+      }
+    }
+    &-left, &-right{
+      display: inline-block;
+      width: 49%;
+      background: $main-bg-light;
+      overflow: hidden;
+    }
+    &-left{
+      padding-right: 75px;
+      border-top-left-radius: 15px;
+      border-bottom-left-radius: 15px;
+      &-text{
+        justify-content: end;
+      }
+    }
+    &-middle{
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      padding: 20px;
+      border: 2px solid $main-color-light;
+      border-radius: 50%;
+      top:0;
+      left: 50%;
+      margin-left: -75px;
+    }
+    &-right{
+      padding-left: 75px;
+      border-top-right-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+  }
+}

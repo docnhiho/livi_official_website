@@ -5,13 +5,23 @@
     margin-bottom: 100px;
     position: relative;
   }
+  &-banner{
+    background-image: url("assets/img/page/recruitment/banner.jpg");
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding-top: 150px;
+    padding-bottom: 300px;
+    h2{
+      text-shadow: 2px 2px 2px $main-color-dark;
+      font-size: 2rem;
+      -webkit-text-stroke: 1px $main-color-dark;
+    }
+  }
   &-shape{
-    display: flex;
-    justify-content: center;
     &-frame{
       display: flex;
       align-items: center;
-      height: 50px;
       padding: 7.5px 15px;
       background: $main-bg-light;
       border-bottom: 2px solid #fff;
@@ -22,32 +32,36 @@
     &-left, &-right{
       display: inline-block;
       width: 49%;
-      background: $main-bg-light;
       overflow: hidden;
     }
     &-left{
-      padding-right: 75px;
-      border-top-left-radius: 15px;
-      border-bottom-left-radius: 15px;
       &-text{
         justify-content: end;
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;
+        padding-right: 50px;
+        &:nth-child(odd){
+          margin-left: 20px;
+        }
       }
     }
     &-middle{
       position: absolute;
-      width: 150px;
-      height: 150px;
       padding: 20px;
       border: 2px solid $main-color-light;
-      border-radius: 50%;
+      border-radius: 50em;
       top:0;
       left: 50%;
-      margin-left: -75px;
     }
     &-right{
-      padding-left: 75px;
-      border-top-right-radius: 15px;
-      border-bottom-right-radius: 15px;
+      &-text{
+        border-top-right-radius: 15px;
+        border-bottom-right-radius: 15px;
+        padding-left: 50px;
+        &:nth-child(odd){
+          margin-right: 20px;
+        }
+      }
     }
   }
 }

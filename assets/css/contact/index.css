@@ -1,11 +1,33 @@
-.contact-page .contact-item {
+.contact-page .contact-banner {
+  padding-top: 300px;
+  background-image: url("assets/img/page/contact/ai-contact-center.jpeg");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-bottom: 150px;
+}
+@media only screen and (min-width: 992px) {
+  .contact-page .contact-banner {
+    padding-top: 450px;
+  }
+}
+.contact-page .contact-banner .container {
+  overflow: visible;
+}
+.contact-page .contact-banner .contact-greeting {
+  margin-bottom: -50px;
+}
+.contact-page .contact-content {
+  overflow: hidden;
+}
+.contact-page .contact-content .contact-item {
   -webkit-box-shadow: 0 1px 2px 1px rgba(0, 0, 0, 0.1);
   box-shadow: 0 1px 2px 1px rgba(0, 0, 0, 0.1);
   margin-left: 20px;
   margin-right: 20px;
   border-radius: 5px;
 }
-.contact-page .contact-item .contact-department {
+.contact-page .contact-content .contact-item .contact-department {
   position: relative;
   padding: 7.5px 15px;
   background-color: #7fb0f9;
@@ -14,11 +36,11 @@
   border-radius: 0 6px 6px 0;
 }
 @media only screen and (max-width: 768px) {
-  .contact-page .contact-item .contact-department {
+  .contact-page .contact-content .contact-item .contact-department {
     margin-bottom: 30px;
   }
 }
-.contact-page .contact-item .contact-department:before {
+.contact-page .contact-content .contact-item .contact-department:before {
   position: absolute;
   content: "";
   top: 100%;

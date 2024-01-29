@@ -1830,13 +1830,15 @@ footer .footer-bg .footer-copyRight .footer-copyRight-content {
 }
 .container .contact-greeting {
   font-size: 20px;
-  background-color: #916cff;
-  color: #fff;
+  background: #fff;
+  color: #1A2B6D;
   padding: 30px;
   border-radius: 50%/100vw;
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
+  box-shadow: 10px 10px 20px #ccc;
+  border: 1px solid #ccc;
 }
 
 /* end fly bubbles */

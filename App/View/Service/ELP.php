@@ -13,8 +13,8 @@ class ELP extends \App\Base\ViewPublic {
     }
 
     protected function init() {
-        $this->metaData->title = "AI Parking";
-        $this->metaData->description = "AI Parking application, find and share parking lot easy";
+        $this->metaData->title = "ELP-Easy Learning Platform for everyone";
+        $this->metaData->description = "Visually impaired-friendly video conference platform";
         // For css
         $this->metaData->addCSS(MetaData::ASSET_FOLDER . "css/service/elp.css", Css::RENDER_PLAIN);
         // For js

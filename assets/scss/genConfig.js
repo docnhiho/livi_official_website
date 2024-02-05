@@ -13,5 +13,6 @@ exports.list = {
     // "files/home/index.scss":              "../css/home/index.css",
     // "files/contact/index.scss":           "../css/contact/index.css",
     // "files/service/aiParking.scss":           "../css/service/aiParking.css",
-     "files/recruitment/index.scss":           "../css/recruitment/index.css",
+    "files/service/elp.scss":           "../css/service/elp.css",
+     // "files/recruitment/index.scss":           "../css/recruitment/index.css",
 }

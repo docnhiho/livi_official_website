@@ -26,6 +26,11 @@ class Routes extends \Core\Config\Routes {
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
             [
+                self::KEY_FROM => '^elp\.html',
+                self::KEY_TO => 'elp/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
+            [
                 self::KEY_FROM => '^recruitment\.html',
                 self::KEY_TO => 'recruitment/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT

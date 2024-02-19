@@ -89,7 +89,7 @@
                             }
                             addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
                         } else {
-                            showMessage("Cập nhật thông tin thành công!").msgSuccess();
+                            showMessage("Successfully updated!").msgSuccess();
                         }
                     })
                     .ajaxCall();

@@ -116,11 +116,11 @@
                                     errorArray.push(result.data.errors.id[i]);
                                 }
                             }
-                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                            addDialog('An error has occurred!', errorArray.join("<br>"));
                         } else {
                             closeDialog();
                             self.loadlist();
-                            showMessage("Cập nhật thành công.").msgSuccess();
+                            showMessage("Update successful.").msgSuccess();
                         }
                     })
                     .ajaxCall();

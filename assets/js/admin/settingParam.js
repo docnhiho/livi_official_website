@@ -93,12 +93,12 @@
                                             "id": idGroupDeleted
                                         })
                                         .setError(function () {
-                                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                            addDialog('An error has occurred!', 'Please try again later.');
                                         })
                                         .setSuccess(function () {
                                             closeDialog();
                                             refresh();
-                                            showMessage("Xóa nhóm thông số thành công").msgSuccess();
+                                            showMessage("Delete parameter group successfully").msgSuccess();
                                         })
                                         .ajaxCall();
                             });
@@ -152,11 +152,11 @@
                                                         errorArray.push(resultReceive.data.errors.m_note[i]);
                                                     }
                                                 }
-                                                addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                                                addDialog('An error has occurred!', errorArray.join("<br>"));
                                             } else {
                                                 closeDialog();
                                                 refresh();
-                                                showMessage("Chỉnh sửa nhóm thông số thành công").msgSuccess();
+                                                showMessage("Parameter group editing successful").msgSuccess();
                                             }
                                         })
                                         .ajaxCall();
@@ -182,11 +182,11 @@
                                         "value": value
                                     })
                                     .setError(function () {
-                                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                        addDialog('An error has occurred!', 'Vui lòng thực hiện lại sau.');
                                     })
                                     .setSuccess(function () {
                                         refresh();
-                                        showMessage("Chỉnh sửa thông số thành công").msgSuccess();
+                                        showMessage("Parameter editing successful").msgSuccess();
                                     })
                                     .ajaxCall();
 
@@ -213,12 +213,12 @@
                                             "name": name
                                         })
                                         .setError(function () {
-                                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                            addDialog('An error has occurred!', 'Please try again later.');
                                         })
                                         .setSuccess(function () {
                                             closeDialog();
                                             refresh();
-                                            showMessage("Xóa thông số thành công").msgSuccess();
+                                            showMessage("Deleted parameters successfully").msgSuccess();
                                         })
                                         .ajaxCall();
                             });
@@ -282,11 +282,11 @@
                                         errorArray.push(resultReceive.data.errors.m_comment[i]);
                                     }
                                 }
-                                addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                                addDialog('An error has occurred!', errorArray.join("<br>"));
                             } else {
                                 closeDialog();
                                 refresh();
-                                showMessage("Thêm thông số thành công").msgSuccess();
+                                showMessage("Added parameters successfully").msgSuccess();
                             }
                         })
                         .ajaxCall();
@@ -329,11 +329,11 @@
                                         errorArray.push(resultReceive.data.errors.m_note[i]);
                                     }
                                 }
-                                addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                                addDialog('An error has occurred!', errorArray.join("<br>"));
                             } else {
                                 closeDialog();
                                 refresh();
-                                showMessage("Thêm nhóm thông số thành công").msgSuccess();
+                                showMessage("Add parameter group successfully").msgSuccess();
                             }
                         })
                         .ajaxCall();

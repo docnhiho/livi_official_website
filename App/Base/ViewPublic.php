@@ -180,22 +180,57 @@ abstract class ViewPublic extends View {
             'home'    => [
                 'link'  => '',
                 'title' => 'Home',
+                'submenu1' => '',
+                'link1'  => '',
+                'submenu2' => '',
+                'link2'  => '',
+                'submenu3' => '',
+                'link3'  => '',
+                'class' => ''
             ],
             'service' => [
                 'link'  => 'aiparking.html',
                 'title' => 'Service',
+                'submenu1' => 'AI Parking',
+                'link1'  => 'aiparking.html',
+                'submenu2' => 'ELP',
+                'link2'  => 'elp.html',
+                'submenu3' => 'XTALAB',
+                'link3'  => 'xtalab.html',
+                'class' => 'active'
             ],
             'technology'    => [
-                'link'  => 'technology.html',
+                'link'  => '',
                 'title' => 'Technology',
+                'submenu1' => 'Blog',
+                'link1'  => 'https://blog.naver.com/livi_livi',
+                'submenu2' => 'Youtube',
+                'link2'  => 'https://www.youtube.com/@user-jn4pr4ql9n',
+                'submenu3' => '',
+                'link3'  => '',
+                'class' => 'active'
             ],
             'recruitment'    => [
                 'link'  => 'recruitment.html',
                 'title' => 'Recruitment',
+                'submenu1' => '',
+                'link1'  => '',
+                'submenu2' => '',
+                'link2'  => '',
+                'submenu3' => '',
+                'link3'  => '',
+                'class' => ''
             ],
             'contact' => [
                 'link'  => 'contact.html',
                 'title' => 'Contact',
+                'submenu1' => '',
+                'link1'  => '',
+                'submenu2' => '',
+                'link2'  => '',
+                'submenu3' => '',
+                'link3'  => '',
+                'class' => ''
             ],
         ];
         $menuActive = $this->getHeaderMenuActive();
@@ -205,6 +240,13 @@ abstract class ViewPublic extends View {
                 'active_class' => $menuActive[0] == $menuKey ? 'active' : '',
                 'link'         => $menuItem['link'],
                 'title'        => $menuItem['title'],
+                'submenu1'        => $menuItem['submenu1'],
+                'link1'         => $menuItem['link1'],
+                'submenu2'        => $menuItem['submenu2'],
+                'link2'         => $menuItem['link2'],
+                'submenu3'        => $menuItem['submenu3'],
+                'link3'         => $menuItem['link3'],
+                'class'         => $menuItem['class'],
             ]);
         }
         return $str;

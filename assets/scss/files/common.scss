@@ -1083,7 +1083,6 @@ header {
         .header-item-menu {
           display: block;
           margin-bottom: 7.5px;
-
           &.active {
             .header-link-menu {
               font: {
@@ -1092,28 +1091,52 @@ header {
               };
             }
           }
+          .sub-menu{
+            margin-left: 10px;
+          }
         }
 
         @include responsiveMin(768px) {
           display: block;
-          position: static;
+          position: relative;
           width: 100%;
           border: none;
           background-color: transparent;
           padding: 0;
           .header-item-menu {
             display: inline-block;
+            position: relative;
             padding: 7.5px;
             margin-bottom: 0px;
-
             &:hover, &.active {
               background-color: $main-bg-light;
               border-radius: 30px;
             }
+            .sub-menu{
+              display: none;
+              position: absolute;
+              top: 110%;
+              left: 0;
+              background-color: #fff;
+              border: 1px solid #ccc;
+              border-radius: 10px;
+              &.active{
+                padding: 7.5px 15px;
+                width: 110px;
+                .header-link-submenu{
+                  margin-bottom: 7.5px;
+                  &:last-child{
+                    margin-bottom: 0;
+                  }
+                }
+              }
+              .header-link-submenu{
+                display: block;
+              }
+            }
           }
         }
       }
-
     }
 
     .header-lang {

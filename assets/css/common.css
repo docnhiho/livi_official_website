@@ -1339,10 +1339,13 @@ header .header-main .header-menu-box .header-menu .header-item-menu.active .head
   font-size: 120%;
   font-weight: 600;
 }
+header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu {
+  margin-left: 10px;
+}
 @media only screen and (min-width: 768px) {
   header .header-main .header-menu-box .header-menu {
     display: block;
-    position: static;
+    position: relative;
     width: 100%;
     border: none;
     background-color: transparent;
@@ -1350,12 +1353,35 @@ header .header-main .header-menu-box .header-menu .header-item-menu.active .head
   }
   header .header-main .header-menu-box .header-menu .header-item-menu {
     display: inline-block;
+    position: relative;
     padding: 7.5px;
     margin-bottom: 0px;
   }
   header .header-main .header-menu-box .header-menu .header-item-menu:hover, header .header-main .header-menu-box .header-menu .header-item-menu.active {
     background-color: #8db3d3;
     border-radius: 30px;
+  }
+  header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+  }
+  header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu.active {
+    padding: 7.5px 15px;
+    width: 110px;
+  }
+  header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu.active .header-link-submenu {
+    margin-bottom: 7.5px;
+  }
+  header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu.active .header-link-submenu:last-child {
+    margin-bottom: 0;
+  }
+  header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu .header-link-submenu {
+    display: block;
   }
 }
 header .header-main .header-lang {

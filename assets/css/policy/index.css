@@ -1,0 +1,12 @@
+table {
+  border: none;
+}
+table thead {
+  border-bottom: 2px solid #000;
+}
+table tr {
+  border-bottom: 1px solid #ccc;
+}
+table tr td, table tr th {
+  border: none;
+}

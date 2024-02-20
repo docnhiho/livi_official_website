@@ -45,6 +45,11 @@ class Routes extends \Core\Config\Routes {
                 self::KEY_TO => 'contact/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
+            [
+                self::KEY_FROM => '^policy\.html',
+                self::KEY_TO => 'policy/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
         ];
     }
 

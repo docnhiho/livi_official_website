@@ -14,6 +14,7 @@ exports.list = {
     // "files/contact/index.scss":           "../css/contact/index.css",
     // "files/service/aiParking.scss":           "../css/service/aiParking.css",
     // "files/service/elp.scss":           "../css/service/elp.css",
-    "files/service/xtalab.scss":           "../css/service/xtalab.css",
-     // "files/recruitment/index.scss":           "../css/recruitment/index.css",
+    // "files/service/xtalab.scss":           "../css/service/xtalab.css",
+    // "files/recruitment/index.scss":           "../css/recruitment/index.css",
+    "files/policy/index.scss":           "../css/policy/index.css",
 }

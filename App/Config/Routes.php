@@ -50,6 +50,16 @@ class Routes extends \Core\Config\Routes {
                 self::KEY_TO => 'policy/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
+            [
+                self::KEY_FROM => '^termsofuse\.html',
+                self::KEY_TO => 'termsofuse/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
+            [
+                self::KEY_FROM => '^company\.html',
+                self::KEY_TO => 'company/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
         ];
     }
 

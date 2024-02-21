@@ -17,4 +17,6 @@ exports.list = {
     // "files/service/xtalab.scss":           "../css/service/xtalab.css",
     // "files/recruitment/index.scss":           "../css/recruitment/index.css",
     "files/policy/index.scss":           "../css/policy/index.css",
+    "files/company/index.scss":           "../css/company/index.css",
+    "files/termsOfUse/index.scss":           "../css/termsOfUse/index.css",
 }

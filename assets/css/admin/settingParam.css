@@ -1,10 +1,10 @@
 .admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item {
-  border: 1px #916CFF solid;
+  border: 1px #4682B4 solid;
   border-radius: 15px;
   overflow: hidden;
 }
 .admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-header {
-  background-color: #eee9fe;
+  background-color: #8db3d3;
 }
 .admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-header .admin-item-group-name {
   font-size: 120%;

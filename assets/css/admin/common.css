@@ -55,7 +55,7 @@
   display: none;
   position: absolute;
   min-width: 120px;
-  top: 60px;
+  top: 35px;
   left: 15px;
   padding: 7.5px 15px;
   border: 1px solid #ccc;
@@ -189,8 +189,8 @@
   overflow: hidden;
 }
 .admin-page .admin-main .admin-navi-left {
-  background-color: #eee9fe;
-  border-right: 1px #916CFF solid;
+  background-color: #8db3d3;
+  border-right: 1px #4682B4 solid;
 }
 .admin-page .admin-main .admin-navi-left .title-active {
   display: none;
@@ -209,12 +209,12 @@
   font-weight: 600;
 }
 .admin-page .admin-main .admin-navi-left .admin-navi-left-fix-minheight .admin-navi-left-content .submenu-item.active {
-  background: #e6e0fe;
-  color: #003dc2;
-  border-left: 1px #b3a0fb solid;
+  background: #7ba7cc;
+  color: #fff;
+  border-left: 1px #4682B4 solid;
   padding-left: 9px;
   margin-left: 5px;
-  border-bottom: 1px #b3a0fb solid;
+  border-bottom: 1px #4682B4 solid;
   border-bottom-left-radius: 20px;
   border-top-left-radius: 20px;
 }
@@ -233,7 +233,7 @@
   display: none;
 }
 .admin-page .admin-main .admin-navi-left .admin-navi-left-fix-minheight .admin-navi-left-content .admin-submenu-box .admin-submenu-item.active {
-  color: #003dc2;
+  color: #1A2B6D;
   position: relative;
 }
 @keyframes iconActive-appear {
@@ -263,21 +263,15 @@
   align-items: center;
   border-bottom: 1px solid #ccc;
   padding-bottom: 7.5px;
+  color: #1A2B6D;
 }
 .admin-page .admin-main .admin-content .admin-content-title .admin-content-title-text {
   display: inline-block;
   margin-left: 5px;
-  font-size: 17px;
   line-height: 1.5;
   text-transform: uppercase;
-  background: linear-gradient(#C14BFF, #916CFF, #5C8FFF);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.admin-page .admin-main .admin-content .admin-content-title .admin-open-btn {
-  background: linear-gradient(#C14BFF, #916CFF, #5C8FFF);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 17px;
+  font-weight: 600;
 }
 @media only screen and (max-width: 768px) {
   .admin-page .admin-main .admin-content .admin-content-title .addNew-btn span {
@@ -314,7 +308,7 @@
 }
 @media only screen and (min-width: 768px) {
   .admin-page .admin-main {
-    border: 1px #916CFF solid;
+    border: 1px #4682B4 solid;
     border-radius: 20px;
   }
   .admin-page .admin-main .admin-navi-left {
@@ -338,11 +332,11 @@ table {
 }
 
 .admin-box {
-  border: 1px #916CFF solid;
+  border: 1px #4682B4 solid;
   border-radius: 10px;
-  background-color: #eee9fe;
+  background-color: #8db3d3;
 }
 
 .link-hover-color:hover {
-  color: #916CFF;
+  color: #4682B4;
 }

@@ -11,7 +11,7 @@
                     .setContentType('application/json')
 
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (resultReceive) {
                         resultReceive = JSON.parse(resultReceive);
@@ -23,8 +23,12 @@
                             });
                             $('.admin-settingParam-page .admin-settingParam-list').append(rendered);
                             if (resultReceive.data[i].id === -1) {
-                                $('.param-group-item-' + i + ' .icon-delete-paramGroup').addClass('hide');
-                                $('.param-group-item-' + i + ' .icon-edit-paramGroup').addClass('hide');
+                                $('.param-group-item-' + i + ' .icon-delete-paramGroup').css({
+                                    'display': 'none'
+                                });
+                                $('.param-group-item-' + i + ' .icon-edit-paramGroup').css({
+                                    'display': 'none'
+                                });
                             }
                             if (resultReceive.data[i].params.length > 0) {
                                 for (var j = 0; j < resultReceive.data[i].params.length; j++) {
@@ -37,7 +41,7 @@
                                     $('.admin-settingParam-page .param-group-item-' + i + ' .admin-item-content').append(rendered);
                                 }
                             } else {
-                                $('.admin-settingParam-page .param-group-item-' + i + ' .admin-item-content').append('Nhóm rỗng!');
+                                $('.admin-settingParam-page .param-group-item-' + i + ' .admin-item-content').append('Empty group!');
                             }
                         }
                         for (var r = 0; r < resultReceive.data.length; r++) {
@@ -76,7 +80,7 @@
                             var nameGroupDeleted = resultReceive.data[index].m_name;
                             var idGroupDeleted = resultReceive.data[index].id;
                             var rendered = temp.render("settingParam-del-groupParam-temp",{nameGroupDeleted: nameGroupDeleted});
-                            addDialog('Xác nhận xóa nhóm thông số', rendered);
+                            addDialog('Confirm deletion of param group', rendered);
                             $('.common-dialog .close-btn').click(function () {
                                 closeDialog();
                             });
@@ -114,7 +118,7 @@
                                 name: name,
                                 note: note
                             });
-                            addDialog("Chỉnh sửa nhóm thông số", rendered);
+                            addDialog("Edit param groups", rendered);
                             $('.common-dialog .close-btn').click(function () {
                                 closeDialog();
                             });
@@ -135,20 +139,20 @@
                                             "note": newNote
                                         })
                                         .setError(function () {
-                                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                            addDialog('An error has occurred!', 'Please try again later.');
                                         })
                                         .setSuccess(function (resultReceive) {
                                             resultReceive = JSON.parse(resultReceive);
                                             if (resultReceive.status === "NG") {
                                                 var errorArray = [];
                                                 if (typeof (resultReceive.data.errors.m_name) !== "undefined") {
-                                                    for (var i = 0; i < resultReceive.data.errors.m_name.length; i++) {
+                                                    for (let i = 0; i < resultReceive.data.errors.m_name.length; i++) {
                                                         errorArray.push(resultReceive.data.errors.m_name[i]);
                                                     }
                                                 }
 
                                                 if (typeof (resultReceive.data.errors.m_note) !== "undefined") {
-                                                    for (var i = 0; i < resultReceive.data.errors.m_note.length; i++) {
+                                                    for (let i = 0; i < resultReceive.data.errors.m_note.length; i++) {
                                                         errorArray.push(resultReceive.data.errors.m_note[i]);
                                                     }
                                                 }
@@ -182,7 +186,7 @@
                                         "value": value
                                     })
                                     .setError(function () {
-                                        addDialog('An error has occurred!', 'Vui lòng thực hiện lại sau.');
+                                        addDialog('An error has occurred!', 'Please try again later.');
                                     })
                                     .setSuccess(function () {
                                         refresh();
@@ -242,7 +246,7 @@
         //add param
         $('.admin-page .admin-settingParam-page .admin-settingParam-addParam-btn').click(function () {
             var rendered = temp.render("settingParam-addNew-param-temp", "");
-            addDialog("Thêm thông số", rendered);
+            addDialog("Add param", rendered);
 
             $('.common-dialog .admin-settingParam-addParam').click(function () {
                 var name = $('.common-dialog #admin-addParam-name').val();
@@ -260,7 +264,7 @@
                             "comment": cmt
                         })
                         .setError(function () {
-                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                            addDialog('An error has occurred!', 'Please try again later.');
                         })
                         .setSuccess(function (resultReceive) {
                             resultReceive = JSON.parse(resultReceive);
@@ -296,7 +300,7 @@
         //add group param
         $('.admin-page .admin-settingParam-page .admin-settingParam-addGroup-btn').click(function () {
             var rendered = temp.render("settingParam-addNew-groupParam-temp", "");
-            addDialog("Thêm nhóm thông số", rendered);
+            addDialog("Add param group", rendered);
 
             $('.common-dialog .admin-settingParam-addGroup').click(function () {
                 var name = $('.common-dialog #admin-addGroup-name').val();
@@ -312,7 +316,7 @@
                             "note": note
                         })
                         .setError(function () {
-                            addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                            addDialog('An error has occurred!', 'Please try again later.');
                         })
                         .setSuccess(function (resultReceive) {
                             resultReceive = JSON.parse(resultReceive);

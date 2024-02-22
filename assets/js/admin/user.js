@@ -26,7 +26,7 @@
                     .setUrl('AdminUserAPI/list')
                     .setMethod('get')
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (rawResult) {
                         result = JSON.parse(rawResult);
@@ -73,13 +73,13 @@
                 }
             });
             if (editItem == false) {
-                alert("Không thể sửa người dùng");
+                alert("Can not edit this user");
             } else {
                 var str = this.templateUtil.render(this.templates.formEdit, {
                     'id': editItem.id,
                     'title': editItem.m_title
                 });
-                addDialog('Chỉnh sửa người dùng', str);
+                addDialog('Edit user information', str);
 
                 // Set value for edit form
                 var userRoleSelector = $("#admin-user-formEdit-role").myBindOptions();
@@ -105,7 +105,7 @@
                         "role": role
                     })
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -135,7 +135,7 @@
                         "id": id
                     })
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -146,7 +146,7 @@
                                     errorArray.push(result.data.errors.id[i]);
                                 }
                             }
-                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                            addDialog('An error has occurred!', errorArray.join("<br>"));
                         } else {
                             closeDialog();
                             self.loadlist();
@@ -164,7 +164,7 @@
                         "id": id
                     })
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -175,7 +175,7 @@
                                     errorArray.push(result.data.errors.id[i]);
                                 }
                             }
-                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                            addDialog('An error has occurred!', errorArray.join("<br>"));
                         } else {
                             closeDialog();
                             self.loadlist();
@@ -193,7 +193,7 @@
                         "id": id
                     })
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -204,7 +204,7 @@
                                     errorArray.push(result.data.errors.id[i]);
                                 }
                             }
-                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                            addDialog('An error has occurred!', errorArray.join("<br>"));
                         } else {
                             closeDialog();
                             self.loadlist();

@@ -57,7 +57,7 @@
                 display: none;
                 position: absolute;
                 min-width: 120px;
-                top: 60px;
+                top: 35px;
                 left: 15px;
                 padding: 7.5px 15px;
                 border: 1px solid #ccc;
@@ -187,8 +187,8 @@
         flex-flow: row;
         overflow: hidden;
         .admin-navi-left{
-            background-color: lighten($main-color-violet-light, 15%);
-            border-right: 1px $main-color-violet solid;
+            background-color: $main-bg-light;
+            border-right: 1px $main-color-light solid;
             .title-active{
                 display: none;
             }
@@ -207,12 +207,12 @@
                             font-weight: 600;
                         }
                         &.active{
-                            background: lighten($main-color-violet-light, 13%);
-                            color: darken($main-color-blue, 30%);
-                            border-left: 1px #b3a0fb solid;
+                            background: lighten($main-color-light, 15%);
+                            color: #fff;
+                            border-left: 1px $main-color-light solid;
                             padding-left: 9px;
                             margin-left: 5px;
-                            border-bottom: 1px #b3a0fb solid;
+                            border-bottom: 1px $main-color-light solid;
                             border-bottom-left-radius: 20px;
                             border-top-left-radius: 20px;
                         }
@@ -230,7 +230,7 @@
                                 display: none;
                             }
                             &.active{
-                                color: darken($main-color-blue, 30%);
+                                color: $main-color-dark;
                                 position: relative;
 
                                 @include keyFrames(iconActive-appear){
@@ -269,16 +269,16 @@
                 align-items: center;
                 border-bottom: 1px solid #ccc;
                 padding-bottom: 7.5px;
+                color: $main-color-dark;
                 .admin-content-title-text{
                     display: inline-block;
                     margin-left: 5px;
-                    font-size: 17px;
                     line-height: 1.5;
                     text-transform: uppercase;
-                    @include textColorLinear;
-                }
-                .admin-open-btn{
-                    @include textColorLinear;
+                    font:{
+                        size: 17px;
+                        weight: 600;
+                    }
                 }
                 .addNew-btn{
                     @include responsiveMax(768px){
@@ -317,7 +317,7 @@
             }
         }
         @include responsiveMin(768px){
-            border: 1px $main-color-violet solid;
+            border: 1px $main-color-light solid;
             border-radius: 20px;
             .admin-navi-left{
                 flex: 0 0 200px;
@@ -343,12 +343,12 @@ table{
 
 //class util
 .admin-box{
-    border: 1px $main-color-violet solid;
+    border: 1px $main-color-light solid;
     border-radius: 10px;
-    background-color: lighten($main-color-violet-light, 15%);
+    background-color: $main-bg-light;
 }
 .link-hover-color{
     &:hover{
-        color: $main-color-violet;
+        color: $main-color-light;
     }
 }

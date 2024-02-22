@@ -35,7 +35,7 @@
                         "address": address
                     })
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -87,7 +87,7 @@
                                     errorArray.push(result.data.errors.m_address[i]);
                                 }
                             }
-                            addDialog('Đã có lỗi xảy ra!', errorArray.join("<br>"));
+                            addDialog('An error has occurred!', errorArray.join("<br>"));
                         } else {
                             showMessage("Successfully updated!").msgSuccess();
                         }
@@ -136,12 +136,12 @@
                                     "avatar": result
                                 })
                                 .setError(function () {
-                                    addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                                    addDialog('An error has occurred!', 'Please try again later.');
                                 })
                                 .setSuccess(function (resultReceive) {
                                     resultReceive = JSON.parse(resultReceive);
                                     if (resultReceive.status === "NG") {
-                                        addDialog('Đã có lỗi xảy ra!', 'Cập nhật ảnh đại diện không thành công, vui lòng thừ lại.');
+                                        addDialog('An error has occurred!', 'Cập nhật ảnh đại diện không thành công, vui lòng thừ lại.');
                                     } else {
                                         window.location.href = "user";
                                     }

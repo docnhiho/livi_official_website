@@ -24,7 +24,7 @@
                     .setUrl('AdminDashboardAPI/statistic')
                     .setMethod('get')
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (rawResult) {
                         result = JSON.parse(rawResult);
@@ -46,7 +46,7 @@
                     .setUrl('AdminDashboardAPI/newUser')
                     .setMethod('get')
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (rawResult) {
                         result = JSON.parse(rawResult);
@@ -59,7 +59,7 @@
             if (result.status == 'NG') {
                 this.selector.listNewUser.text(result.msg);
             } else if (result.data.length == 0){
-                this.selector.listNewUser.text('Danh sách trống');
+                this.selector.listNewUser.text('Empty list');
             } else {
                 this.selector.listNewUser.html("");
                 result.data.forEach(function (item, idx) {
@@ -86,7 +86,7 @@
                     .setUrl('AdminDashboardAPI/onlineUser')
                     .setMethod('get')
                     .setError(function () {
-                        addDialog('Đã có lỗi xảy ra!', 'Vui lòng thực hiện lại sau.');
+                        addDialog('An error has occurred!', 'Please try again later.');
                     })
                     .setSuccess(function (rawResult) {
                         result = JSON.parse(rawResult);
@@ -99,7 +99,7 @@
             if (result.status == 'NG') {
                 this.selector.listOnlineUser.text(result.msg);
             } else if (result.data.length == 0){
-                this.selector.listOnlineUser.text('Danh sách trống');
+                this.selector.listOnlineUser.text('Empty list');
             } else {
                 this.selector.listOnlineUser.html("");
                 result.data.forEach(function (item, idx) {

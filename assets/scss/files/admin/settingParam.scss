@@ -4,11 +4,11 @@
     .admin-settingParam-content{
         .admin-settingParam-list{
             .admin-settingParam-item{
-                border: 1px $main-color-violet solid;
+                border: 1px $main-color-light solid;
                 border-radius: 15px;
                 overflow: hidden;
                 .admin-item-header{
-                    background-color: lighten($main-color-violet-light, 15%);
+                    background-color: $main-bg-light;
                     .admin-item-group-name{
                         font-size: 120%;
                     }

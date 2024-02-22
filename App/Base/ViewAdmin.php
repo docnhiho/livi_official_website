@@ -83,33 +83,33 @@ abstract class ViewAdmin extends View {
     private function getAdminNav(): string {
         $ar_action       = [
             'dashboard' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Thống kê</span>",
+                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Dashboard</span>",
                 'quyen' => 2,
                 'link'  => 'admin/dashboard'
             ],
             'setting'   => [
-                'label'   => "<i class='fa fa-cogs'></i><span class='margin-left submenu-item-title title-active'> Cài đặt</span>",
+                'label'   => "<i class='fa fa-cogs'></i><span class='margin-left submenu-item-title title-active'> Setting</span>",
                 'quyen'   => 2,
                 'link'    => 'admin/setting',
                 'subMenu' => [
                     'setting_param'   => [
-                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Cấu hình website</span>",
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Setting param</span>",
                         'link'  => 'admin/settingParam'
                     ]
                 ]
             ],
             'user'      => [
-                'label' => "<i class='fa fa-users'></i><span class='margin-left submenu-item-title title-active'> Thành viên</span>",
+                'label' => "<i class='fa fa-users'></i><span class='margin-left submenu-item-title title-active'> User</span>",
                 'quyen' => 2,
                 'link'  => 'admin/user'
             ],
             'data'      => [
-                'label'   => "<i class='fa fa-database'></i><span class='margin-left submenu-item-title title-active'> Dữ liệu</span>",
+                'label'   => "<i class='fa fa-database'></i><span class='margin-left submenu-item-title title-active'> Data</span>",
                 'quyen'   => 2,
                 'link'    => 'admin/data',
                 'subMenu' => [
                     'contactForm' => [
-                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Form liên hệ</span>",
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Contact form</span>",
                         'link'  => 'admin/contactForm'
                     ]
                 ]

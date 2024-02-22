@@ -75,8 +75,8 @@ class ParamModel extends \App\Base\Model {
         // Add undefined group
         $list[] = [
             $paramGroupModel->fieldId->name()   => -1,
-            $paramGroupModel->fieldName->name() => 'Nhóm không xác định',
-            $paramGroupModel->fieldNote->name() => 'Bao gồm các thông số chưa được phân nhóm',
+            $paramGroupModel->fieldName->name() => 'Unknown group',
+            $paramGroupModel->fieldNote->name() => 'Includes ungrouped param',
         ];
         
         // Get detail for group

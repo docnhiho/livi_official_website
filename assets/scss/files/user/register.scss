@@ -104,7 +104,7 @@ $requireColor: red;
                 font-style: italic;
                 margin-bottom: 30px;
                 .register-transLogin{
-                    color: $main-color-blue;
+                    color: $main-color-light;
                     font:{
                         style: normal;
                         weight:600;
@@ -147,8 +147,8 @@ $requireColor: red;
             .register-infoUser-item-title{
                 display: flex;
                 align-items: center;
-                padding-left: 0px;
-                padding-right: 0px;
+                padding-left: 0;
+                padding-right: 0;
                 margin-bottom: 15px;
             }
         }
@@ -184,7 +184,7 @@ $requireColor: red;
                 }
                 .register-capcha-highlight{
                     font-style: normal;
-                    color: $main-color-blue;
+                    color: $main-color-light;
                 }
             }
         }

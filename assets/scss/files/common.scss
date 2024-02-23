@@ -551,7 +551,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
   &:after {
     right: 12.5%;
     bottom: -3px;
-    border-color: $main-color-violet;
+    border-color: $main-color-dark;
   }
 
   @include responsiveMax(570px) {
@@ -569,7 +569,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
   position: relative;
   padding: 7.5px 0;
   margin-bottom: 30px;
-  color: darken($main-color-blue, 50%);
+  color: $main-color-dark;
 
   &:before, &:after {
     content: "";

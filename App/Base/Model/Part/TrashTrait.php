@@ -6,10 +6,10 @@ trait TrashTrait{
     public \App\Base\Model\Field\NumberField $fieldTrash;
 
     protected function initTrashTrait(){
-        $this->fieldTrash = SchemaFactory::number('m_trash', "Đã xóa")
+        $this->fieldTrash = SchemaFactory::number('m_trash', "Deleted")
             ->setEnum([
-                TrashIF::VALUE_TRASH__YES => 'Đã xóa',
-                TrashIF::VALUE_TRASH__NO => 'Hoạt động',
+                TrashIF::VALUE_TRASH__YES => 'Deleted',
+                TrashIF::VALUE_TRASH__NO => 'Active',
             ])
             ->setDefault(TrashIF::VALUE_TRASH__NO)
             ->createField();

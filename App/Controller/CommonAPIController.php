@@ -17,7 +17,7 @@ class CommonAPIController extends \App\Base\Controller\APIController {
     }
     
     public function addContactForm() {
-        $this->api->msg = 'Thêm thành công';
+        $this->api->msg = 'Added successful';
         $contactFormModel = new ContactFormModel();
         $contactFormModel->fieldIdUser->setValue(empty($this->userInfo) ? -1: $this->userInfo['id']);
         $contactFormModel->fieldEmail->setValue($this->rawJson['email']);
@@ -27,7 +27,7 @@ class CommonAPIController extends \App\Base\Controller\APIController {
         $ret = $contactFormModel->add($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Thêm không thành công');
+            $this->api->setNG('Add failed');
             $this->api->data = [
                 'errors' => $errors
             ];

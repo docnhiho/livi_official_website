@@ -9,7 +9,7 @@
         width: 100%;
         top: 1px;
         left: 0;
-        background-color: $main-color-violet-light;
+        background-color: $main-bg-light;
         opacity: 0.3;
         z-index: -1;
         .profile-banner-cross{
@@ -30,11 +30,11 @@
         margin-right: auto;
         margin-left: auto;
         padding: 15px;
-        border: 4px $main-color-violet double;
+        border: 4px $main-color-light double;
         border-radius: 30px;
         .profile-title{
             margin-bottom: 30px;
-            border-bottom: 2px $main-color-violet dotted;
+            border-bottom: 2px $main-color-light dotted;
             .img-box-1-1{
                 width: 50px;
             }
@@ -46,18 +46,7 @@
                     weight: 600;
                 }
                 margin-left: 30px;
-                color: $main-color-violet;
-            }
-        }
-        .profile-content{
-            .profile-item {
-                .profile-item-title{
-                }
-                .profile-item-data{
-                }
-            }
-            .profile-sendMsg{
-
+                color: $main-color-light;
             }
         }
     }

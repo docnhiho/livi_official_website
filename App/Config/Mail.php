@@ -8,16 +8,16 @@ class Mail extends \Core\Config\Mail {
     public static function getInfoAccount(): PHPMailer{
         $mail = new PHPMailer(true);
         $mail->isSMTP(); //Send using SMTP
-        $mail->Host = 'websomot.com'; //Set the SMTP server to send through
+        $mail->Host = 'livi.local'; //Set the SMTP server to send through
         $mail->SMTPAuth = true; //Enable SMTP authentication
-        $mail->Username = 'info@websomot.com'; //SMTP username
-        $mail->Password = 'Dn29011994@()!'; //SMTP password
+        $mail->Username = 'info@livi.local'; //SMTP username
+        $mail->Password = 'livi123456789@()!'; //SMTP password
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; //Enable implicit TLS encryption
         $mail->Port = 465;
         $mail->CharSet = 'UTF-8';
 
-        $mail->setFrom('info@websomot.com', 'info@websomot.com');
-        $mail->addReplyTo('info@websomot.com', 'info@websomot.com');
+        $mail->setFrom('info@livi.local', 'info@livi.local');
+        $mail->addReplyTo('info@livi.local', 'info@livi.local');
         return $mail;
     }
 }

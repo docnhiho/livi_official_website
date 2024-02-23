@@ -13,7 +13,7 @@ abstract class AdminAPIController extends APIController {
             $currentUserRole = $this->userInfo['role'] * 1;
         }
         if ($currentUserRole < $minRole) {
-            $this->api->msg = 'Tác vụ không được phép';
+            $this->api->msg = 'Action not allowed';
             $this->api->status = ApiResult::STATUS_NG;
 
             echo $this->api->output();

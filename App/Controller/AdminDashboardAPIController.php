@@ -23,7 +23,7 @@ class AdminDashboardAPIController extends \App\Base\Controller\AdminAPIControlle
     public function statistic() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
 
-        $this->api->msg = 'Tải thống kê thành công';
+        $this->api->msg = 'Load dashboard successfully';
 
         // Total access
         // TODO calc the total access
@@ -59,7 +59,7 @@ class AdminDashboardAPIController extends \App\Base\Controller\AdminAPIControlle
     public function newUser() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
 
-        $this->api->msg = 'Tải top thành viên mới thành công';
+        $this->api->msg = 'Load top new members successfully';
         $userModel      = new UserModel();
         $list           = $userModel->db
                 ->reset()
@@ -82,7 +82,7 @@ class AdminDashboardAPIController extends \App\Base\Controller\AdminAPIControlle
     public function onlineUser() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
 
-        $this->api->msg = 'Tải top thành viên online thành công';
+        $this->api->msg = 'Load recent online members successfully';
         $userModel      = new UserModel();
         $list           = $userModel->db
                 ->reset()

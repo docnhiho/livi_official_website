@@ -18,11 +18,11 @@ abstract class Rating extends \App\Base\Model {
             ->setIsPrimary(true)
             ->createField();
 
-        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'ID entity')
+        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'Entity ID')
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldIdUser = $this->sf::number('m_id_user', 'ID user')
+        $this->fieldIdUser = $this->sf::number('m_id_user', 'User ID')
             ->createField();
 
         $this->fieldStar = $this->sf::number('m_star', 'Star')

@@ -18,22 +18,22 @@ abstract class Category extends \App\Base\Model implements \App\Base\Model\Part\
     public function __construct() {
         parent::__construct();
 
-        $this->fieldId = $this->sf::number('id', 'ID danh mục')
+        $this->fieldId = $this->sf::number('id', 'Category ID')
             ->setIsPrimary(true)
             ->setAutoIncrement(true)
             ->createField();
 
-        $this->fieldTitle = $this->sf::string('m_title', 'Tên danh mục')
+        $this->fieldTitle = $this->sf::string('m_title', 'Category Name')
             ->setMaxLength(100)
             ->createField();
 
-        $this->fieldStatus = $this->sf::string('m_status', 'Trạng thái')
+        $this->fieldStatus = $this->sf::string('m_status', 'Status')
             ->setEnum([
-                self::VALUE_STATUS__READY => 'Sẵn sàng'
+                self::VALUE_STATUS__READY => 'Ready'
             ])
             ->createField();
 
-        $this->fieldView = $this->sf::number('m_view', 'Lượt xem')
+        $this->fieldView = $this->sf::number('m_view', 'View')
             ->setDefault(0)
             ->createField();
     }

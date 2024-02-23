@@ -8,10 +8,10 @@ trait AvataTrait {
     public \App\Base\Model\Field\NumberField $fieldAvatarHide;
     public \App\Base\Model\Field\StringField $fieldFileType;
     protected function initAvataTrait() {
-        $this->fieldAvatarHide = SchemaFactory::number('m_avata_hide', 'Ẩn hình đại diện')
+        $this->fieldAvatarHide = SchemaFactory::number('m_avata_hide', 'Hide avatar')
             ->setEnum([
-                AvataIF::VALUE_AVATA_HIDE__NORMAL => "Hiển thị",
-                AvataIF::VALUE_AVATA_HIDE__HIDE => "Ẩn",
+                AvataIF::VALUE_AVATA_HIDE__NORMAL => "Show",
+                AvataIF::VALUE_AVATA_HIDE__HIDE => "Hide",
             ])
             ->setDefault(AvataIF::VALUE_AVATA_HIDE__NORMAL)
             ->createField();

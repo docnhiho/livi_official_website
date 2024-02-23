@@ -19,14 +19,14 @@ abstract class TagInfo extends \App\Base\Model {
             ->setIsPrimary(true)
             ->createField();
 
-        $this->fieldTitle = $this->sf::string('m_title', 'Tiêu đề tag')
+        $this->fieldTitle = $this->sf::string('m_title', 'Title')
             ->setMaxLength(255)
             ->createField();
 
-        $this->fieldTitleSearch = $this->sf::string('m_title_search', 'Tiêu đề tag (tìm kiếm)')
+        $this->fieldTitleSearch = $this->sf::string('m_title_search', 'Title (search)')
             ->createField();
 
-        $this->fieldTotalUsed = $this->sf::number('m_total_used', 'Lượt sử dụng')
+        $this->fieldTotalUsed = $this->sf::number('m_total_used', 'Number of uses')
             ->createField();
 
         return $this;

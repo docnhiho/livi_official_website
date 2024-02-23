@@ -17,15 +17,15 @@
                 margin-top: 30px;
                 .user-info-content-box{
                     position: absolute;
-                    border: 2px solid $main-color-violet;
+                    border: 2px solid $main-color-dark;
                     border-radius: 20px;
                 }
                 .user-info-content-box-first{
                     top: 5px;
                     left: 0;
                     bottom: 5px;
-                    right: 0px;
-                    border-color: $main-color-blue;
+                    right: 0;
+                    border-color: $main-bg-light;
                 }
                 .user-info-content-box-second{
                     top:0;
@@ -36,7 +36,7 @@
                 .user-info-content-main{
                     padding: 30px;
                     .user-info-main-title{
-                        @include textColorLinear;
+                        color: $main-color-dark;
                         margin-bottom: 15px;
                         font-size: 115%;
                     }
@@ -46,7 +46,7 @@
                     .user-info-basic-main{
                         margin-bottom: 30px;
                         @include responsiveMin(768px){
-                            border-right: 1px $main-color-blue solid;
+                            border-right: 1px $main-color-light solid;
                             margin-bottom: 0px;
                         }
                         .user-info-basic{

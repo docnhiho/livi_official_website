@@ -37,34 +37,34 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
 
     public function __construct() {
         parent::__construct();
-        $this->fieldId = $this->sf::number('id', 'ID người dùng')
+        $this->fieldId = $this->sf::number('id', 'User ID')
             ->setIsPrimary(true)
             ->setAutoIncrement(true)
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldFbToken = $this->sf::string('m_fb_token', 'Facebook token đăng nhập')
+        $this->fieldFbToken = $this->sf::string('m_fb_token', 'Facebook login token')
             ->setMaxLength(100)
             ->createField();
 
-        $this->fieldUsername = $this->sf::string('m_username', 'Tên đăng nhập')
+        $this->fieldUsername = $this->sf::string('m_username', 'User name')
             ->setMaxLength(50)
             ->createField();
 
-        $this->fieldPassword = $this->sf::string('m_password', 'Mật khẩu')
+        $this->fieldPassword = $this->sf::string('m_password', 'Password')
             ->setMaxLength(200)
             ->createField();
 
-        $this->fieldName = $this->sf::string('m_name', 'Tên hiển thị')
+        $this->fieldName = $this->sf::string('m_name', 'Display name')
             ->setNullAble(false)
             ->setMaxLength(200)
             ->createField();
 
-        $this->fieldNameSearch = $this->sf::string('m_name_search', 'Tên hiển thị (tìm kiếm)')
+        $this->fieldNameSearch = $this->sf::string('m_name_search', 'Display name (search)')
             ->setMaxLength(100)
             ->createField();
 
-        $this->fieldGender = $this->sf::number('m_gender', 'Giới tính')
+        $this->fieldGender = $this->sf::number('m_gender', 'Gender')
             ->setNullAble(false)
             ->setEnum([
                 self::VALUE_GENDER__MALE   => "nam",
@@ -72,11 +72,11 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
             ])
             ->createField();
 
-        $this->fieldBirthday = $this->sf::string('m_birthday', 'Ngày sinh')
+        $this->fieldBirthday = $this->sf::string('m_birthday', 'Date of birth')
             ->setMaxLength(30)
             ->createField();
 
-        $this->fieldPhone = $this->sf::string('m_phone', 'Số điện thoại')
+        $this->fieldPhone = $this->sf::string('m_phone', 'Number phone')
             ->setMaxLength(20)
             ->createField();
 
@@ -84,20 +84,20 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
             ->setMaxLength(50)
             ->createField();
 
-        $this->fieldProvineCode = $this->sf::number('m_province_code', 'Tỉnh / Thành phố')
+        $this->fieldProvineCode = $this->sf::number('m_province_code', 'Province / City')
             ->createField();
 
-        $this->fieldAddress = $this->sf::string('m_address', 'Địa chỉ')
+        $this->fieldAddress = $this->sf::string('m_address', 'Adress')
             ->setMaxLength(100)
             ->createField();
 
-        $this->fieldTimeCreate = $this->sf::number('m_time_create', 'Thời gian đăng ký')
+        $this->fieldTimeCreate = $this->sf::number('m_time_create', 'Register time')
             ->createField();
 
-        $this->fieldTimeOnline = $this->sf::number('m_time_online', 'Online lần cuối')
+        $this->fieldTimeOnline = $this->sf::number('m_time_online', 'Last online')
             ->createField();
 
-        $this->fieldRole = $this->sf::number('m_role', 'Phân quyền')
+        $this->fieldRole = $this->sf::number('m_role', 'Role')
             ->setNullAble(false)
             ->setEnum([
                 self::VALUE_ROLE__USER      => "Member",
@@ -106,10 +106,10 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
             ])
             ->createField();
 
-        $this->fieldLock = $this->sf::number('m_lock', 'Khóa người dùng')
+        $this->fieldLock = $this->sf::number('m_lock', 'Lock user')
             ->setEnum([
-                self::VALUE_LOCK__NO  => "Không khóa",
-                self::VALUE_LOCK__YES => "Đã khóa"
+                self::VALUE_LOCK__NO  => "Available",
+                self::VALUE_LOCK__YES => "Locked"
             ])
             ->createField();
     }
@@ -124,12 +124,12 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
     protected function beforeAdd(array &$errors = []): bool {
         // Check duplicate user
         if ($this->isDuplicateUserName()) {
-            $errors[$this->fieldUsername->schema()->name][] = 'Username đã tồn tại';
+            $errors[$this->fieldUsername->schema()->name][] = 'Email already exists';
             return false;
         }
 
         if ($this->isDuplicateEmail()) {
-            $errors[$this->fieldUsername->schema()->name][] = 'Email đã tồn tại';
+            $errors[$this->fieldUsername->schema()->name][] = '';
             return false;
         }
         // encrypt password
@@ -147,7 +147,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
         if (!$oldUser->isEmpty()) {
             if ($oldUser->fieldEmail->getValue() != $this->fieldEmail->getValue()) {
                 if ($this->isDuplicateEmail()) {
-                    $errors[$this->fieldUsername->schema()->name][] = 'Email đã tồn tại';
+                    $errors[$this->fieldUsername->schema()->name][] = 'Email already exists';
                     return false;
                 }
             }
@@ -203,7 +203,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
             if ($this->db->getErrorText() != '') {
                 $errors['dbError'] = [$this->db->getErrorText()];
             } else {
-                $errors['usernameOrPassword'] = ['Tên đăng nhập hoặc mật khẩu không đúng'];
+                $errors['usernameOrPassword'] = ['Username or password is incorrect'];
             }
 
             return false;

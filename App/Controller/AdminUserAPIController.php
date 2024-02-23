@@ -19,7 +19,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
     public function update() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Cập nhật thành công';
+        $this->api->msg = 'Updated successful';
         $userModel = new UserModel;
         $userModel->fieldId->setValue($this->rawJson['id']);
         $userModel->fieldRole->setValue($this->rawJson['role']);
@@ -29,7 +29,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
         ]);
 
         if ($ret !== true) {
-            $this->api->setNG('Cập nhật không thành công');
+            $this->api->setNG('Update failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -41,7 +41,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
     public function lock() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Khóa thành công';
+        $this->api->msg = 'Locked successfully';
         $userModel = new UserModel;
         $userModel->fieldId->setValue($this->rawJson['id']);
         $userModel->fieldLock->setValue(UserModel::VALUE_LOCK__YES);
@@ -51,7 +51,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
         ]);
 
         if ($ret !== true) {
-            $this->api->setNG('Khóa không thành công');
+            $this->api->setNG('Lock failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -63,7 +63,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
     public function unlock() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Mở khóa thành công';
+        $this->api->msg = 'Unlocked successfully';
         $userModel = new UserModel;
         $userModel->fieldId->setValue($this->rawJson['id']);
         $userModel->fieldLock->setValue(UserModel::VALUE_LOCK__NO);
@@ -73,7 +73,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
         ]);
 
         if ($ret !== true) {
-            $this->api->setNG('Mở khóa không thành công');
+            $this->api->setNG('Unlock failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -85,14 +85,14 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
     public function delete() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Xóa thành công';
+        $this->api->msg = 'Deleted successfully';
         $userModel = new UserModel;
         $userModel->fieldId->setValue($this->rawJson['id']);
         $errors = [];
         $ret = $userModel->delete($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Xóa không thành công');
+            $this->api->setNG('Delete failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -104,7 +104,7 @@ class AdminUserAPIController extends \App\Base\Controller\AdminAPIController {
     public function list() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Tải danh sách thành công';
+        $this->api->msg = 'Load list successfully';
         $userModel = new UserModel;
         $this->api->data = $userModel->list();
 

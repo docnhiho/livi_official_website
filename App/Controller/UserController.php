@@ -68,13 +68,13 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiRegister() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Đăng ký thành công');
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Registration successful');
         $rawJson = Input::rawJson();
         $capchaCode = $rawJson['capcha'];
         $sessionUtil = new \App\Helper\SessionUtil();
         if ($capchaCode == '' || $capchaCode !== $sessionUtil->get('register-capcha')) {
             $apiResult->status = ApiResult::STATUS_NG;
-            $apiResult->msg = "Đăng ký không thành công!";
+            $apiResult->msg = "Registration failed!";
             $apiResult->data = [
                 'errors' => [
                     'capcha' => [
@@ -99,7 +99,7 @@ class UserController extends \App\Base\Controller {
 
             if ($ret !== true) {
                 $apiResult->status = ApiResult::STATUS_NG;
-                $apiResult->msg = "Đăng ký không thành công";
+                $apiResult->msg = "Registration failed";
                 $apiResult->data = [
                     'errors' => $errors
                 ];
@@ -110,7 +110,7 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiLogin() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, "Đăng nhập thành công.");
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, "Logged in successfully.");
         $user = new UserModel();
         $user->fieldUsername->setValue(Input::post('username'));
         $user->fieldPassword->setValue(Input::post('password'));
@@ -119,7 +119,7 @@ class UserController extends \App\Base\Controller {
 
         if ($ret !== true) {
             $apiResult->status = ApiResult::STATUS_NG;
-            $apiResult->msg = "Đăng nhập không thành công";
+            $apiResult->msg = "Login unsuccessful";
             $apiResult->data = [
                 'errors' => $errors
             ];
@@ -138,7 +138,7 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiUpdate() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Cập nhật thành công.');
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Updated successful.');
         $rawJson = Input::rawJson();
 
         $userModel = new UserModel();
@@ -154,10 +154,10 @@ class UserController extends \App\Base\Controller {
 
         if (isset($rawJson['password']) && $rawJson['password'] != '') {
             if (!isset($rawJson['oldPassword'])){
-                $errors['old_password'] = ['Để đổi mật khẩu, vui lòng nhập mật khẩu cũ'];
+                $errors['old_password'] = ['To change your password, please enter your old password'];
 
             } else if(!$userModel->isPasswordCorrect($rawJson['oldPassword'])){
-                $errors['old_password'] = ['Mật khẩu cũ không đúng'];
+                $errors['old_password'] = [''];
 
             } else {
                 $userModel->fieldPassword->setValue($rawJson['password']);
@@ -169,7 +169,7 @@ class UserController extends \App\Base\Controller {
         }
 
         if (!empty($errors)) {
-            $apiResult->setNG("Cập nhật không thành công");
+            $apiResult->setNG("Update failed");
             $apiResult->data = [
                 'errors' => $errors
             ];
@@ -179,18 +179,18 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiUpdateAvatar() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Cập nhật thành công.');
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Update successful.');
         $rawJson = Input::rawJson();
 
         if (empty($this->userInfo)) {
-            $apiResult->setNG("Vui lòng đăng nhập để cập nhật hình đại diện");
+            $apiResult->setNG("Please log in to update your avatar");
         } else {
             $userModel = new UserModel();
             $userModel->fieldId->setValue($this->userInfo['id']);
             $ret = $userModel->setAvataOriginal($rawJson['avatar']);
 
             if ($ret !== true) {
-                $apiResult->setNG("Cập nhật không thành công");
+                $apiResult->setNG("Update failed");
             }
         }
 
@@ -217,7 +217,7 @@ class UserController extends \App\Base\Controller {
             $password = Input::post('password');
             $repassword = Input::post('repassword');
             if ($password != $repassword) {
-                $errors = ['Mật khẩu lặp lại không đúng!'];
+                $errors = ['Repeated password is incorrect!'];
             } else {
                 $ret = $resetPassModel->updatePass($password, $errors);
                 if ($ret) {

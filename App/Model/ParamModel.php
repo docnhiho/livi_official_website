@@ -20,18 +20,18 @@ class ParamModel extends \App\Base\Model {
     public function __construct() {
         parent::__construct();
 
-        $this->fieldName = $this->sf::string('m_name', 'Tên thông số')
+        $this->fieldName = $this->sf::string('m_name', 'Param name')
             ->setIsPrimary(true)
             ->createField();
 
-        $this->fieldIdGroup = $this->sf::number('m_id_group', 'Nhóm thông số')
+        $this->fieldIdGroup = $this->sf::number('m_id_group', 'Param group ID')
             ->createField();
 
-        $this->fieldValue = $this->sf::string('m_value', 'Giá trị')
+        $this->fieldValue = $this->sf::string('m_value', 'Value')
             ->setMaxLength(65535)
             ->createField();
 
-        $this->fieldComment = $this->sf::string('m_comment', 'Ghi chú')
+        $this->fieldComment = $this->sf::string('m_comment', 'Note')
             ->setMaxLength(200)
             ->createField();
 
@@ -41,7 +41,7 @@ class ParamModel extends \App\Base\Model {
     protected function beforeAdd(array &$errors = []): bool {
         // Check duplicate param name
         if (!$this->findOne($errors, [$this->fieldName])->isEmpty()){
-            $errors[$this->fieldName->schema()->name][] = 'Param đã tồn tại';
+            $errors[$this->fieldName->schema()->name][] = 'Param already exists';
             return false;
         }
         return true;

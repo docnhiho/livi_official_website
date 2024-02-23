@@ -18,19 +18,19 @@ class StatisticAccessModel extends \App\Base\Model {
             ->setAutoIncrement(true)
             ->createField();
 
-        $this->fieldYear = $this->sf::number('m_year', 'Năm')
+        $this->fieldYear = $this->sf::number('m_year', 'Year')
             ->createField();
 
-        $this->fieldMonth = $this->sf::number('m_month', 'Tháng')
+        $this->fieldMonth = $this->sf::number('m_month', 'Month')
             ->createField();
 
-        $this->fieldDate = $this->sf::number('m_date', 'Ngày')
+        $this->fieldDate = $this->sf::number('m_date', 'Date')
             ->createField();
 
-        $this->fieldHouse = $this->sf::number('m_hour', 'Giờ')
+        $this->fieldHouse = $this->sf::number('m_hour', 'time')
             ->createField();
 
-        $this->fieldTotal = $this->sf::number('m_total', 'Tổng truy cập')
+        $this->fieldTotal = $this->sf::number('m_total', 'Total access')
             ->setDefault(0)
             ->createField();
 

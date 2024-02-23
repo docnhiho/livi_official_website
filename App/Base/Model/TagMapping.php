@@ -24,12 +24,12 @@ abstract class TagMapping extends \App\Base\Model {
             ->createField();
 
         /** tag info id */
-        $this->fieldIdTag = $this->sf::number('m_id_tag', 'ID tag info')
+        $this->fieldIdTag = $this->sf::number('m_id_tag', 'Tag info ID')
             ->setNullAble(false)
             ->createField();
 
         /** id of entity that was tagged */
-        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'ID entity')
+        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'Entity ID')
             ->setNullAble(false)
             ->createField();
 

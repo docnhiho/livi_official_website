@@ -25,27 +25,27 @@ abstract class Comment extends \App\Base\Model {
             ->setAutoIncrement(true)
             ->createField();
 
-        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'ID đối tượng')
+        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'Entity ID')
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldIdUser = $this->sf::number('m_id_user', 'ID người dùng')
+        $this->fieldIdUser = $this->sf::number('m_id_user', 'User ID')
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldContent = $this->sf::string('m_content', 'Nội dung bình luận')
+        $this->fieldContent = $this->sf::string('m_content', 'Content')
             ->setNullAble(false)
             ->setMaxLength(2000)
             ->createField();
 
-        $this->fieldTime = $this->sf::string('m_time', 'Thời gian')
+        $this->fieldTime = $this->sf::string('m_time', 'Time')
             ->setMaxLength(30)
             ->createField();
 
-        $this->fieldStatus = $this->sf::string('m_status', 'Trạng thái')
+        $this->fieldStatus = $this->sf::string('m_status', 'Status')
             ->setEnum([
-                self::VALUE_STATUS__PUBLISH => 'Hiển thị',
-                self::VALUE_STATUS__LOCK => 'Đã khóa',
+                self::VALUE_STATUS__PUBLISH => 'Publish',
+                self::VALUE_STATUS__LOCK => 'Locked',
             ])
             ->setNullAble(false)
             ->createField();

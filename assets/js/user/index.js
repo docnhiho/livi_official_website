@@ -110,13 +110,13 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     const result = e.target.result;
-                    addDialog("Cập nhật ảnh đại diện", ""
+                    addDialog("Update profile picture", ""
                             + "<div class='user-preview-new-avatar'>"
                             + "<img src=" + result + " alt='New Avatar' class='user-preview-new-avatar-img '/>"
                             + "</div>"
                             + "<div class='align-center'>"
-                            + "<button class='btn btn-colorNegative margin-right-3 use-updata-new-avatar-cancel'>Quay lại</button>"
-                            + "<button class='btn  margin-left-3 use-updata-new-avatar-save'>Lưu</button>"
+                            + "<button class='btn btn-colorNegative margin-right-3 use-updata-new-avatar-cancel'>Cancel</button>"
+                            + "<button class='btn  margin-left-3 use-updata-new-avatar-save'>Save</button>"
                             + "</div>"
                             );
 
@@ -141,7 +141,7 @@
                                 .setSuccess(function (resultReceive) {
                                     resultReceive = JSON.parse(resultReceive);
                                     if (resultReceive.status === "NG") {
-                                        addDialog('An error has occurred!', 'Cập nhật ảnh đại diện không thành công, vui lòng thừ lại.');
+                                        addDialog('An error has occurred!', 'Updating profile picture failed, please try again.');
                                     } else {
                                         window.location.href = "user";
                                     }

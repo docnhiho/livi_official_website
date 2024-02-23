@@ -14,7 +14,7 @@ class ResetPassModel extends \App\Base\Model {
 
     public function __construct() {
         parent::__construct();
-        $this->fieldId = $this->sf::number('id', 'ID quên mật khẩu')
+        $this->fieldId = $this->sf::number('id', 'Forget password ID')
             ->setIsPrimary(true)
             ->setAutoIncrement(true)
             ->createField();
@@ -29,7 +29,7 @@ class ResetPassModel extends \App\Base\Model {
         $this->fieldTime = $this->sf::number('m_time', 'Thời gian')
             ->createField();
 
-        $this->fieldNumcheck = $this->sf::number('m_numcheck', 'Số lần thực hiện kiểm tra')
+        $this->fieldNumcheck = $this->sf::number('m_numcheck', 'Number of tests')
             ->createField();
     }
 

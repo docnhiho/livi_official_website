@@ -19,9 +19,9 @@ abstract class MultiImage extends \App\Base\Model implements \App\Base\Model\Par
         $this->fieldId = $this->sf::number('id', 'ID image')
             ->setIsPrimary(true)
             ->createField();
-        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'ID đối tượng')
+        $this->fieldIdEntity = $this->sf::number('m_id_entity', 'Entity ID')
             ->createField();
-        $this->fieldIndex = $this->sf::number('m_index', 'Thứ tự')
+        $this->fieldIndex = $this->sf::number('m_index', 'Index')
             ->createField();
 
         return $this;

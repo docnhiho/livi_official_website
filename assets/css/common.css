@@ -861,7 +861,7 @@ label {
 .single-Title:after {
   right: 12.5%;
   bottom: -3px;
-  border-color: #916CFF;
+  border-color: #1A2B6D;
 }
 @media only screen and (max-width: 570px) {
   .single-Title {
@@ -879,7 +879,7 @@ label {
   position: relative;
   padding: 7.5px 0;
   margin-bottom: 30px;
-  color: #001d5c;
+  color: #1A2B6D;
 }
 .main-title:before, .title-twoSide:before, .main-title:after, .title-twoSide:after {
   content: "";

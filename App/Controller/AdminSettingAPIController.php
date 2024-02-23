@@ -20,14 +20,14 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function deleteParam() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Xóa thành công';
+        $this->api->msg = 'Deleted successfully';
         $paramModel = new ParamModel();
         $errors = [];
         $paramModel->fieldName->setValue($this->rawJson['name']);
         $ret = $paramModel->delete($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Xóa không thành công');
+            $this->api->setNG('Delete failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -39,14 +39,14 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function deleteParamGroup() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Xóa thành công';
+        $this->api->msg = 'Deleted successfully';
         $paramGroupModel = new ParamGroupModel();
         $paramGroupModel->fieldId->setValue($this->rawJson['id']);
         $errors = [];
         $ret = $paramGroupModel->delete($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Xóa không thành công');
+            $this->api->setNG('Delete failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -58,7 +58,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function addParam() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Thêm thành công';
+        $this->api->msg = 'Added successfully';
         $paramModel = new ParamModel();
         $paramModel->fieldName->setValue($this->rawJson['name']);
         $paramModel->fieldValue->setValue($this->rawJson['value']);
@@ -67,7 +67,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
         $ret = $paramModel->add($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Thêm không thành công');
+            $this->api->setNG('Add failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -79,7 +79,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function updateParam() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Cập nhật thành công';
+        $this->api->msg = 'Update successful';
         $paramModel = new ParamModel();
         $paramModel->fieldName->setValue($this->rawJson['name']);
         $paramModel->fieldIdGroup->setValue($this->rawJson['id_group']);
@@ -91,7 +91,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
         ]);
 
         if ($ret !== true) {
-            $this->api->setNG('Cập nhật không thành công');
+            $this->api->setNG('Update failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -103,7 +103,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function addParamGroup() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = "Thêm thành công";
+        $this->api->msg = "Added successfully";
         $paramGroupModel = new ParamGroupModel();
         $paramGroupModel->fieldName->setValue($this->rawJson['name']);
         $paramGroupModel->fieldNote->setValue($this->rawJson['note']);
@@ -111,7 +111,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
         $ret = $paramGroupModel->add($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Thêm không thành công');
+            $this->api->setNG('Add failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -123,7 +123,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function updateParamGroup() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = "Cập nhật thành công";
+        $this->api->msg = "Update successful";
         $paramGroupModel = new ParamGroupModel();
         $paramGroupModel->fieldId->setValue($this->rawJson['id']);
         $paramGroupModel->fieldName->setValue($this->rawJson['name']);
@@ -135,7 +135,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
         ]);
 
         if ($ret !== true) {
-            $this->api->setNG('Cập nhật không thành công');
+            $this->api->setNG('Update failed');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -146,7 +146,7 @@ class AdminSettingAPIController extends \App\Base\Controller\AdminAPIController 
     public function listParam(){
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Tải danh sách thành công';
+        $this->api->msg = 'Load list successful';
         $paramModel = new ParamModel();
         $this->api->data = $paramModel->getAllByGroup();
 

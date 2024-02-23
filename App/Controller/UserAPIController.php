@@ -23,7 +23,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
     // For reset pass
 
     public function addResetPass() {
-        $this->api->msg = 'Gửi thông tin thành công';
+        $this->api->msg = 'Information sent successfully';
         $resetPassModel = new ResetPassModel();
         $userModel = new UserModel();
         $token = '';
@@ -32,7 +32,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
         $ret = $resetPassModel->createInfo($userModel, $this->rawJson['email'], $errors, $token);
 
         if ($ret !== true) {
-            $this->api->setNG('Không gửi được thông tin');
+            $this->api->setNG('Unable to send information');
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -68,7 +68,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
                 $mail->send();
             } catch (\Exception $ex) {
 
-                $this->api->setNG("Không gửi được thông tin xác thực");
+                $this->api->setNG("Unable to send authentication information");
             }
         }
 

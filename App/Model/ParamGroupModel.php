@@ -18,12 +18,12 @@ class ParamGroupModel extends \App\Base\Model {
             ->setAutoIncrement(true)
             ->createField();
 
-        $this->fieldName = $this->sf::string('m_name', 'Tên nhóm thông số')
+        $this->fieldName = $this->sf::string('m_name', 'Param group name')
             ->setMaxLength(255)
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldNote = $this->sf::string('m_note', 'Ghi chú')
+        $this->fieldNote = $this->sf::string('m_note', 'Note')
             ->createField();
 
         return $this;

@@ -13,7 +13,7 @@ class ContactFormModel extends \App\Base\Model {
 
     public function __construct() {
         parent::__construct();
-        $this->fieldId = $this->sf::number('id', 'ID mẫu liên hệ')
+        $this->fieldId = $this->sf::number('id', 'Contact form ID')
             ->setIsPrimary(true)
             ->setAutoIncrement(true)
             ->createField();
@@ -22,17 +22,17 @@ class ContactFormModel extends \App\Base\Model {
             ->setMaxLength(100)
             ->createField();
 
-        $this->fieldContent = $this->sf::string('m_content', 'Nội dung')
+        $this->fieldContent = $this->sf::string('m_content', 'Content')
             ->setNullAble(false)
             ->createField();
 
-        $this->fieldTime = $this->sf::number('m_time', 'Thời gian liên hệ')
+        $this->fieldTime = $this->sf::number('m_time', 'Contact time')
             ->createField();
 
-        $this->fieldIdUser = $this->sf::number('m_id_user', 'ID người dùng')
+        $this->fieldIdUser = $this->sf::number('m_id_user', 'User ID')
             ->createField();
 
-        $this->fieldFromLink = $this->sf::string('m_fromlink', 'Người dùng liên hệ từ link')
+        $this->fieldFromLink = $this->sf::string('m_fromlink', 'Contact from')
             ->setMaxLength(300)
             ->createField();
 

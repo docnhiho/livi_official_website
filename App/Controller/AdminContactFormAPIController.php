@@ -20,7 +20,7 @@ class AdminContactFormAPIController extends \App\Base\Controller\AdminAPIControl
     public function list() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Tải danh sách thành công';
+        $this->api->msg = 'Load list successfully';
         $contactFormModel = new ContactFormModel;
         $this->api->data = $contactFormModel->list();
 
@@ -30,14 +30,14 @@ class AdminContactFormAPIController extends \App\Base\Controller\AdminAPIControl
     public function delete() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
-        $this->api->msg = 'Xóa thành công';
+        $this->api->msg = 'Deleted successfully';
         $contactFormModel = new ContactFormModel;
         $contactFormModel->fieldId->setValue($this->rawJson['id']);
         $errors = [];
         $ret = $contactFormModel->delete($errors);
 
         if ($ret !== true) {
-            $this->api->setNG('Xóa không thành công');
+            $this->api->setNG('Delete failed');
             $this->api->data = [
                 'errors' => $errors
             ];

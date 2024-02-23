@@ -14,11 +14,11 @@ trait ParentChildTrait {
      */
     public array $directChilds = [];
     protected function initParentChildTrait() {
-        $this->fieldIdParent = SchemaFactory::number('m_id_parent', 'ID danh mục cha')
+        $this->fieldIdParent = SchemaFactory::number('m_id_parent', 'Parent category ID')
             ->setDefault(static::idParentRoot())
             ->createField();
 
-        $this->fieldIndex = SchemaFactory::number('m_index', 'Thứ tự danh mục')
+        $this->fieldIndex = SchemaFactory::number('m_index', 'Category order')
             ->setDefault(1)
             ->createField();
     }

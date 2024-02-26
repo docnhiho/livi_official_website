@@ -8,6 +8,7 @@ use App\Base\View\PageSetting as PageSetting;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
 use App\Helper\TimeUtil as TimeUtil;
+use App\Helper\LangUtil;
 
 /**
  * Customize the public view for this website.
@@ -60,6 +61,7 @@ abstract class ViewPublic extends View {
      * {@inheritDoc}
      */
     public function render() {
+        $tCommon = LangUtil::common();
         $this->setDefaultData();
         $this->init();
         $this->autoFillMetaData();
@@ -105,16 +107,37 @@ abstract class ViewPublic extends View {
         if (empty($this->userInfo)) {
             // no logged in
             $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html', [
+                'tloginBtn' => $tCommon->loginBtn(),
             ]);
         } else {
             // logged in
             $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_logged_in.html', [
                 'avatar'           => $this->userInfo['avatar_verysmall'],
                 'goto_admin_class' => $this->userInfo['role'] > 1 ? '' : 'hide',
+                'tprofileBtn' => $tCommon->profileBtn(),
+                'tmanagerBtn' => $tCommon->managerBtn(),
+                'tlogoutBtn' => $tCommon->logoutBtn(),
             ]);
         }
-
         echo $this->templateHelper->getFromTemplateFile('public.html', [
+            'tAddress' => $tCommon->footerAddress(),
+            'tAddressContent' => $tCommon->footerAddressContent(),
+            'tfooterBusiness' => $tCommon->footerBusiness(),
+            'tfooterRepresentative' => $tCommon->footerRepresentative(),
+            'tfooterPhoneNumber' => $tCommon->footerPhoneNumber(),
+            'tfooterAddressContent' => $tCommon->footerAddressContent(),
+            'tfooterBusinessContent' => $tCommon->footerBusinessContent(),
+            'tfooterRepresentativeContent' => $tCommon->footerRepresentativeContent(),
+            'tfooterPhoneNumberContent' => $tCommon->footerPhoneNumberContent(),
+            'tHome' => $tCommon->menuHome(),
+            'tContact' => $tCommon->menuContact(),
+            'tfooterAboutUs' => $tCommon->footerAboutUs(),
+            'tfooterTermsOfUse' => $tCommon->footerTermsOfUse(),
+            'tfooterPrivacyPolicy' => $tCommon->footerPrivacyPolicy(),
+            'tfooterContactFormName' => $tCommon->footerContactFormName(),
+            'tfooterContactFormEmail' => $tCommon->footerContactFormEmail(),
+            'tfooterContactFormContent' => $tCommon->footerContactFormContent(),
+            'tsendBtn' => $tCommon->sendBtn(),
             'author'                => $this->metaData->author,
             'title'                 => $this->metaData->title,
             'dc_source'             => $this->metaData->dcSource,
@@ -176,10 +199,11 @@ abstract class ViewPublic extends View {
 
     private function renderHeaderMenu(): string {
         $t          = $this->templateHelper->loadTemplate('_public/header_menu_item.html');
+        $tCommon = LangUtil::common();
         $menu       = [
             'home'    => [
                 'link'  => '',
-                'title' => 'Home',
+                'title' => $tCommon->menuHome(),
                 'submenu1' => '',
                 'link1'  => '',
                 'submenu2' => '',
@@ -190,21 +214,21 @@ abstract class ViewPublic extends View {
             ],
             'service' => [
                 'link'  => 'aiparking.html',
-                'title' => 'Service',
-                'submenu1' => 'AI Parking',
+                'title' => $tCommon->menuService(),
+                'submenu1' => $tCommon->subMenuAIParking(),
                 'link1'  => 'aiparking.html',
-                'submenu2' => 'ELP',
+                'submenu2' => $tCommon->subMenuELP(),
                 'link2'  => 'elp.html',
-                'submenu3' => 'XTALAB',
+                'submenu3' => $tCommon->subMenuXtalab(),
                 'link3'  => 'xtalab.html',
                 'class' => 'active'
             ],
             'technology'    => [
                 'link'  => '',
-                'title' => 'Technology',
-                'submenu1' => 'Blog',
+                'title' => $tCommon->menuTechnology(),
+                'submenu1' => $tCommon->subMenuBlog(),
                 'link1'  => 'https://blog.naver.com/livi_livi',
-                'submenu2' => 'Youtube',
+                'submenu2' => $tCommon->subMenuYoutube(),
                 'link2'  => 'https://www.youtube.com/@user-jn4pr4ql9n',
                 'submenu3' => '',
                 'link3'  => '',
@@ -212,7 +236,7 @@ abstract class ViewPublic extends View {
             ],
             'recruitment'    => [
                 'link'  => 'recruitment.html',
-                'title' => 'Recruitment',
+                'title' => $tCommon->menuRecruitment(),
                 'submenu1' => '',
                 'link1'  => '',
                 'submenu2' => '',
@@ -223,7 +247,7 @@ abstract class ViewPublic extends View {
             ],
             'contact' => [
                 'link'  => 'contact.html',
-                'title' => 'Contact',
+                'title' => $tCommon->menuContact(),
                 'submenu1' => '',
                 'link1'  => '',
                 'submenu2' => '',

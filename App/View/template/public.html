@@ -131,20 +131,20 @@
             <div class="row">
                 <div class="col-12 col-md-9 col-lg-4 margin-vertical-3">
                     <div class="display-flex-nowrap">
-                        <span class="margin-right-2">Adress: </span>
-                        <span>Room 802, 20, Seongsuil-ro 12-gil, Seongdong-gu, Seoul (Seongsu-dong 2-ga, Seongdonsim Shopping Center)</span>
+                        <span class="margin-right-2">{{tAddress}}</span>
+                        <span>{{tAddressContent}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">Business registration number:</span>
-                        <span>613-87-01219</span>
+                        <span class="margin-right-2">{{tfooterBusiness}}</span>
+                        <span>{{tfooterBusinessContent}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">Representative: </span>
-                        <span>Jinha Jeong</span>
+                        <span class="margin-right-2">{{tfooterRepresentative}}</span>
+                        <span>{{tfooterRepresentativeContent}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">Phone number: </span>
-                        <span>070-8734-7900</span>
+                        <span class="margin-right-2">{{tfooterPhoneNumber}}</span>
+                        <span>{{tfooterPhoneNumberContent}}</span>
                     </div>
                 </div>
                 <div class="col-12 col-md-3 col-lg-4 margin-vertical-3">
@@ -153,31 +153,31 @@
                         <a href="" class="footer-link-home footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                Home
+                                {{tHome}}
                             </span>
                         </a>
                         <a href="company.html" class="footer-link-service footer-hover-affect footer-line">
                             <span>
                                 <span class="margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                About Us
+                                {{tfooterAboutUs}}
                             </span>
                         </a>
                         <a href="termsofuse.html" class="footer-link-technology footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                Terms of use
+                                {{tfooterTermsOfUse}}
                             </span>
                         </a>
                         <a href="policy.html" class="footer-link-privacyPolicy footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                Privacy policy
+                                {{tfooterPrivacyPolicy}}
                             </span>
                         </a>
                         <a href="contact.html" class="footer-link-contact footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                Contact
+                                {{tContact}}
                             </span>
                         </a>
                     </div>
@@ -186,20 +186,20 @@
                     <form action="javascript:void(0)" class="footer-quickContact">
                         <div class="">
                             <input type="text" class="footer-quickContact-item footer-quickContact-name"
-                                   placeholder="Name" required>
+                                   placeholder="{{tfooterContactFormName}}" required>
                         </div>
                         <div class="margin-top-3">
                             <input type="email" class="footer-quickContact-item footer-quickContact-email"
-                                   placeholder="Email" required>
+                                   placeholder="{{tfooterContactFormEmail}}" required>
                         </div>
                         <div class="margin-top-3">
-                            <textarea class="footer-quickContact-item footer-quickContact-content" placeholder="Content"
+                            <textarea class="footer-quickContact-item footer-quickContact-content" placeholder="{{tfooterContactFormContent}}"
                                       required></textarea>
                         </div>
                         <div class="margin-bottom-3 align-right">
                             <button type="submit" class="btn margin-vertical-3 footer-quickQuestion-btn">
                                 <span class="myicon myicon-send margin-right"></span>
-                                Gửi
+                                {{tsendBtn}}
                             </button>
                         </div>
                     </form>

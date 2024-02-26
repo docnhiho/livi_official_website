@@ -1,14 +1,146 @@
 <?php
 namespace App\Helper\Lang\Common;
 class LangVI implements \App\Helper\Lang\CommonIF {
-    public function loginBtn(): string {
-        return 'Đăng nhập';
+
+    public function menuHome(): string
+    {
+        return 'Trang chủ';
     }
 
-    /**
-     * @inheritDoc
-     */
-    public function registerBtn(): string {
-        return 'Đăng ký';
+    public function menuService(): string
+    {
+        return 'Dịch vụ';
+    }
+
+    public function menuTechnology(): string
+    {
+        return 'Công nghệ';
+    }
+
+    public function menuRecruitment(): string
+    {
+        return 'Tuyển dụng';
+    }
+
+    public function menuContact(): string
+    {
+        return 'Liên hệ';
+    }
+
+    public function subMenuAIParking(): string
+    {
+        return 'AI Parking';
+    }
+
+    public function subMenuELP(): string
+    {
+        return 'ELP';
+    }
+
+    public function subMenuXtalab(): string
+    {
+        return 'Xtalab';
+    }
+
+    public function subMenuBlog(): string
+    {
+        return 'Blog';
+    }
+
+    public function subMenuYoutube(): string
+    {
+        return 'Youtube';
+    }
+
+    public function footerAddress(): string
+    {
+        return 'Địa chỉ:';
+    }
+
+    public function footerBusiness(): string
+    {
+        return 'Số đăng ký kinh doanh:';
+    }
+
+    public function footerRepresentative(): string
+    {
+        return 'Người đại diện:';
+    }
+
+    public function footerPhoneNumber(): string
+    {
+        return 'Số điện thoại:';
+    }
+
+    public function footerAddressContent(): string
+    {
+        return 'Phòng 802, 20, Seongsuil-ro 12-gil, Seongdong-gu, Seoul (Seongsu-dong 2-ga, Trung tâm mua sắm Seongdonsim)';
+    }
+
+    public function footerBusinessContent(): string
+    {
+        return '613-87-01219';
+    }
+
+    public function footerRepresentativeContent(): string
+    {
+        return 'Jinha Jeong';
+    }
+
+    public function footerPhoneNumberContent(): string
+    {
+        return '070-8734-7900';
+    }
+
+    public function footerAboutUs(): string
+    {
+        return 'Về chúng tôi';
+    }
+
+    public function footerTermsOfUse(): string
+    {
+        return 'Điều khoản sử dụng';
+    }
+
+    public function footerPrivacyPolicy(): string
+    {
+        return 'Chính sách bảo mật';
+    }
+
+
+    public function footerContactFormName(): string
+    {
+        return 'Tên';
+    }
+
+    public function footerContactFormEmail(): string
+    {
+        return 'Email';
+    }
+
+    public function footerContactFormContent(): string
+    {
+        return 'Nội dung';
+    }
+
+    public function sendBtn(): string
+    {
+        return 'Gửi';
+    }
+    public function loginBtn(): string
+    {
+        return 'Đăng nhập';
+    }
+    public function profileBtn(): string
+    {
+        return 'Thông tin';
+    }
+    public function managerBtn(): string
+    {
+        return 'Quản lý';
+    }
+    public function logoutBtn(): string
+    {
+        return 'Đăng xuất';
     }
 }

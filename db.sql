@@ -41,9 +41,9 @@ CREATE TABLE `contact_form` (
 --
 
 INSERT INTO `contact_form` (`id`, `m_email`, `m_content`, `m_time`, `m_id_user`, `m_fromlink`) VALUES
-(4, 'dinhnam2901@gmail.com', 'Mình thấy website hoạt động rất tốt', 1676362733, 1, 'http://websomot.local/admin/contactForm'),
-(5, 'dinhnam2901@gmail.com', 'hehe', 1676422863, 1, 'http://websomot.local/admin/postManagement'),
-(6, 'dinhnam2901@gmail.com', 'hehehe', 1676436439, 1, 'http://websomot.local/admin/shopProduct');
+(4, 'kymngan1003@gmail.com', 'Mình thấy website hoạt động rất tốt', 1676362733, 1, 'http://livi.local/admin/contactForm'),
+(5, 'kymngan1003@gmail.com', 'hehe', 1676422863, 1, 'http://livi.local'),
+(6, 'kymngan1003@gmail.com', 'hehehe', 1676436439, 1, 'http://livi.local');
 
 -- --------------------------------------------------------
 
@@ -91,87 +91,6 @@ CREATE TABLE `param_group` (
 INSERT INTO `param_group` (`id`, `m_name`, `m_note`) VALUES
 (6, 'Thông tin công ty', ''),
 (5, 'Thông tin website', '');
-
--- --------------------------------------------------------
-
---
--- Cấu trúc bảng cho bảng `province_code`
---
-
-CREATE TABLE `province_code` (
-  `m_code` int(11) NOT NULL,
-  `m_title` varchar(100) DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
---
--- Đang đổ dữ liệu cho bảng `province_code`
---
-
-INSERT INTO `province_code` (`m_code`, `m_title`) VALUES
-(0, ''),
-(1, 'Hà Nội'),
-(2, 'Thành Phố Hồ Chí Minh'),
-(3, 'Hải Phòng'),
-(4, 'Đà Nẵng'),
-(5, 'Cần thơ'),
-(6, 'An Giang'),
-(7, 'Bà Rịa vũng Tàu'),
-(8, 'Bắc Giang'),
-(9, 'Bắc Cạn'),
-(10, 'Bạc Liêu'),
-(11, 'Bắc Ninh'),
-(12, 'Bến Tre'),
-(13, 'Bình Định'),
-(14, 'Bình Dương'),
-(15, 'Bình Phước'),
-(16, 'Bình Thuận'),
-(17, 'Cà Mau'),
-(18, 'Cao Bằng'),
-(19, 'Đắc Nông '),
-(20, 'ĐắkLắk'),
-(21, 'Điện Biên'),
-(22, 'Đồng Nai'),
-(23, 'Đồng Tháp'),
-(24, 'Gia Lai'),
-(25, 'Hà Giang'),
-(26, 'Hà Nam'),
-(27, 'Hà Tĩnh'),
-(28, 'Hải Dương'),
-(29, 'Hậu Giang  '),
-(30, 'Hoà Bình'),
-(31, 'Hưng Yên'),
-(32, 'Khánh Hoà'),
-(33, 'Kiên Giang'),
-(34, 'Kon Tum'),
-(35, 'Lai Châu'),
-(36, 'Lâm Đồng'),
-(37, 'Lạng Sơn'),
-(38, 'Lào Cai'),
-(39, 'Long An'),
-(40, 'Nam Định'),
-(41, 'Nghệ An'),
-(42, 'Ninh Bình'),
-(43, 'Ninh Thuận'),
-(44, 'Phú Thọ'),
-(45, 'Phú Yên'),
-(46, 'Quảng Bình'),
-(47, 'Quảng Nam'),
-(48, 'Quảng Ngãi'),
-(49, 'Quảng Ninh'),
-(50, 'Quảng Trị'),
-(51, 'Sóc Trăng'),
-(52, 'Sơn La'),
-(53, 'Tây Ninh'),
-(54, 'Thái Bình'),
-(55, 'Thái Nguyên'),
-(56, 'Thanh Hoá'),
-(57, 'Thừa Thiên Huế'),
-(58, 'Tiền Giang'),
-(59, 'Trà Vinh'),
-(60, 'Tuyên Quang'),
-(61, 'Vĩnh Long'),
-(62, 'Vĩnh Phúc'),
-(63, 'Yên Bái');
 
 -- --------------------------------------------------------
 
@@ -240,7 +159,6 @@ CREATE TABLE `user` (
   `m_phone` varchar(20) DEFAULT NULL,
   `m_email` varchar(50) DEFAULT NULL,
   `m_birthday` varchar(30) DEFAULT NULL,
-  `m_province_code` int(11) DEFAULT NULL,
   `m_address` varchar(100) DEFAULT NULL,
   `m_lock` int(11) DEFAULT 0,
   `m_time_online` int(11) DEFAULT NULL,
@@ -253,8 +171,8 @@ CREATE TABLE `user` (
 -- Đang đổ dữ liệu cho bảng `user`
 --
 
-INSERT INTO `user` (`id`, `m_fb_token`, `m_username`, `m_password`, `m_name`, `m_name_search`, `m_role`, `m_gender`, `m_phone`, `m_email`, `m_birthday`, `m_province_code`, `m_address`, `m_lock`, `m_time_online`, `m_time_create`, `m_file_type`, `m_avata_hide`) VALUES
-(1, NULL, 'u1', '7c222fb2927d828af22f592134e8932480637c0d', 'Trần Thị Kim Ngân', 'Trầnsss Thịsss Kimsss Ngânsss', 2, 2, '', 'kymngan1003@gmail.com', '1998-03-10', 2, '', 0, 1704721086, NULL, 'jpg', 0);
+INSERT INTO `user` (`id`, `m_fb_token`, `m_username`, `m_password`, `m_name`, `m_name_search`, `m_role`, `m_gender`, `m_phone`, `m_email`, `m_birthday`,  `m_address`, `m_lock`, `m_time_online`, `m_time_create`, `m_file_type`, `m_avata_hide`) VALUES
+(1, NULL, 'u1', '7c222fb2927d828af22f592134e8932480637c0d', 'Trần Thị Kim Ngân', 'Trầnsss Thịsss Kimsss Ngânsss', 2, 2, '', 'kymngan1003@gmail.com', '1998-03-10', '', 0, 1704721086, NULL, 'jpg', 0);
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -278,11 +196,6 @@ ALTER TABLE `param`
 ALTER TABLE `param_group`
   ADD PRIMARY KEY (`id`);
 
---
--- Chỉ mục cho bảng `province_code`
---
-ALTER TABLE `province_code`
-  ADD PRIMARY KEY (`m_code`);
 
 --
 -- Chỉ mục cho bảng `reset_pass`

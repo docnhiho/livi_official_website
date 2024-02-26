@@ -31,7 +31,6 @@
                         "birthday": birthday,
                         "phone": phone,
                         "email": email,
-                        "provinceCode": provine,
                         "address": address
                     })
                     .setError(function () {
@@ -75,11 +74,6 @@
                             if (typeof (result.data.errors.m_email) !== "undefined") {
                                 for (var i = 0; i < result.data.errors.m_email.length; i++) {
                                     errorArray.push(result.data.errors.m_email[i]);
-                                }
-                            }
-                            if (typeof (result.data.errors.m_provinceCode) !== "undefined") {
-                                for (var i = 0; i < result.data.errors.m_provinceCode.length; i++) {
-                                    errorArray.push(result.data.errors.m_provinceCode[i]);
                                 }
                             }
                             if (typeof (result.data.errors.m_address) !== "undefined") {

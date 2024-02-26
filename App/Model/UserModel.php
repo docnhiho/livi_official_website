@@ -84,9 +84,6 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
             ->setMaxLength(50)
             ->createField();
 
-        $this->fieldProvineCode = $this->sf::number('m_province_code', 'Province / City')
-            ->createField();
-
         $this->fieldAddress = $this->sf::string('m_address', 'Adress')
             ->setMaxLength(100)
             ->createField();

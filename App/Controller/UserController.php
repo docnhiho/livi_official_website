@@ -6,7 +6,6 @@ use App\Model\UserModel as UserModel;
 use App\Model\ResetPassModel as ResetPassModel;
 use App\Helper\InputUtil as Input;
 use App\Helper\ApiResultUtil as ApiResult;
-use App\Model\ProvinceCodeModel as ProvinceCodeModel;
 
 class UserController extends \App\Base\Controller {
 
@@ -21,9 +20,6 @@ class UserController extends \App\Base\Controller {
         $view->currentUser->fieldId->setValue($userId);
         $view->currentUser = $view->currentUser->findOne();
 
-        $provinceModel = new ProvinceCodeModel();
-        $provinceModel->fieldCode->setOrder(\App\Base\DbIF::ORDER_ASC);
-        $view->provinces = $provinceModel->find();
         $this->view($view);
     }
 
@@ -34,9 +30,6 @@ class UserController extends \App\Base\Controller {
         $sessionUtil->set('register-capcha', $capchaUtil->code);
         $view->capchaImage = $capchaUtil->image;
 
-        $provinceModel = new ProvinceCodeModel();
-        $provinceModel->fieldCode->setOrder(\App\Base\DbIF::ORDER_ASC);
-        $view->provinces = $provinceModel->find();
         $this->view($view);
     }
 
@@ -78,7 +71,7 @@ class UserController extends \App\Base\Controller {
             $apiResult->data = [
                 'errors' => [
                     'capcha' => [
-                        'Mã bảo mật không chính xác!'
+                        'Security code is incorrect!'
                     ]
                 ]
             ];
@@ -91,7 +84,6 @@ class UserController extends \App\Base\Controller {
             $userModel->fieldBirthday->setValue($rawJson['birthday']);
             $userModel->fieldPhone->setValue($rawJson['phone']);
             $userModel->fieldEmail->setValue($rawJson['email']);
-            $userModel->fieldProvineCode->setValue($rawJson['provinceCode']);
             $userModel->fieldAddress->setValue($rawJson['address']);
             $userModel->fieldTimeCreate->setValue(time());
             $errors = [];
@@ -148,7 +140,6 @@ class UserController extends \App\Base\Controller {
         $userModel->fieldBirthday->setValue($rawJson['birthday']);
         $userModel->fieldPhone->setValue($rawJson['phone']);
         $userModel->fieldEmail->setValue($rawJson['email']);
-        $userModel->fieldProvineCode->setValue($rawJson['provinceCode']);
         $userModel->fieldAddress->setValue($rawJson['address']);
         $errors = [];
 

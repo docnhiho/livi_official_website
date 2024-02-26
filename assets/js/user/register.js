@@ -25,7 +25,6 @@
         var birthdaySelector = $('.register-infoUser #register-infoUser-birthday');
         var phoneSelector = $('.register-infoUser #register-infoUser-phone');
         var emailSelector = $('.register-infoUser #register-infoUser-email');
-        var provinceSelector = $('.register-infoUser #register-infoUser-province');
         var addressSelector = $('.register-infoUser #register-infoUser-address');
         var capchaSelector = $('.register-capcha #register-capcha-value');
         //validation step 1:
@@ -134,7 +133,6 @@
                 var birthday = birthdaySelector.val();
                 var phone = phoneSelector.val();
                 var email = emailSelector.val();
-                var province = provinceSelector.val();
                 var address = addressSelector.val();
                 var capcha = capchaSelector.val();
 
@@ -152,7 +150,6 @@
                             "birthday": birthday,
                             "phone": phone,
                             "email": email,
-                            "provinceCode": province,
                             "address": address
                         })
                         .setError(function () {
@@ -200,11 +197,6 @@
                                 if (typeof (result.data.errors.m_email) !== "undefined") {
                                     for (var i = 0; i < result.data.errors.m_email.length; i++) {
                                         errorArray.push(result.data.errors.m_email[i]);
-                                    }
-                                }
-                                if (typeof (result.data.errors.m_provinceCode) !== "undefined") {
-                                    for (var i = 0; i < result.data.errors.m_provinceCode.length; i++) {
-                                        errorArray.push(result.data.errors.m_provinceCode[i]);
                                     }
                                 }
                                 if (typeof (result.data.errors.m_address) !== "undefined") {

@@ -8,11 +8,9 @@ use App\Base\View\Js as Js;
 use App\Model\UserModel as UserModel;
 use App\Helper\StringUtil as StringUtil;
 use App\Helper\TimeUtil as TimeUtil;
-use App\Model\ProvinceCodeModel as ProvinceCodeModel;
 
 class Index extends \App\Base\ViewPublic {
     public UserModel $currentUser;
-    public array $provinces   = [];
 
     protected function renderMain() {
 
@@ -35,7 +33,6 @@ class Index extends \App\Base\ViewPublic {
             'phone'                  => $currentUser->fieldPhone->getValue(),
             'email'                  => $currentUser->fieldEmail->getValue(''),
             'address'                => $currentUser->fieldAddress->getValue(''),
-            'provinces'              => $this->renderProvinces(),
         ]);
     }
 
@@ -44,18 +41,4 @@ class Index extends \App\Base\ViewPublic {
         $this->metaData->addCSS(MetaData::ASSET_FOLDER . 'css/user/index.min.css');
         $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/user/index.js', Js::POS_BODY_END);
     }
-
-    private function renderProvinces(): string {
-        $str = '';
-        foreach ($this->provinces as $province) {
-            $province = ProvinceCodeModel::cast($province);
-            $selected = '';
-            if ($this->currentUser->fieldProvineCode->getValue() == $province->fieldCode->getValue()) {
-                $selected = 'selected="selected"';
-            }
-            $str .= '<option value="' . $province->fieldCode->getValue() . '" ' . $selected . '>' . $province->fieldTitle->getValue() . '</option>';
-        }
-        return $str;
-    }
-
 }

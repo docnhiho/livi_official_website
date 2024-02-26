@@ -212,6 +212,10 @@
     content: "\F508";
 }
 
+.myicon-translate:before {
+    content: "\F1ab";
+}
+
 /*!
  * Bootstrap Grid v4.6.0 (https://getbootstrap.com/)
  * Copyright 2011-2021 The Bootstrap Authors

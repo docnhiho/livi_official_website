@@ -77,8 +77,8 @@ function addDialog(title, content, option = new dialogOption()) {
     dialog.find('.common-dialog-popup').scrollTop(0);
 
 
-
     // Events
+
     dialog.find('.common-dialog-cancel').click(function () {
         closeDialog();
     });
@@ -652,6 +652,12 @@ function timeUtil() {
         };
 
         // Events
+        //translate
+        $('.header-lang .translate-icon').click(function (){
+            $('.header-lang .lang-area').toggleClass('hide');
+        });
+
+        //menu
         $('.header-menu-box .header-menu-btnshow').click(function () {
             $('.header-menu-btnshow-top').toggleClass('header-menu-btnshow-top-dynamic');
             $('.header-menu-btnshow-bottom').toggleClass('header-menu-btnshow-bottom-dynamic');

@@ -1387,16 +1387,60 @@ header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu {
   }
 }
 header .header-main .header-lang {
-  font-size: 0px;
+  height: 40px;
+  width: 40px;
 }
 header .header-main .header-lang img {
   display: block;
-  height: 40px;
   width: auto;
+  height: 100%;
+}
+header .header-main .header-lang .translate-icon {
+  font-size: 32px;
+}
+header .header-main .header-lang .lang-area {
+  position: relative;
+  height: 120px;
+  background: #ccc;
+  border-radius: 15px;
+}
+header .header-main .header-lang .lang-area .lang-item {
+  position: absolute;
+  left: 5px;
+  width: 30px;
+}
+header .header-main .header-lang .lang-area .lang-item.en {
+  top: 10px;
+}
+header .header-main .header-lang .lang-area .lang-item.ko {
+  top: 45px;
+}
+header .header-main .header-lang .lang-area .lang-item.vi {
+  top: 80px;
 }
 @media only screen and (max-width: 470px) {
-  header .header-main .header-lang img {
+  header .header-main .header-lang {
     height: 30px;
+    width: 30px;
+  }
+  header .header-main .header-lang .translate-icon {
+    font-size: 24px;
+  }
+  header .header-main .header-lang .lang-area {
+    height: 92px;
+  }
+  header .header-main .header-lang .lang-area .lang-item {
+    width: 24px;
+    left: 3px;
+  }
+  header .header-main .header-lang .lang-area .lang-item.en {
+    top: 5px;
+  }
+  header .header-main .header-lang .lang-area .lang-item.ko {
+    top: 34px;
+  }
+  header .header-main .header-lang .lang-area .lang-item.vi {
+    top: 63px;
   }
 }
 header .header-main .header-info {

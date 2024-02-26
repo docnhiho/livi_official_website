@@ -608,13 +608,15 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
       position: relative;
       display: inline-block;
       max-width: 32%;
+
       .theLine {
         position: absolute;
         border-bottom-style: solid;
         border-width: 0 0 1px 0;
         border-image-slice: 1;
         border-image-source: $main-color-dark;
-        &.reverse{
+
+        &.reverse {
           left: 102%;
         }
       }
@@ -1083,6 +1085,7 @@ header {
         .header-item-menu {
           display: block;
           margin-bottom: 7.5px;
+
           &.active {
             .header-link-menu {
               font: {
@@ -1091,7 +1094,8 @@ header {
               };
             }
           }
-          .sub-menu{
+
+          .sub-menu {
             margin-left: 10px;
           }
         }
@@ -1110,11 +1114,13 @@ header {
             position: relative;
             padding: 7.5px;
             margin-bottom: 0;
+
             &:hover, &.active {
               background-color: $main-bg-light;
               border-radius: 30px;
             }
-            .sub-menu{
+
+            .sub-menu {
               display: none;
               position: absolute;
               top: 103%;
@@ -1122,17 +1128,21 @@ header {
               background-color: #fff;
               border: 1px solid #ccc;
               border-radius: 10px;
-              &.active{
+
+              &.active {
                 padding: 7.5px 15px;
                 width: 110px;
-                .header-link-submenu{
+
+                .header-link-submenu {
                   margin-bottom: 7.5px;
-                  &:last-child{
+
+                  &:last-child {
                     margin-bottom: 0;
                   }
                 }
               }
-              .header-link-submenu{
+
+              .header-link-submenu {
                 display: block;
               }
             }
@@ -1142,14 +1152,63 @@ header {
     }
 
     .header-lang {
-      font-size: 0px;
+      height: 40px;
+      width: 40px;
 
       img {
         display: block;
-        height: 40px;
         width: auto;
-        @include responsiveMax(470px) {
-          height: 30px;
+        height: 100%;
+      }
+
+      .translate-icon {
+        font-size: 32px;
+      }
+
+      .lang-area {
+        position: relative;
+        height: 120px;
+        background: #ccc;
+        border-radius: 15px;
+        .lang-item {
+          position: absolute;
+          left: 5px;
+          width: 30px;
+          &.en {
+            top: 10px;
+          }
+
+          &.ko {
+            top: 45px;
+          }
+
+          &.vi {
+            top: 80px;
+          }
+        }
+      }
+
+      @include responsiveMax(470px) {
+        height: 30px;
+        width: 30px;
+        .translate-icon {
+          font-size: 24px;
+        }
+        .lang-area {
+          height: 92px;
+          .lang-item {
+            width: 24px;
+            left: 3px;
+            &.en {
+              top: 5px;
+            }
+            &.ko {
+              top: 34px;
+            }
+            &.vi {
+              top: 63px;
+            }
+          }
         }
       }
     }

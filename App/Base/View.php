@@ -3,7 +3,9 @@
 namespace App\Base;
 
 use App\Base\View\MetaData as MetaData;
+use App\Helper\LangUtil;
 use App\Helper\Logger;
+use App\Helper\SessionUtil;
 
 /**
  * Customize the view for this website.
@@ -41,6 +43,11 @@ abstract class View extends \Core\View {
 
     public function __construct() {
         parent::__construct();
+        LangUtil::$lang = 'en';
+        $sessionUtil = new SessionUtil();
+        if ($sessionUtil->has('lang')){
+            LangUtil::$lang = $sessionUtil->get('lang');
+        }
         $this->templateHelper = new \App\Helper\TemplateUtil();
         $this->metaData       = new MetaData();
     }

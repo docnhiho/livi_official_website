@@ -2,6 +2,7 @@
 namespace App\Helper;
 
 use App\Helper\Lang\CommonIF;
+use App\Helper\Lang\HomeIF;
 
 class LangUtil {
     /**
@@ -16,6 +17,14 @@ class LangUtil {
      */
     public static function common(string $lang = ''): CommonIF{
         return self::getInstance('Common', $lang);
+    }
+    /**
+     * Get instance for home translation
+     * @param string $lang custom language, if not passed then it will be language of this class
+     * @return HomeIF
+     */
+    public static function home(string $lang = ''): HomeIF{
+        return self::getInstance('Home', $lang);
     }
 
     private static function getInstance(string $package, string $lang){

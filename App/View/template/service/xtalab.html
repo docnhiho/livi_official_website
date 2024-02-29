@@ -3,11 +3,11 @@
         <div class="max-width-page">
             <div class="xtalab-banner-main">
                 <div class="xtalab-banner-content">
-                    <h2 class="textColor-dark xtalab-banner-content-head">Crystal structure analysis? Make it easy with
-                        XTALAB<sup>TM</sup> powered by AI!</h2>
-                    <p class="textColor-dark xtalab-banner-content-detail">XTALAB<sup>TM</sup> is an AI powered crystal
-                        structure analysis SW using selected area diffraction
-                        images.
+                    <h2 class="textColor-dark xtalab-banner-content-head">
+                        {{tXtalabBannerHeaderHTML|html}}
+                    </h2>
+                    <p class="textColor-dark xtalab-banner-content-detail">
+                        {{tXtalabBannerContentHTML|html}}
                     </p>
                 </div>
                 <div class="xtalab-banner-microscope">
@@ -20,7 +20,7 @@
             </div>
             <div class="align-center xtalab-banner-btn">
                 <a href="https://youtu.be/48brSrFzYdc?si=mtFkKUwRn6-F4aGo" target="_blank">
-                    <span class="btn">Video demonstration</span>
+                    <span class="btn">{{tXtalabVideoDemo}}</span>
                 </a>
             </div>
         </div>
@@ -30,16 +30,10 @@
             <div class="xtalab-feature-header">
                 <span class="myicon myicon-infinity textColor-dark xtalab-feature-header-icon"></span>
                 <h2 class="textColor-dark margin-bottom-5">
-                    <span class="textColor-light">AI</span>
-                    powered scientific data analysis SW with
-                    <span class="textColor-light">infinite</span>
-                    possibilities!
+                    {{tXtalabFeatureHeader1}}
                 </h2>
                 <p>
-                    At the beginning, XTALAB<sup>TM</sup> has been developed to analyze selected area diffraction
-                    patterns (SADPs) to predict space groups of crystals.
-                    But it is now evolving to the scientific data analysis SW for tackling problems from various
-                    research fields.
+                    {{tXtalabFeatureHeader2HTML|html}}
                 </p>
             </div>
             <div class="xtalab-feature-content">
@@ -47,43 +41,66 @@
                     <div class="col-12 col-sm-6 col-md-4">
                         <div class="xtalab-feature-content-item">
                             <p class="myicon myicon-target xtalab-feature-content-item-icon"></p>
-                            <p class="xtalab-feature-content-item-title"><b class="textColor-light">Accurate Prediction
-                                Results</b></p>
-                            <p class="textColor-dark xtalab-feature-content-item-main">Using SADPs, XTALAB<sup>TM</sup> can
-                                predict space groups of crystals with more than 92% accuracy.</p>
+                            <p class="xtalab-feature-content-item-title">
+                                <b class="textColor-light">
+                                    {{tXtalabFeatureItemTitle1}}
+                                </b>
+                            </p>
+                            <p class="textColor-dark xtalab-feature-content-item-main">
+                                {{tXtalabFeatureItemContent1HTML|html}}
+                            </p>
                         </div>
                     </div>
                     <div class="col-12 col-sm-6 col-md-4">
                         <div class="xtalab-feature-content-item">
                             <p class="myicon myicon-stars xtalab-feature-content-item-icon"></p>
-                            <p class="xtalab-feature-content-item-title"><b class="textColor-light">Synthetic Data
-                                Generation</b></p>
-                            <p class="textColor-dark xtalab-feature-content-item-main">XTALAB<sup>TM</sup> can generate
-                                synthetic SADP-like images from CIF files.</p>
+                            <p class="xtalab-feature-content-item-title">
+                                <b class="textColor-light">
+                                    {{tXtalabFeatureItemTitle2}}
+                                </b>
+                            </p>
+                            <p class="textColor-dark xtalab-feature-content-item-main">
+                                {{tXtalabFeatureItemContent2HTML|html}}
+                            </p>
                         </div>
                     </div>
                     <div class="col-12 col-sm-6 col-md-4">
                         <div class="xtalab-feature-content-item">
                             <p class="myicon myicon-eye xtalab-feature-content-item-icon"></p>
-                            <p class="xtalab-feature-content-item-title"><b class="textColor-light">Sim2Real Algorithm</b></p>
-                            <p class="textColor-dark xtalab-feature-content-item-main">XTALAB<sup>TM</sup> can make more
-                                realistic SADP-like images from synthetic (or simulated) SADP-like images.</p>
+                            <p class="xtalab-feature-content-item-title">
+                                <b class="textColor-light">
+                                    {{tXtalabFeatureItemTitle3}}
+                                </b>
+                            </p>
+                            <p class="textColor-dark xtalab-feature-content-item-main">
+                                {{tXtalabFeatureItemContent3HTML|html}}
+                            </p>
                         </div>
                     </div>
                     <div class="col-12 col-sm-6 col-md-4">
                         <div class="xtalab-feature-content-item">
                             <p class="myicon myicon-light xtalab-feature-content-item-icon"></p>
-                            <p class="xtalab-feature-content-item-title"><b class="textColor-light">Simple Usage</b></p>
-                            <p class="textColor-dark xtalab-feature-content-item-main">XTALAB<sup>TM</sup> provides simple and
-                                comprehensive interfaces to use dedicated AI algorithms.</p>
+                            <p class="xtalab-feature-content-item-title">
+                                <b class="textColor-light">
+                                    {{tXtalabFeatureItemTitle4}}
+                                </b>
+                            </p>
+                            <p class="textColor-dark xtalab-feature-content-item-main">
+                                {{tXtalabFeatureItemContent4HTML|html}}
+                            </p>
                         </div>
                     </div>
                     <div class="col-12 col-sm-6 col-md-4">
                         <div class="xtalab-feature-content-item">
                             <p class="myicon myicon-plane xtalab-feature-content-item-icon"></p>
-                            <p class="xtalab-feature-content-item-title"><b class="textColor-light">Versatility</b></p>
-                            <p class="textColor-dark xtalab-feature-content-item-main">AI algorithms consisting
-                                XTALAB<sup>TM</sup> can easily be extended to problems in various research fields.</p>
+                            <p class="xtalab-feature-content-item-title">
+                                <b class="textColor-light">
+                                    {{tXtalabFeatureItemTitle5}}
+                                </b>
+                            </p>
+                            <p class="textColor-dark xtalab-feature-content-item-main">
+                                {{tXtalabFeatureItemContent5HTML|html}}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -93,8 +110,9 @@
     <div class="xtalab-item xtalab-type bg-light-origin">
         <div class="max-width-page">
             <div class="xtalab-type-header">
-                <h2 class="textColor-dark">We offer AI-based solutions for material crystal structure analysis in two
-                    different formats.</h2>
+                <h2 class="textColor-dark">
+                    {{tXtalabType}}
+                </h2>
             </div>
 
             <div class="xtalab-type-content">
@@ -106,8 +124,7 @@
                         <foreignObject x="15%" y="40%" width="70%" height="100%" dominant-baseline="middle"
                                        text-anchor="middle" class="textColor-dark">
                             <p class="xtalab-type-content-item-text textColor-dark" xmlns="http://www.w3.org/1999/xhtml">
-                                The standalone solution is ideal for large companies seeking secure data analysis and
-                                processing extensive datasets.
+                                {{tXtalabTypeContent1}}
                             </p>
                         </foreignObject>
                     </svg>
@@ -119,8 +136,7 @@
                         <foreignObject x="15%" y="40%" width="70%" height="100%" dominant-baseline="middle"
                                        text-anchor="middle">
                             <p xmlns="http://www.w3.org/1999/xhtml" class="xtalab-type-content-item-text textColor-white">
-                                The web-based solution is tailored for analyzing smaller data volumes, making it ideal
-                                for individual researchers in schools and research institutes.
+                                {{tXtalabTypeContent2}}
                             </p>
                         </foreignObject>
                     </svg>

@@ -1403,6 +1403,7 @@ header .header-main .header-lang .lang-area {
   height: 120px;
   background: #ccc;
   border-radius: 15px;
+  z-index: 999;
 }
 header .header-main .header-lang .lang-area .lang-item {
   position: absolute;

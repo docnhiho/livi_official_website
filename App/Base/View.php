@@ -41,6 +41,13 @@ abstract class View extends \Core\View {
      */
     public array $userInfo = [];
 
+    /**
+     * @var string Current language code user selected
+     * Ex: vn, en...
+     * default en
+     */
+    public string $lang = 'en';
+
     public function __construct() {
         parent::__construct();
         LangUtil::$lang = 'en';

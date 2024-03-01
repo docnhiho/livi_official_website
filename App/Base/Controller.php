@@ -62,6 +62,12 @@ class Controller extends \Core\Controller {
         $this->assignViewBase($view);
         $this->viewBase->logger = $this->logger;
         $this->viewBase->userInfo = $this->userInfo;
+
+        $sessionUtil = new \App\Helper\SessionUtil();
+        if ($sessionUtil->has('lang')){
+            $this->viewBase->lang = $sessionUtil->get('lang');
+        }
+
         parent::view($this->viewBase);
     }
     private function assignViewBase(\App\Base\View $view){

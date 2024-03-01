@@ -8,7 +8,7 @@
         let partnerPath = 'assets/data/partner.json';
         let partnerList;
         let partnerListSelector = $('.home-partner .home-partner-list');
-
+        let langSelected = $('#pageSetting').data('lang');
         this.ajaxUtil
             .setUrl(partnerPath)
             .setMethod('get')
@@ -31,7 +31,7 @@
                     '                             class="home-partner-item-logo-img"' +
                     '                        />' +
                     '                    </div>' +
-                    '                    <p class="home-partner-item-name textColor-dark">' + partnerList[i].nameEn + '</p>' +
+                    '                    <p class="home-partner-item-name textColor-dark">' + partnerList[i][langSelected] + '</p>' +
                     '                </div>');
             }
         }

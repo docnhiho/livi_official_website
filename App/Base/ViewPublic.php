@@ -163,8 +163,9 @@ abstract class ViewPublic extends View {
             'year'                  => (new TimeUtil())->setTime(time())->toString('[nam]'),
             'pageSetting_gaShow'    => $this->pageSetting->gaShow ? '1' : '0',
             'pageSetting_gaID'      => $this->pageSetting->gaID,
-            'data.css'           => $cssString,
-            'data.js_body_end'   => $jsBodyEnd,
+            'data.css'              => $cssString,
+            'data.js_body_end'      => $jsBodyEnd,
+            'lang'                  => $this->lang
         ]);
     }
 

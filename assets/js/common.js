@@ -712,37 +712,6 @@ function timeUtil() {
             }
         });
 
-        $(".header-item-menu").hover(
-            function(){
-                $(this).find(".sub-menu").show();
-            },
-            function(){
-                $(this).find(".sub-menu").hide();
-            }
-        );
-        $(".sub-menu").hover(
-            function(){
-                $(this).show();
-            },
-            function(){
-                $(this).hide();
-            }
-        );
-        // $(".header-item-menu").mouseenter(function(){
-        //     $(".sub-menu").show();
-        // });
-        //
-        // $(".header-item-menu").mouseleave(function(){
-        //     $(".sub-menu").hide();
-        // });
-        //
-        // $(".sub-menu").mouseenter(function(){
-        //     $(this).show();
-        // });
-        //
-        // $(".sub-menu").mouseleave(function(){
-        //     $(this).hide();
-        // });
     };
     $(document).ready(function () {
         $('body').on('onload', function () {

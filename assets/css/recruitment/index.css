@@ -40,12 +40,17 @@
   margin-left: 20px;
 }
 .recruitment-shape-middle {
-  position: absolute;
-  padding: 20px;
+  padding: 10px;
   border: 2px solid #4682B4;
   border-radius: 50em;
-  top: 0;
-  left: 50%;
+  margin-bottom: 15px;
+}
+.recruitment-shape-middle-content {
+  background: #4682B4;
+  color: #fff;
+  padding: 7.5px;
+  border-radius: 10px;
+  text-align: center;
 }
 .recruitment-shape-right-text {
   border-top-right-radius: 15px;
@@ -54,4 +59,21 @@
 }
 .recruitment-shape-right-text:nth-child(odd) {
   margin-right: 20px;
+}
+@media only screen and (min-width: 576px) {
+  .recruitment-shape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .recruitment-shape-middle {
+    margin-bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    background: #fff;
+    top: 0;
+    left: 50%;
+  }
 }

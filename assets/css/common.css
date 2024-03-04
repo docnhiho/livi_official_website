@@ -1363,7 +1363,11 @@ header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu {
     background-color: #8db3d3;
     border-radius: 30px;
   }
+  header .header-main .header-menu-box .header-menu .header-item-menu:hover .sub-menu {
+    display: block;
+  }
   header .header-main .header-menu-box .header-menu .header-item-menu .sub-menu {
+    margin-left: 0;
     display: none;
     position: absolute;
     top: 103%;

@@ -131,6 +131,10 @@ class LangEN implements \App\Helper\Lang\CommonIF {
     {
         return 'Log In';
     }
+    public function loginHover(): string
+    {
+        return 'Log in to the website';
+    }
     public function profileBtn(): string
     {
         return 'Profile';

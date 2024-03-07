@@ -131,6 +131,10 @@ class LangVI implements \App\Helper\Lang\CommonIF {
     {
         return 'Đăng nhập';
     }
+    public function loginHover(): string
+    {
+        return 'Đăng nhập vào website';
+    }
     public function profileBtn(): string
     {
         return 'Thông tin';

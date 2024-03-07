@@ -27,6 +27,7 @@ interface CommonIF{
     public function footerContactFormContent(): string;
     public function sendBtn(): string;
     public function loginBtn(): string;
+    public function loginHover(): string;
     public function profileBtn(): string;
     public function managerBtn(): string;
     public function logoutBtn(): string;

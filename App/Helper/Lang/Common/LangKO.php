@@ -127,6 +127,10 @@ class LangKO implements \App\Helper\Lang\CommonIF {
     {
         return '보내다';
     }
+    public function loginHover(): string
+    {
+        return '웹사이트에 로그인하세요';
+    }
     public function loginBtn(): string
     {
         return '로그인';

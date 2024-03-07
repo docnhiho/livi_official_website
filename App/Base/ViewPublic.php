@@ -108,6 +108,7 @@ abstract class ViewPublic extends View {
             // no logged in
             $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html', [
                 'tloginBtn' => $tCommon->loginBtn(),
+                'tloginHover' => $tCommon->loginHover(),
             ]);
         } else {
             // logged in

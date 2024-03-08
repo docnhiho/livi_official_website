@@ -71,7 +71,7 @@ class AdminDashboardAPIController extends \App\Base\Controller\AdminAPIControlle
                 ->get();
         foreach ($list as $key => $value) {
             $list[$key]['r_avatar'] = [
-                'small' => $userModel->getAvataThumb($value[$userModel->fieldId->schema()->name], 'verysmall')
+                'small' => $userModel->getAvatarThumb($value[$userModel->fieldId->schema()->name], 'verysmall')
             ];
         }
 
@@ -94,7 +94,7 @@ class AdminDashboardAPIController extends \App\Base\Controller\AdminAPIControlle
                 ->get();
         foreach ($list as $key => $value) {
             $list[$key]['r_avatar'] = [
-                'small' => $userModel->getAvataThumb($value[$userModel->fieldId->schema()->name], 'verysmall')
+                'small' => $userModel->getAvatarThumb($value[$userModel->fieldId->schema()->name], 'verysmall')
             ];
         }
 

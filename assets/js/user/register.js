@@ -26,7 +26,7 @@
         var phoneSelector = $('.register-infoUser #register-infoUser-phone');
         var emailSelector = $('.register-infoUser #register-infoUser-email');
         var addressSelector = $('.register-infoUser #register-infoUser-address');
-        var capchaSelector = $('.register-capcha #register-capcha-value');
+        var captchaSelector = $('.register-captcha #register-captcha-value');
         //validation step 1:
         $('.register-form .register-infoAccount .register-continue-btn').click(function () {
 
@@ -120,7 +120,7 @@
         //start api
 
         $('.register-form .register-submit-btn').click(function () {
-            var acceptPolicy = $('.register-capcha #register-capcha-checkbox');
+            var acceptPolicy = $('.register-captcha #register-captcha-checkbox');
             if (acceptPolicy.is(":not(:checked)")) {
                 addDialog('Registration failed', 'Please agree to the terms of use.');
             } else {
@@ -134,7 +134,7 @@
                 var phone = phoneSelector.val();
                 var email = emailSelector.val();
                 var address = addressSelector.val();
-                var capcha = capchaSelector.val();
+                var captcha = captchaSelector.val();
 
                 var ajaxUtil = new ajaxCaller();
                 ajaxUtil
@@ -142,7 +142,7 @@
                         .setMethod('POST')
                         .setContentType('application/json')
                         .setData({
-                            "capcha": capcha,
+                            "captcha": captcha,
                             "username": username,
                             "password": password,
                             "name": fullname,
@@ -159,9 +159,9 @@
                             result = JSON.parse(result);
                             if (result.status === "NG") {
                                 var errorArray = [];
-                                if (typeof (result.data.errors.capcha) !== "undefined") {
-                                    for (var i = 0; i < result.data.errors.capcha.length; i++) {
-                                        errorArray.push(result.data.errors.capcha[i]);
+                                if (typeof (result.data.errors.captcha) !== "undefined") {
+                                    for (var i = 0; i < result.data.errors.captcha.length; i++) {
+                                        errorArray.push(result.data.errors.captcha[i]);
                                     }
                                 }
                                 if (typeof (result.data.errors.m_username) !== "undefined") {
@@ -206,7 +206,7 @@
                                 }
                                 addDialog('An error has occurred!', errorArray.join("<br>"));
                             } else {
-                                window.location.href = "";
+                                window.location.href = "/user/login";
                             }
                         })
                         .ajaxCall();

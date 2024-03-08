@@ -4,16 +4,16 @@ namespace App\Base\Model\Part;
 use App\Base\Model\Schema\SchemaFactory;
 use App\Base\Model\Field\BaseField;
 
-trait AvataTrait {
+trait AvatarTrait {
     public \App\Base\Model\Field\NumberField $fieldAvatarHide;
     public \App\Base\Model\Field\StringField $fieldFileType;
-    protected function initAvataTrait() {
-        $this->fieldAvatarHide = SchemaFactory::number('m_avata_hide', 'Hide avatar')
+    protected function initAvatarTrait() {
+        $this->fieldAvatarHide = SchemaFactory::number('m_avatar_hide', 'Hide avatar')
             ->setEnum([
-                AvataIF::VALUE_AVATA_HIDE__NORMAL => "Show",
-                AvataIF::VALUE_AVATA_HIDE__HIDE => "Hide",
+                AvatarIF::VALUE_AVATAR_HIDE__NORMAL => "Show",
+                AvatarIF::VALUE_AVATAR_HIDE__HIDE => "Hide",
             ])
-            ->setDefault(AvataIF::VALUE_AVATA_HIDE__NORMAL)
+            ->setDefault(AvatarIF::VALUE_AVATAR_HIDE__NORMAL)
             ->createField();
 
         $this->fieldFileType = SchemaFactory::string('m_file_type', 'File ext')
@@ -21,23 +21,23 @@ trait AvataTrait {
             ->createField();
     }
 
-    public function getAvataThumb(string $thumbLabel = 'small'): string {
-        if (!isset($this->getAvataThumbConfig()[$thumbLabel])) {
-            return $this->getAvataOriginal();
+    public function getAvatarThumb(string $thumbLabel = 'small'): string {
+        if (!isset($this->getAvatarThumbConfig()[$thumbLabel])) {
+            return $this->getAvatarOriginal();
         }
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false){
             $primaryField = BaseField::cast($primaryField);
-            $file = $this->getAvataThumbConfig()[$thumbLabel]['path'] . "" . $primaryField->getValue() . ".jpg";
+            $file = $this->getAvatarThumbConfig()[$thumbLabel]['path'] . "" . $primaryField->getValue() . ".jpg";
             if (file_exists($file)) {
                 return $file;
             }
         }
 
-        return $this->getAvataOriginal();
+        return $this->getAvatarOriginal();
     }
 
-    public function getAvataOriginal(): string {
+    public function getAvatarOriginal(): string {
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false){
             $primaryField = BaseField::cast($primaryField);
@@ -52,33 +52,33 @@ trait AvataTrait {
                 ->get();
             if ($records != false) {
                 $record = $records[0];
-                $avatar = $this->getAvataFolder() . "" . $id . "." . $record[$this->fieldFileType->schema()->name];
+                $avatar = $this->getAvatarFolder() . "" . $id . "." . $record[$this->fieldFileType->schema()->name];
                 if (file_exists($avatar)) {
                     return $avatar;
                 }
             }
         }
 
-        return $this->getAvataDefault();
+        return $this->getAvatarDefault();
     }
     
     public function getAvatarAll(): array{
         $avatars = [
-            'original' => $this->getAvataOriginal(),
+            'original' => $this->getAvatarOriginal(),
         ];
-        foreach ($this->getAvataThumbConfig() as $key => $config) {
-            $avatars[$key] = $this->getAvataThumb($key);
+        foreach ($this->getAvatarThumbConfig() as $key => $config) {
+            $avatars[$key] = $this->getAvatarThumb($key);
         }
         return $avatars;
     }
 
-    public function getAvataOriginalVirtual(string $virtualSlug = ''): string {
+    public function getAvatarOriginalVirtual(string $virtualSlug = ''): string {
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false) {
             $primaryField = BaseField::cast($primaryField);
             $id = $primaryField->getValue();
             if ($virtualSlug === '') {
-                return $this->getAvataOriginal();
+                return $this->getAvatarOriginal();
             }
 
             $baseModel = \App\Base\Model::cast($this);
@@ -92,37 +92,37 @@ trait AvataTrait {
             if ($records != false) {
                 $record = $records[0];
                 $ext = $record[$this->fieldFileType->getValue()];
-                $avata = $this->getAvataFolder() . "" . $id . "." . $ext;
-                if (file_exists($avata)) {
+                $avatar = $this->getAvatarFolder() . "" . $id . "." . $ext;
+                if (file_exists($avatar)) {
 
                     $virtualUrl = \App\Helper\StringUtil::urlEncode($virtualSlug);
-                    return $this->getAvataFolderVirtual() . $virtualUrl . "-" . $id . "." . $ext;
+                    return $this->getAvatarFolderVirtual() . $virtualUrl . "-" . $id . "." . $ext;
                 }
             }
         }
 
 
-        return $this->getAvataDefault();
+        return $this->getAvatarDefault();
     }
 
-    public function setAvataThumb(string $avataOriginal = ''): bool {
+    public function setAvatarThumb(string $avatarOriginal = ''): bool {
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false) {
             $primaryField = BaseField::cast($primaryField);
             $id = $primaryField->getValue();
-            if (!file_exists($avataOriginal)) {
-                $avataOriginal = $this->getAvataOriginal();
+            if (!file_exists($avatarOriginal)) {
+                $avatarOriginal = $this->getAvatarOriginal();
             }
             $imageHelper = new \App\Helper\ImageUtil();
-            foreach ($this->getAvataThumbConfig() as $key => $avataThumbConfig) {
+            foreach ($this->getAvatarThumbConfig() as $key => $avatarThumbConfig) {
                 $thumb = $imageHelper->resize(
-                    $avataOriginal,
-                    $avataThumbConfig['path'] . "" . $id, [
-                        'width' => $avataThumbConfig['width'],
-                        'height' => $avataThumbConfig['height'],
+                    $avatarOriginal,
+                    $avatarThumbConfig['path'] . "" . $id, [
+                        'width' => $avatarThumbConfig['width'],
+                        'height' => $avatarThumbConfig['height'],
                         'crop' => 'cut',
                         'type' => 'jpg',
-                        'quality' => $this->getAvataThumbQuality()
+                        'quality' => $this->getAvatarThumbQuality()
                     ]
                 );
             }
@@ -131,28 +131,28 @@ trait AvataTrait {
         return false;
     }
 
-    public function setAvataOriginal(string $avata = ''): bool {
+    public function setAvatarOriginal(string $avatar = ''): bool {
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false) {
             $primaryField = BaseField::cast($primaryField);
             $id = $primaryField->getValue();
-            $avata = explode(";base64,", $avata);
-            if (count($avata) > 1) {
-                $avataMetaData = $avata[0];
-                $avata = $avata[1];
-                $avata = base64_decode($avata);
+            $avatar = explode(";base64,", $avatar);
+            if (count($avatar) > 1) {
+                $avatarMetaData = $avatar[0];
+                $avatar = $avatar[1];
+                $avatar = base64_decode($avatar);
                 $fileType = false;
                 foreach (\App\Config\Common::getImageFileTypes() as $key => $value) {
-                    if ("data:" . $value == $avataMetaData) {
+                    if ("data:" . $value == $avatarMetaData) {
                         $fileType = $key;
                     }
                 }
                 if ($fileType == false) {
                     $fileType = 'gif';
                 }
-                $filepath = $this->getAvataFolder() . "" . $id . "." . $fileType;
-                $this->deleteAvata();
-                file_put_contents($filepath, $avata);
+                $filepath = $this->getAvatarFolder() . "" . $id . "." . $fileType;
+                $this->deleteAvatar();
+                file_put_contents($filepath, $avatar);
 
                 $baseModel = \App\Base\Model::cast($this);
                 $baseModel
@@ -166,7 +166,7 @@ trait AvataTrait {
                     ]);
 
                 if (file_exists($filepath)) {
-                    $this->setAvataThumb($filepath);
+                    $this->setAvatarThumb($filepath);
                     return true;
                 } else {
                     return false;
@@ -177,7 +177,7 @@ trait AvataTrait {
         return false;
     }
 
-    public function deleteAvata(): bool {
+    public function deleteAvatar(): bool {
         $primaryField = $this->getPrimaryField();
         if ($primaryField != false) {
             $primaryField = BaseField::cast($primaryField);
@@ -195,11 +195,11 @@ trait AvataTrait {
                 $record = $records[0];
                 $fileType = $record[$this->fieldFileType->schema()->name];
             }
-            $avataOriginal = $this->getAvataFolder() . "" . $id . "." . $fileType;
-            if (file_exists($avataOriginal)) {
-                unlink($avataOriginal);
+            $avatarOriginal = $this->getAvatarFolder() . "" . $id . "." . $fileType;
+            if (file_exists($avatarOriginal)) {
+                unlink($avatarOriginal);
             }
-            foreach ($this->getAvataThumbConfig() as $key => $avatarThumbConfig) {
+            foreach ($this->getAvatarThumbConfig() as $key => $avatarThumbConfig) {
                 $thumb = $avatarThumbConfig['path'] . "" . $id . ".jpg";
                 if (file_exists($thumb)) {
                     unlink($thumb);
@@ -217,26 +217,26 @@ trait AvataTrait {
      *      'verysmall'=>Array('path'=>"upload/post_thumb2/", 'width'=>100, 'height'=>100)
      * )
      */
-    protected abstract function getAvataThumbConfig(): array;
+    protected abstract function getAvatarThumbConfig(): array;
 
     /**
-     * Get default avata
+     * Get default avatar
      * This will used in case of not set image
      */
-    protected abstract function getAvataDefault(): string;
+    protected abstract function getAvatarDefault(): string;
 
     /**
      * Get folder that contain image of record
      */
-    protected abstract function getAvataFolder(): string;
+    protected abstract function getAvatarFolder(): string;
 
     /**
      * Get folder that mapping to folder contain image of record
      */
-    protected abstract function getAvataFolderVirtual(): string;
+    protected abstract function getAvatarFolderVirtual(): string;
 
     /**
      * Get folder that mapping to folder contain image of record
      */
-    protected abstract function getAvataThumbQuality(): int;
+    protected abstract function getAvatarThumbQuality(): int;
 }

@@ -164,14 +164,14 @@ CREATE TABLE `user` (
   `m_time_online` int(11) DEFAULT NULL,
   `m_time_create` int(20) DEFAULT NULL,
   `m_file_type` varchar(10) DEFAULT 'gif',
-  `m_avata_hide` int(11) NOT NULL DEFAULT 0
+  `m_avatar_hide` int(11) NOT NULL DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `user`
 --
 
-INSERT INTO `user` (`id`, `m_fb_token`, `m_username`, `m_password`, `m_name`, `m_name_search`, `m_role`, `m_gender`, `m_phone`, `m_email`, `m_birthday`,  `m_address`, `m_lock`, `m_time_online`, `m_time_create`, `m_file_type`, `m_avata_hide`) VALUES
+INSERT INTO `user` (`id`, `m_fb_token`, `m_username`, `m_password`, `m_name`, `m_name_search`, `m_role`, `m_gender`, `m_phone`, `m_email`, `m_birthday`,  `m_address`, `m_lock`, `m_time_online`, `m_time_create`, `m_file_type`, `m_avatar_hide`) VALUES
 (1, NULL, 'u1', '7c222fb2927d828af22f592134e8932480637c0d', 'Trần Thị Kim Ngân', 'Trầnsss Thịsss Kimsss Ngânsss', 2, 2, '', 'kymngan1003@gmail.com', '1998-03-10', '', 0, 1704721086, NULL, 'jpg', 0);
 
 --

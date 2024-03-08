@@ -2,9 +2,9 @@
 
 namespace App\Base\Model;
 
-abstract class MultiImage extends \App\Base\Model implements \App\Base\Model\Part\AvataIF {
+abstract class MultiImage extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF {
 
-    use \App\Base\Model\Part\AvataTrait;
+    use \App\Base\Model\Part\AvatarTrait;
 
     /* ///////////////////    Table fields    /////////////////////////////// */
 

@@ -51,7 +51,7 @@ class Controller extends \Core\Controller {
                     'gender' => $userModel->fieldGender->getValue(),
                     'role' => $userModel->fieldRole->getValue(),
                 ];
-                $userInfo['avatar_verysmall'] = $userModel->getAvataThumb('verysmall');
+                $userInfo['avatar_verysmall'] = $userModel->getAvatarThumb('verysmall');
 
                 $this->userInfo = $userInfo;
             }

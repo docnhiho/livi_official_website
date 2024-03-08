@@ -3,7 +3,7 @@
   /*general */
   /* step 1: infomation of accout */
   /* step 2: infomation of user */
-  /* step 3: enter the capcha */
+  /* step 3: enter the captcha */
 }
 .register-form:after {
   content: "";
@@ -128,35 +128,35 @@
   padding-right: 0;
   margin-bottom: 15px;
 }
-.register-form .register-capcha {
+.register-form .register-captcha {
   max-width: 920px;
   margin-left: auto;
   margin-right: auto;
   padding: 30px 15px;
 }
-.register-form .register-capcha .register-capcha-content .register-capcha-preface {
+.register-form .register-captcha .register-captcha-content .register-captcha-preface {
   margin-bottom: 30px;
 }
-.register-form .register-capcha .register-capcha-content .reregister-capcha-main {
+.register-form .register-captcha .register-captcha-content .register-captcha-main {
   margin-bottom: 30px;
 }
-.register-form .register-capcha .register-capcha-content .reregister-capcha-main .register-capcha-img {
+.register-form .register-captcha .register-captcha-content .register-captcha-main .register-captcha-img {
   display: inline-block;
   height: 40px;
 }
-.register-form .register-capcha .register-capcha-content .reregister-capcha-main #register-capcha-value {
+.register-form .register-captcha .register-captcha-content .register-captcha-main #register-captcha-value {
   display: inline-block;
   width: 50%;
   margin-left: 30px;
 }
-.register-form .register-capcha .register-capcha-content .register-capcha-condition {
+.register-form .register-captcha .register-captcha-content .register-captcha-condition {
   margin-bottom: 30px;
 }
-.register-form .register-capcha .register-capcha-content .register-capcha-condition label[for=register-capcha-checkbox] {
+.register-form .register-captcha .register-captcha-content .register-captcha-condition label[for=register-captcha-checkbox] {
   font-style: italic;
   margin-left: 15px;
 }
-.register-form .register-capcha .register-capcha-content .register-capcha-condition .register-capcha-highlight {
+.register-form .register-captcha .register-captcha-content .register-captcha-condition .register-captcha-highlight {
   font-style: normal;
   color: #4682B4;
 }

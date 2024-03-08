@@ -2,10 +2,10 @@
 
 namespace App\Helper;
 
-class CapchaUtil {
+class CaptchaUtil {
 
-    const FONT = __DIR__ . '/Capcha/notica.ttf';
-    const TEMP_IMAGE_FILE = __DIR__ . '/Capcha/temp.png';
+    const FONT = __DIR__ . '/Captcha/notica.ttf';
+    const TEMP_IMAGE_FILE = __DIR__ . '/Captcha/temp.png';
     public $code = "";
     public $image = "";
 

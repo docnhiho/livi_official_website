@@ -2,9 +2,9 @@
 
 namespace App\Model;
 
-class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF {
+class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF {
 
-    use \App\Base\Model\Part\AvataTrait;
+    use \App\Base\Model\Part\AvatarTrait;
 
     /* /////////////////////////    Enum values    ////////////////////////// */
     const VALUE_GENDER__MALE = 1;
@@ -28,7 +28,6 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
     public \App\Base\Model\Field\StringField $fieldBirthday;
     public \App\Base\Model\Field\StringField $fieldPhone;
     public \App\Base\Model\Field\StringField $fieldEmail;
-    public \App\Base\Model\Field\NumberField $fieldProvineCode;
     public \App\Base\Model\Field\StringField $fieldAddress;
     public \App\Base\Model\Field\NumberField $fieldTimeCreate;
     public \App\Base\Model\Field\NumberField $fieldTimeOnline;
@@ -217,12 +216,12 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
         return true;
     }
 
-    protected function getAvataDefault(): string {
+    protected function getAvatarDefault(): string {
         return 'assets/img/default/user.png';
     }
 
-    public function getAvataByGender(string $avata) {
-        if ($avata == $this->getAvataDefault()) {
+    public function getAvatarByGender(string $avatar) {
+        if ($avatar == $this->getAvatarDefault()) {
             if ($this->fieldGender->getValue() == self::VALUE_GENDER__MALE) {
                 return 'assets/img/default/user-male.jpg';
             }
@@ -230,18 +229,18 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
                 return 'assets/img/default/user-female.jpg';
             }
         }
-        return $avata;
+        return $avatar;
     }
 
-    protected function getAvataFolder(): string {
+    protected function getAvatarFolder(): string {
         return 'upload/img/user/original/';
     }
 
-    protected function getAvataFolderVirtual(): string {
+    protected function getAvatarFolderVirtual(): string {
         return '';
     }
 
-    protected function getAvataThumbConfig(): array {
+    protected function getAvatarThumbConfig(): array {
         return [
             'verysmall' => array('path' => "upload/img/user/verysmall/", 'width' => 100, 'height' => 100),
             'small'     => array('path' => "upload/img/user/small/", 'width' => 200, 'height' => 200),
@@ -250,7 +249,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvataIF 
         ];
     }
 
-    protected function getAvataThumbQuality(): int {
+    protected function getAvatarThumbQuality(): int {
         return 80;
     }
 

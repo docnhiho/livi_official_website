@@ -18,11 +18,11 @@ class Index extends \App\Base\ViewPublic {
         $timeHelper = new TimeUtil();
         $registerDate = $timeHelper->setTime($currentUser->fieldTimeCreate->getValue());
         $registerDate = $registerDate->toString('[ngay]/[thang]/[nam]');
-        $avata = $currentUser->getAvataThumb('small');
-        $avata = $currentUser->getAvataByGender($avata);
+        $avatar = $currentUser->getAvatarThumb('small');
+        $avatar = $currentUser->getAvatarByGender($avatar);
 
         echo $this->templateHelper->getFromTemplateFile('user/index.html', [
-            'avata'                  => $avata,
+            'avatar'                  => $avatar,
             'name'                   => $currentUser->fieldName->getValue(''),
             'birthday'               => $currentUser->fieldBirthday->getValue(),
             'role_text'              => $currentUser->fieldRole->getValueEnum(),

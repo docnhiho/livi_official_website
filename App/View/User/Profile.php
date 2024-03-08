@@ -25,7 +25,7 @@ class Profile extends \App\Base\ViewPublic {
             'gender_text'   => $profileUser->fieldGender->getValueEnum(),
             'register_date' => $registerDate->toString('[ngay]-[thang]-[nam]'),
             'last_time'     => $lastOnlineDate->toString('[ngay]-[thang]-[nam], [gio]h[phut]'),
-            'avatar'        => $profileUser->getAvataThumb('small'),
+            'avatar'        => $profileUser->getAvatarThumb('small'),
         ]);
     }
 

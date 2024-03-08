@@ -2,9 +2,9 @@
 
 namespace App\Base\Model;
 
-abstract class Category extends \App\Base\Model implements \App\Base\Model\Part\AvataIF {
+abstract class Category extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF {
 
-    use \App\Base\Model\Part\AvataTrait;
+    use \App\Base\Model\Part\AvatarTrait;
     use \App\Base\Model\Part\SeoTrait;
     use \App\Base\Model\Part\ParentChildTrait;
 

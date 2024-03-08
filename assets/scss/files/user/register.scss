@@ -155,34 +155,34 @@ $requireColor: red;
     }
 
 
-    /* step 3: enter the capcha */
+    /* step 3: enter the captcha */
 
-    .register-capcha{
+    .register-captcha{
         @include posCenter;
-        .register-capcha-content{
-            .register-capcha-preface{
+        .register-captcha-content{
+            .register-captcha-preface{
                 margin-bottom: 30px;
 
             }
-            .reregister-capcha-main{
+            .register-captcha-main{
                 margin-bottom: 30px;
-                .register-capcha-img{
+                .register-captcha-img{
                     display: inline-block;
                     height: 40px;
                 }
-                #register-capcha-value{
+                #register-captcha-value{
                     display: inline-block;
                     width: 50%;
                     margin-left: 30px;
                 }
             }
-            .register-capcha-condition{
+            .register-captcha-condition{
                 margin-bottom: 30px;
-                label[for='register-capcha-checkbox'] {
+                label[for='register-captcha-checkbox'] {
                     font-style: italic;
                     margin-left: 15px;
                 }
-                .register-capcha-highlight{
+                .register-captcha-highlight{
                     font-style: normal;
                     color: $main-color-light;
                 }

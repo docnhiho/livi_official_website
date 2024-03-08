@@ -6,6 +6,7 @@ use App\Helper\Lang\HomeIF;
 use App\Helper\Lang\ServiceIF;
 use App\Helper\Lang\RecruitmentIF;
 use App\Helper\Lang\ContactIF;
+use App\Helper\Lang\UserIF;
 
 class LangUtil {
     /**
@@ -53,6 +54,15 @@ class LangUtil {
      */
     public static function contact(string $lang = ''): ContactIF{
         return self::getInstance('Contact', $lang);
+    }
+
+    /**
+     * Get instance for home translation
+     * @param string $lang custom language, if not passed then it will be language of this class
+     * @return UserIF
+     */
+    public static function user(string $lang = ''): UserIF{
+        return self::getInstance('User', $lang);
     }
 
     private static function getInstance(string $package, string $lang){

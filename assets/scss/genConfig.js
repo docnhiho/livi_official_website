@@ -1,7 +1,7 @@
 exports.list = {
     "files/common.scss":                  "../css/common.css",
     // "files/errors/notFound.scss":         "../css/errors/notFound.css",
-    // "files/user/register.scss":           "../css/user/register.css",
+     "files/user/register.scss":           "../css/user/register.css",
     // "files/user/login.scss":              "../css/user/login.css",
     // "files/user/profile.scss":            "../css/user/profile.css",
     // "files/user/index.scss":              "../css/user/index.css",
@@ -15,7 +15,7 @@ exports.list = {
     // "files/service/aiParking.scss":           "../css/service/aiParking.css",
     // "files/service/elp.scss":           "../css/service/elp.css",
     // "files/service/xtalab.scss":           "../css/service/xtalab.css",
-     "files/recruitment/index.scss":           "../css/recruitment/index.css",
+    // "files/recruitment/index.scss":           "../css/recruitment/index.css",
     // "files/policy/index.scss":           "../css/policy/index.css",
     // "files/company/index.scss":           "../css/company/index.css",
     // "files/termsOfUse/index.scss":           "../css/termsOfUse/index.css",

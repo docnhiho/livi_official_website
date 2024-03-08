@@ -25,10 +25,10 @@ class UserController extends \App\Base\Controller {
 
     public function register() {
         $view = new \App\View\User\Register();
-        $capchaUtil = new \App\Helper\CapchaUtil();
+        $captchaUtil = new \App\Helper\CaptchaUtil();
         $sessionUtil = new \App\Helper\SessionUtil();
-        $sessionUtil->set('register-capcha', $capchaUtil->code);
-        $view->capchaImage = $capchaUtil->image;
+        $sessionUtil->set('register-captcha', $captchaUtil->code);
+        $view->captchaImage = $captchaUtil->image;
 
         $this->view($view);
     }
@@ -63,14 +63,14 @@ class UserController extends \App\Base\Controller {
     public function apiRegister() {
         $apiResult = new ApiResult(ApiResult::STATUS_OK, 'Registration successful');
         $rawJson = Input::rawJson();
-        $capchaCode = $rawJson['capcha'];
+        $captchaCode = $rawJson['captcha'];
         $sessionUtil = new \App\Helper\SessionUtil();
-        if ($capchaCode == '' || $capchaCode !== $sessionUtil->get('register-capcha')) {
+        if ($captchaCode == '' || $captchaCode !== $sessionUtil->get('register-captcha')) {
             $apiResult->status = ApiResult::STATUS_NG;
             $apiResult->msg = "Registration failed!";
             $apiResult->data = [
                 'errors' => [
-                    'capcha' => [
+                    'captcha' => [
                         'Security code is incorrect!'
                     ]
                 ]
@@ -178,7 +178,7 @@ class UserController extends \App\Base\Controller {
         } else {
             $userModel = new UserModel();
             $userModel->fieldId->setValue($this->userInfo['id']);
-            $ret = $userModel->setAvataOriginal($rawJson['avatar']);
+            $ret = $userModel->setAvatarOriginal($rawJson['avatar']);
 
             if ($ret !== true) {
                 $apiResult->setNG("Update failed");

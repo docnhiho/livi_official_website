@@ -85,6 +85,14 @@
                                     border: 4px solid #fff;
                                 }
                             }
+                            .user-info-basic-public{
+                                color: $main-color-light;
+                                @include responsiveMin(768px){
+                                    &:hover{
+                                        color: $main-color-dark;
+                                    }
+                                }
+                            }
                         }
                     }
                     .user-point-main{

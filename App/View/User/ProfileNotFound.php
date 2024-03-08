@@ -5,11 +5,16 @@ namespace App\View\User;
 use App\Base\View\MetaData as MetaData;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
+use App\Helper\LangUtil;
 
 class ProfileNotFound extends \App\Base\ViewPublic {
     protected function renderMain() {
+        $tUser = LangUtil::user();
         echo $this->templateHelper->getFromTemplateFile('user/profileNotFound.html', [
-            
+            'tProfileNotFound1' => $tUser->ProfileNotFound1(),
+            'tProfileNotFound2' => $tUser->ProfileNotFound2(),
+            'tProfileNotFound3' => $tUser->ProfileNotFound3(),
+            'tProfileNotFound4' => $tUser->ProfileNotFound4(),
         ]);
     }
 

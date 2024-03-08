@@ -199,4 +199,23 @@ class LangKO implements \App\Helper\Lang\UserIF {
     {
         return "최종 접속 시간";
     }
+    public function ProfileNotFound1(): string
+    {
+        return "공개 회원 정보를 찾을 수 없습니다.";
+    }
+
+    public function ProfileNotFound2(): string
+    {
+        return "URL 정보가 올바르지 않거나 사용자가 공개 모드를 해제했을 수 있습니다.";
+    }
+
+    public function ProfileNotFound3(): string
+    {
+        return "반품";
+    }
+
+    public function ProfileNotFound4(): string
+    {
+        return "홈페이지";
+    }
 }

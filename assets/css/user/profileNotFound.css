@@ -52,6 +52,7 @@
 }
 .profile-notfound-page .profile-notfound-page-main {
   padding: 30px;
+  position: relative;
 }
 .profile-notfound-page .profile-notfound-page-main p {
   margin-bottom: 15px;

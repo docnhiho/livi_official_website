@@ -43,4 +43,8 @@ interface UserIF{
     public function profileNewPw(): string;
     public function profileUpdateBtn(): string;
     public function publicPageLastAccessTime(): string;
+    public function ProfileNotFound1(): string;
+    public function ProfileNotFound2(): string;
+    public function ProfileNotFound3(): string;
+    public function ProfileNotFound4(): string;
 }

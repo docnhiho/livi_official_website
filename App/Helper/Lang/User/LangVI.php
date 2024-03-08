@@ -200,4 +200,23 @@ Nếu bạn chưa có tài khoản, đăng ký một tài khoản mới chỉ tr
     {
         return "Thời gian truy cập cuối cùng";
     }
+    public function ProfileNotFound1(): string
+    {
+        return "Không tìm thấy thông tin thành viên công khai.";
+    }
+
+    public function ProfileNotFound2(): string
+    {
+        return "Có thể thông tin đường dẫn URL là không chính xác, hoặc người dùng đã tắt chế độ công khai.";
+    }
+
+    public function ProfileNotFound3(): string
+    {
+        return "Trở về";
+    }
+
+    public function ProfileNotFound4(): string
+    {
+        return "Trang chủ";
+    }
 }

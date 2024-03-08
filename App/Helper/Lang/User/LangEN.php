@@ -199,4 +199,24 @@ class LangEN implements \App\Helper\Lang\UserIF {
     {
         return "Last access time";
     }
+
+    public function ProfileNotFound1(): string
+    {
+        return "No public member information found.";
+    }
+
+    public function ProfileNotFound2(): string
+    {
+        return "Maybe the URL information is incorrect, or the user has turned off public mode.";
+    }
+
+    public function ProfileNotFound3(): string
+    {
+        return "Return";
+    }
+
+    public function ProfileNotFound4(): string
+    {
+        return "Home page";
+    }
 }

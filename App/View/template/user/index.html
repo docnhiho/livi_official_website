@@ -33,18 +33,18 @@
 
                                         <a href="user/profile/{{id}}" class="user-info-basic-public user-info-basic-item">
                                             <span class="myicon myicon-globe user-item-icon"></span>
-                                            Public profile page
+                                            {{tPublicPage}}
                                         </a> 
                                     </div>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="user-point-main">
-                                    <p class="user-info-main-title">Role</p>
+                                    <p class="user-info-main-title">{{tRole}}</p>
                                     <span class="myicon myicon-users-gear user-item-icon"></span>
                                     <span class="user-info-data-item">{{role_text}}</span>
 
-                                    <p class="user-info-main-title">Participation time</p>
+                                    <p class="user-info-main-title">{{tParticipationTime}}</p>
                                     <span class="myicon myicon-calender-check user-item-icon"></span>
                                     <span class="user-info-data-item">{{register_date}}</span>
                                 </div>
@@ -57,7 +57,7 @@
 
             <div class="user-edit-info">
 
-                <h2 class="single-Title">Edit Profile</h2>
+                <h2 class="single-Title">{{tEditProfile}}</h2>
 
                 <div class="user-edit-main">
                     <div class="user-edit-content">
@@ -65,28 +65,28 @@
                         <div class="row">
                             <div class="col-12 col-md-6">
                                 <div class="user-edit-item user-edit-name">
-                                    <p class="user-edit-item-title">Full name</p>
+                                    <p class="user-edit-item-title">{{tFullName}}</p>
                                     <input type="text" class="margin-bottom-3" id="user-edit-name" value="{{name}}">
                                 </div>
                                 <div class="user-edit-item user-edit-gender">
-                                    <p class="user-edit-item-title">Gender</p>
+                                    <p class="user-edit-item-title">{{tGender}}</p>
                                     <select class="margin-bottom-3" id="user-edit-gender">
-                                        <option value="1" {{gender_male_selected|html}}>Male</option>
-                                        <option value="2" {{gender_female_selected|html}}>Female</option>
+                                        <option value="1" {{gender_male_selected|html}}>{{tGenderM}}</option>
+                                        <option value="2" {{gender_female_selected|html}}>{{tGenderF}}</option>
                                     </select>
                                 </div>
                                 <div class="user-edit-item user-edit-birthday">
-                                    <p class="user-edit-item-title">Birthday</p>
+                                    <p class="user-edit-item-title">{{tBirthday}}</p>
                                     <input type="date" class="margin-bottom-3" id="user-edit-birthday" value="{{birthday}}">
                                 </div>
                                 <div class="user-edit-item user-edit-password">
-                                    <p class="user-edit-item-title">Change the password</p>
+                                    <p class="user-edit-item-title">{{tChangePw}}</p>
                                     <div class="row">
                                         <div class="col-12 col-md-6">
-                                            <input type="password" class="margin-bottom-3" id="user-edit-password-old" placeholder="Old password">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-old" placeholder="{{tOldPw}}">
                                         </div>
                                         <div class="col-12 col-md-6">
-                                            <input type="password" class="margin-bottom-3" id="user-edit-password-new" placeholder="New password">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-new" placeholder="{{tNewPw}}">
                                         </div>
                                     </div>
                                 </div>
@@ -94,21 +94,21 @@
 
                             <div class="col-12 col-md-6">
                                 <div class="user-edit-item user-edit-phone">
-                                    <p class="user-edit-item-title">Phone number</p>
+                                    <p class="user-edit-item-title">{{tPhone}}</p>
                                     <input type="text" class="margin-bottom-3" id="user-edit-phone" value="{{phone}}">
                                 </div>
                                 <div class="user-edit-item user-edit-email">
-                                    <p class="user-edit-item-title">Email</p>
+                                    <p class="user-edit-item-title">{{tEmail}}</p>
                                     <input type="text" class="margin-bottom-3" id="user-edit-email" value="{{email}}">
                                 </div>
 
                                 <div class="user-edit-item user-edit-address">
-                                    <p class="user-edit-item-title">Address</p>
+                                    <p class="user-edit-item-title">{{tAddress}}</p>
                                     <input type="text" class="margin-bottom-3" id="user-edit-address" value="{{address}}">
                                 </div>
                             </div>
                         </div>
-                        <button class="btn  margin-vertical-3 float-right" id="user-edit-btn">Update</button>
+                        <button class="btn  margin-vertical-3 float-right" id="user-edit-btn">{{tUpdateBtn}}</button>
                         <div class="clear-both"></div>
                     </div>
                 </div>

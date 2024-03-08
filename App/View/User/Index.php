@@ -5,6 +5,7 @@ namespace App\View\User;
 use App\Base\View\MetaData as MetaData;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
+use App\Helper\LangUtil;
 use App\Model\UserModel as UserModel;
 use App\Helper\StringUtil as StringUtil;
 use App\Helper\TimeUtil as TimeUtil;
@@ -20,9 +21,10 @@ class Index extends \App\Base\ViewPublic {
         $registerDate = $registerDate->toString('[ngay]/[thang]/[nam]');
         $avatar = $currentUser->getAvatarThumb('small');
         $avatar = $currentUser->getAvatarByGender($avatar);
+        $tUser = LangUtil::user();
 
         echo $this->templateHelper->getFromTemplateFile('user/index.html', [
-            'avatar'                  => $avatar,
+            'avatar'                 => $avatar,
             'name'                   => $currentUser->fieldName->getValue(''),
             'birthday'               => $currentUser->fieldBirthday->getValue(),
             'role_text'              => $currentUser->fieldRole->getValueEnum(),
@@ -33,6 +35,22 @@ class Index extends \App\Base\ViewPublic {
             'phone'                  => $currentUser->fieldPhone->getValue(),
             'email'                  => $currentUser->fieldEmail->getValue(''),
             'address'                => $currentUser->fieldAddress->getValue(''),
+            'tPublicPage'            => $tUser->profilePublicPage(),
+            'tRole'                  => $tUser->profileRole(),
+            'tParticipationTime'     => $tUser->participationTime(),
+            'tEditProfile'           => $tUser->profileEdit(),
+            'tFullName'              => $tUser->fullName(),
+            'tGender'                => $tUser->gender(),
+            'tGenderF'               => $tUser->genderF(),
+            'tGenderM'               => $tUser->genderM(),
+            'tBirthday'              => $tUser->birthday(),
+            'tPhone'                 => $tUser->phoneNumber(),
+            'tEmail'                 => $tUser->emailUser(),
+            'tAddress'               => $tUser->addressUser(),
+            'tChangePw'              => $tUser->profileChangeThePw(),
+            'tOldPw'                 => $tUser->profileOldPw(),
+            'tNewPw'                 => $tUser->profileNewPw(),
+            'tUpdateBtn'             => $tUser->profileUpdateBtn(),
         ]);
     }
 

@@ -5,6 +5,7 @@ namespace App\View\User;
 use App\Base\View\MetaData as MetaData;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
+use App\Helper\LangUtil;
 use App\Model\UserModel as UserModel;
 
 class Profile extends \App\Base\ViewPublic {
@@ -19,6 +20,7 @@ class Profile extends \App\Base\ViewPublic {
         $dateUtil = new \App\Helper\TimeUtil();
         $lastOnlineDate = $dateUtil->setTime($profileUser->fieldTimeOnline->getValue());
 
+        $tUser = LangUtil::user();
         echo $this->templateHelper->getFromTemplateFile('user/profile.html', [
             'id'            => $profileUser->fieldId->getValue(),
             'name'          => $profileUser->fieldName->getValue(),
@@ -26,6 +28,9 @@ class Profile extends \App\Base\ViewPublic {
             'register_date' => $registerDate->toString('[ngay]-[thang]-[nam]'),
             'last_time'     => $lastOnlineDate->toString('[ngay]-[thang]-[nam], [gio]h[phut]'),
             'avatar'        => $profileUser->getAvatarThumb('small'),
+            'tGender'       => $tUser->gender(),
+            'tParticipationTime' => $tUser->participationTime(),
+            'tLastAccessTime' => $tUser->publicPageLastAccessTime(),
         ]);
     }
 

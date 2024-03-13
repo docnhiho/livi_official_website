@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Model;
+use App\Helper\LangUtil;
 
 class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF {
 
@@ -36,6 +37,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
 
     public function __construct() {
         parent::__construct();
+
         $this->fieldId = $this->sf::number('id', 'User ID')
             ->setIsPrimary(true)
             ->setAutoIncrement(true)
@@ -83,7 +85,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
             ->setMaxLength(50)
             ->createField();
 
-        $this->fieldAddress = $this->sf::string('m_address', 'Adress')
+        $this->fieldAddress = $this->sf::string('m_address', 'Address')
             ->setMaxLength(100)
             ->createField();
 
@@ -96,9 +98,9 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         $this->fieldRole = $this->sf::number('m_role', 'Role')
             ->setNullAble(false)
             ->setEnum([
-                self::VALUE_ROLE__USER      => "Member",
-                self::VALUE_ROLE__ASSISTANT => "Collaborators",
-                self::VALUE_ROLE__ADMIN     => "Admin"
+                self::VALUE_ROLE__USER      => $this->tNotification->userModeRoleMember(),
+                self::VALUE_ROLE__ASSISTANT => $this->tNotification->userModeRoleCollaborator(),
+                self::VALUE_ROLE__ADMIN     => $this->tNotification->userModeRoleAdmin()
             ])
             ->createField();
 
@@ -118,14 +120,15 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
     }
 
     protected function beforeAdd(array &$errors = []): bool {
+
         // Check duplicate user
         if ($this->isDuplicateUserName()) {
-            $errors[$this->fieldUsername->schema()->name][] = 'Email already exists';
+            $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeUsernameExisted();
             return false;
         }
 
         if ($this->isDuplicateEmail()) {
-            $errors[$this->fieldUsername->schema()->name][] = '';
+            $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeEmailExisted();
             return false;
         }
         // encrypt password
@@ -143,7 +146,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         if (!$oldUser->isEmpty()) {
             if ($oldUser->fieldEmail->getValue() != $this->fieldEmail->getValue()) {
                 if ($this->isDuplicateEmail()) {
-                    $errors[$this->fieldUsername->schema()->name][] = 'Email already exists';
+                    $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeEmailExisted();
                     return false;
                 }
             }
@@ -199,7 +202,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
             if ($this->db->getErrorText() != '') {
                 $errors['dbError'] = [$this->db->getErrorText()];
             } else {
-                $errors['usernameOrPassword'] = ['Username or password is incorrect'];
+                $errors['usernameOrPassword'] = [$this->tNotification->userModeAccountIncorrect()];
             }
 
             return false;

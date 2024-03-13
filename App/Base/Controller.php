@@ -4,7 +4,10 @@ namespace App\Base;
 
 use App\Helper\Logger;
 use App\Config\Logger as LoggerConfig;
+use App\Helper\SessionUtil;
 use App\Model\UserModel as UserModel;
+use App\Helper\LangUtil;
+
 
 class Controller extends \Core\Controller {
 
@@ -13,7 +16,7 @@ class Controller extends \Core\Controller {
      * @var Logger $logger
      */
     public Logger $logger;
-
+    protected \App\Helper\Lang\NotificationIF $tNotification;
     /**
      * Information of logged-in user
      * @var array Contain information of logged-in user, such as:
@@ -35,6 +38,13 @@ class Controller extends \Core\Controller {
         $this->logger = new Logger(LoggerConfig::logFile(), LoggerConfig::logLevels());
         $sessionUtil = new \App\Helper\SessionUtil();
         $userInfoFromSession = $sessionUtil->get('user-info');
+
+        $sessionUtil = new SessionUtil();
+        LangUtil::$lang = 'en';
+        if ($sessionUtil->has('lang')){
+            LangUtil::$lang = $sessionUtil->get('lang');
+        }
+        $this->tNotification = LangUtil::notification();
         if ($userInfoFromSession != null) {
             $userModel = new UserModel();
             $userModel->fieldId->setValue($userInfoFromSession['id']);

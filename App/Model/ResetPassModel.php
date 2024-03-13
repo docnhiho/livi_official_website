@@ -19,14 +19,14 @@ class ResetPassModel extends \App\Base\Model {
             ->setAutoIncrement(true)
             ->createField();
 
-        $this->fieldIdUser = $this->sf::number('m_id_user', 'ID người dùng')
+        $this->fieldIdUser = $this->sf::number('m_id_user', 'User ID')
             ->createField();
 
         $this->fieldToken = $this->sf::string('m_token', 'Reset token')
             ->setMaxLength(256)
             ->createField();
 
-        $this->fieldTime = $this->sf::number('m_time', 'Thời gian')
+        $this->fieldTime = $this->sf::number('m_time', 'Time')
             ->createField();
 
         $this->fieldNumcheck = $this->sf::number('m_numcheck', 'Number of tests')
@@ -38,7 +38,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldEmail->setValue($email);
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()) {
-            $errors = ['There is no user associated with the email address'];
+            $errors = [$this->tNotification->resetPwEmailNoExist()];
             return false;
         }
         // Check if exists information before
@@ -47,7 +47,7 @@ class ResetPassModel extends \App\Base\Model {
         $resetPassModel = $resetPassModel->findOne();
 
         if (!$resetPassModel->isEmpty()) {
-            $errors = ['Password reset information has been previously created, please check your email again, or try again later.'];
+            $errors = [$this->tNotification->resetPwRequestBeSentBefore()];
             return false;
         }
 
@@ -59,7 +59,7 @@ class ResetPassModel extends \App\Base\Model {
         $this->fieldToken->setValue($token);
         $this->fieldTime->setValue(time());
         if (!$this->add()) {
-            $errors = ['An error occurred, please try again later!'];
+            $errors = [$this->tNotification->anErrorOccurredFull()];
             return false;
         }
 
@@ -71,7 +71,7 @@ class ResetPassModel extends \App\Base\Model {
         // Check record exist
         $resetPass = $this->findOne($errors, [$this->fieldIdUser]);
         if ($resetPass->isEmpty()){
-            $errors = ['Password reset information not found!'];
+            $errors = [$this->tNotification->resetPwRequestNotFound()];
             return $userModel;
         }
         $token = $this->fieldToken->getValue();
@@ -79,14 +79,14 @@ class ResetPassModel extends \App\Base\Model {
 
         // Check time is in 1 hour
         if (time() - $this->fieldTime->getValue() > 60 * 60){
-            $errors = ['The password reset deadline has passed, please try again!'];
+            $errors = [$this->tNotification->resetPwRequestOverTime()];
             $this->delete();
             return $userModel;
         }
 
         // Check token is correct
         if ($token != $this->fieldToken->getValue()){
-            $errors = ['The authentication code is incorrect, please check the information again!'];
+            $errors = [$this->tNotification->resetPwIncorrectToken()];
             if ($this->fieldNumcheck->getValue() >= 3){
                 $this->delete();
             } else{
@@ -103,7 +103,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldId->setValue($this->fieldIdUser->getValue());
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()){
-            $errors = ['User information not found!'];
+            $errors = [$this->tNotification->resetPwUserNotFound()];
             $this->delete();
             return $userModel;
         }

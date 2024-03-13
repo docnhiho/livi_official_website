@@ -6,6 +6,8 @@ use App\Base\Model\Schema\SchemaFactory;
 use App\Config\Logger as LoggerConfig;
 use App\Helper\Logger;
 use App\Helper\PagingUtil as PagingUtil;
+use App\Helper\LangUtil;
+use App\Helper\SessionUtil;
 
 abstract class Model extends \Core\Model {
     const FIELD_SETTED_VALUE__YES = 1;
@@ -13,7 +15,7 @@ abstract class Model extends \Core\Model {
     const FIELD_SETTED_VALUE__BOTH = 4;
 
     protected SchemaFactory $sf;
-
+    protected \App\Helper\Lang\NotificationIF $tNotification;
     private int $limit = 0;
 
     /**
@@ -28,7 +30,14 @@ abstract class Model extends \Core\Model {
 
     public function __construct(){
         parent::__construct();
+
         $this->logger = new Logger(LoggerConfig::logFile(), LoggerConfig::logLevels());
+        $sessionUtil = new SessionUtil();
+        LangUtil::$lang = 'en';
+        if ($sessionUtil->has('lang')){
+            LangUtil::$lang = $sessionUtil->get('lang');
+        }
+        $this->tNotification = LangUtil::notification();
         $this->db->table($this::getTableName());
         $this->sf = new SchemaFactory();
         $this->runTraitInitializations();

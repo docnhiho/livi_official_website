@@ -27,8 +27,7 @@ class LangVI implements \App\Helper\Lang\UserIF {
 
     public function logInTransRegisterTitle(): string
     {
-        return "
-Nếu bạn chưa có tài khoản, đăng ký một tài khoản mới chỉ trong một cú nhấp chuột";
+        return "Nếu bạn chưa có tài khoản, đăng ký một tài khoản mới chỉ trong một cú nhấp chuột";
     }
 
     public function register(): string
@@ -218,5 +217,48 @@ Nếu bạn chưa có tài khoản, đăng ký một tài khoản mới chỉ tr
     public function ProfileNotFound4(): string
     {
         return "Trang chủ";
+    }
+    public function resetPw(): string
+    {
+        return "Đặt lại mật khẩu";
+    }
+
+    public function resetPwHi(): string
+    {
+        return "Xin chào";
+    }
+
+    public function resetPwGreeting1(): string
+    {
+        return "Thông tin đặt lại mật khẩu của bạn đã được xác nhận.";
+    }
+
+    public function resetPwGreeting2(): string
+    {
+        return "Bạn có thể tạo mật khẩu mới để tiếp tục sử dụng.";
+    }
+
+    public function resetPwNewPw(): string
+    {
+        return "Nhập mật khẩu mới của bạn";
+    }
+
+    public function resetPwNewPwRepeat(): string
+    {
+        return "Lặp lại mật khẩu";
+    }
+
+    public function resetPwOKBtn(): string
+    {
+        return "Xác nhận";
+    }
+
+    public function resetSuccessful(): string
+    {
+        return "Mật khẩu của bạn đã được thay đổi thành công.";
+    }
+    public function resetMoveToLogin(): string
+    {
+        return "Đi đến trang đăng nhập";
     }
 }

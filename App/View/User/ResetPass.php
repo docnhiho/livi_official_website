@@ -1,6 +1,7 @@
 <?php
 namespace App\View\User;
 use App\Base\View\MetaData as MetaData;
+use App\Helper\LangUtil;
 use App\Model\UserModel as UserModel;
 use App\Helper\UrlUtil as UrlUtil;
 
@@ -16,6 +17,7 @@ class ResetPass extends \App\Base\ViewPublic{
 
     protected function renderMain() {
         $errors = [];
+        $tUser = LangUtil::user();
         foreach ($this->errors as $errorItem){
             if (!is_array($errorItem)){
                 $errors[] = $errorItem;
@@ -29,6 +31,13 @@ class ResetPass extends \App\Base\ViewPublic{
             'user_name' => $this->user->fieldName->getValue(),
             'link' => UrlUtil::getFullUrl(),
             'errors' => implode('<br>', $errors),
+            'tResetPw' => $tUser->resetPw(),
+            'tResetPwHi' => $tUser->resetPwHi(),
+            'tResetPwGreeting1' => $tUser->resetPwGreeting1(),
+            'tResetPwGreeting2' => $tUser->resetPwGreeting2(),
+            'tResetPwNewPw' => $tUser->resetPwNewPw(),
+            'tResetPwNewPwRepeat' => $tUser->resetPwNewPwRepeat(),
+            'tResetPwOKBtn' => $tUser->resetPwOKBtn(),
         ]);
     }
 }

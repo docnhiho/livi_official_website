@@ -47,4 +47,16 @@ interface UserIF{
     public function ProfileNotFound2(): string;
     public function ProfileNotFound3(): string;
     public function ProfileNotFound4(): string;
+    public function resetPw(): string;
+    public function resetPwHi(): string;
+    public function resetPwGreeting1(): string;
+    public function resetPwGreeting2(): string;
+    public function resetPwNewPw(): string;
+    public function resetPwNewPwRepeat(): string;
+    public function resetPwOKBtn(): string;
+    public function resetSuccessful(): string;
+    public function resetMoveToLogin(): string;
+
+
+
 }

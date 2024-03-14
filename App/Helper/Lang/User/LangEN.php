@@ -219,4 +219,48 @@ class LangEN implements \App\Helper\Lang\UserIF {
     {
         return "Home page";
     }
+
+    public function resetPw(): string
+    {
+        return "Reset password"; 
+    }
+
+    public function resetPwHi(): string
+    {
+        return "Hello";
+    }
+
+    public function resetPwGreeting1(): string
+    {
+        return "Your password reset information has been confirmed.";
+    }
+
+    public function resetPwGreeting2(): string
+    {
+        return "You can create a new password to continue using.";
+    }
+
+    public function resetPwNewPw(): string
+    {
+        return "Enter your new password";
+    }
+
+    public function resetPwNewPwRepeat(): string
+    {
+        return "Repeat Password";
+    }
+
+    public function resetPwOKBtn(): string
+    {
+        return "Ok";
+    }
+
+    public function resetSuccessful(): string
+    {
+        return "Your password was successfully changed.";
+    }
+    public function resetMoveToLogin(): string
+    {
+        return "Go to login page";
+    }
 }

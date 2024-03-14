@@ -218,4 +218,47 @@ class LangKO implements \App\Helper\Lang\UserIF {
     {
         return "홈페이지";
     }
+    public function resetPw(): string
+    {
+        return "암호를 재설정";
+    }
+
+    public function resetPwHi(): string
+    {
+        return "안녕하세요";
+    }
+
+    public function resetPwGreeting1(): string
+    {
+        return "비밀번호 재설정 정보가 확인되었습니다.";
+    }
+
+    public function resetPwGreeting2(): string
+    {
+        return "계속 사용하려면 새 비밀번호를 만드세요.";
+    }
+
+    public function resetPwNewPw(): string
+    {
+        return "새 비밀번호를 입력하세요";
+    }
+
+    public function resetPwNewPwRepeat(): string
+    {
+        return "비밀번호 반복";
+    }
+
+    public function resetPwOKBtn(): string
+    {
+        return "확인하다";
+    }
+
+    public function resetSuccessful(): string
+    {
+        return "귀하의 비밀번호가 성공적으로 변경되었습니다.";
+    }
+    public function resetMoveToLogin(): string
+    {
+        return "로그인 페이지로 이동";
+    }
 }

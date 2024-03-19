@@ -17,6 +17,14 @@ class LangEN implements \App\Helper\Lang\NotificationIF {
         return "An error occurred, please try again later!";
     }
 
+    public function userModeGenderMale(): string
+    {
+        return "Male";
+    }
+    public function userModeGenderFemale(): string
+    {
+        return "Female";
+    }
     public function userModeRoleMember(): string
     {
         return "Member";
@@ -31,7 +39,14 @@ class LangEN implements \App\Helper\Lang\NotificationIF {
     {
         return "Admin";
     }
-
+    public function userModeStatusLocked(): string
+    {
+        return "Locked";
+    }
+    public function userModeStatusAvailable(): string
+    {
+        return "Available";
+    }
     public function userModeUsernameExisted(): string
     {
         return "Username already exists";

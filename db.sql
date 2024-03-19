@@ -66,10 +66,10 @@ INSERT INTO `param` (`m_name`, `m_id_group`, `m_value`, `m_comment`) VALUES
 ('site_name', 3, 'ten website mới', 'Name of your website'),
 ('param mới', 3, 'ten website mới', ''),
 ('website.domain', 5, 'livi.local', 'Domain of website, is only for display purpose.'),
-('company.phone', 6, '0967.123.456', ''),
-('company.address', 6, 'Số 123, đường Nguyễn Thị Minh Khai, quận 1, TP. Hồ Chí Minh', ''),
-('company.name', 6, 'Công ty TNHH Truyền Thông ABC', ''),
-('company.email', 6, 'info@mycompany.com', ''),
+('company.phone', 6, '039.739.3535', ''),
+('company.address', 6, '39, Le Duan street, District 1, Ho Chi Minh city', ''),
+('company.name', 6, 'Light Vision Company', ''),
+('company.email', 6, 'kymngan1003@gmail.com', ''),
 ('website.gaID', 5, '', 'Code of Google Analytics, Ex: G-123456789');
 
 -- --------------------------------------------------------
@@ -89,8 +89,8 @@ CREATE TABLE `param_group` (
 --
 
 INSERT INTO `param_group` (`id`, `m_name`, `m_note`) VALUES
-(6, 'Thông tin công ty', ''),
-(5, 'Thông tin website', '');
+(6, 'Company Information', ''),
+(5, 'Website Information', '');
 
 -- --------------------------------------------------------
 
@@ -172,7 +172,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `m_fb_token`, `m_username`, `m_password`, `m_name`, `m_name_search`, `m_role`, `m_gender`, `m_phone`, `m_email`, `m_birthday`,  `m_address`, `m_lock`, `m_time_online`, `m_time_create`, `m_file_type`, `m_avatar_hide`) VALUES
-(1, NULL, 'u1', '7c222fb2927d828af22f592134e8932480637c0d', 'Trần Thị Kim Ngân', 'Trầnsss Thịsss Kimsss Ngânsss', 2, 2, '', 'kymngan1003@gmail.com', '1998-03-10', '', 0, 1704721086, NULL, 'jpg', 0);
+(1, NULL, 'admin', '9faef21252897d42f6ddc30fa1799beed88deb50', 'Trần Thị Kim Ngân', 'Trầnsss Thịsss Kimsss Ngânsss', 3, 2, '', 'kymngan1003@gmail.com', '1998-03-10', '', 0, 1704721086, NULL, 'jpg', 0);
 
 --
 -- Chỉ mục cho các bảng đã đổ

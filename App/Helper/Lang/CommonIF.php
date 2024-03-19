@@ -31,8 +31,6 @@ interface CommonIF{
     public function profileBtn(): string;
     public function managerBtn(): string;
     public function logoutBtn(): string;
-
-
-
-
+    public function notFound(): string;
+    public function notFoundBackHome(): string;
 }

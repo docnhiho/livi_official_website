@@ -68,8 +68,8 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         $this->fieldGender = $this->sf::number('m_gender', 'Gender')
             ->setNullAble(false)
             ->setEnum([
-                self::VALUE_GENDER__MALE   => "nam",
-                self::VALUE_GENDER__FEMALE => "nữ"
+                self::VALUE_GENDER__MALE   => $this->tNotification->userModeGenderMale(),
+                self::VALUE_GENDER__FEMALE => $this->tNotification->userModeGenderFemale()
             ])
             ->createField();
 
@@ -106,8 +106,8 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
 
         $this->fieldLock = $this->sf::number('m_lock', 'Lock user')
             ->setEnum([
-                self::VALUE_LOCK__NO  => "Available",
-                self::VALUE_LOCK__YES => "Locked"
+                self::VALUE_LOCK__NO  => $this->tNotification->userModeStatusAvailable(),
+                self::VALUE_LOCK__YES => $this->tNotification->userModeStatusLocked()
             ])
             ->createField();
     }

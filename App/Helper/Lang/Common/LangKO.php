@@ -147,4 +147,12 @@ class LangKO implements \App\Helper\Lang\CommonIF {
     {
         return '로그 아웃';
     }
+    public function notFound(): string
+    {
+        return '찾으시는 페이지가 존재하지 않습니다!';
+    }
+    public function notFoundBackHome(): string
+    {
+        return '홈 페이지로 돌아갑니다.';
+    }
 }

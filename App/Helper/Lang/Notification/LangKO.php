@@ -16,7 +16,14 @@ class LangKO implements \App\Helper\Lang\NotificationIF {
     {
         return "오류가 발생했습니다. 나중에 다시 시도해주세요!";
     }
-
+    public function userModeGenderMale(): string
+    {
+        return "남성";
+    }
+    public function userModeGenderFemale(): string
+    {
+        return "여성";
+    }
     public function userModeRoleMember(): string
     {
         return "회원";
@@ -31,7 +38,14 @@ class LangKO implements \App\Helper\Lang\NotificationIF {
     {
         return "관리자";
     }
-
+    public function userModeStatusLocked(): string
+    {
+        return "잠김";
+    }
+    public function userModeStatusAvailable(): string
+    {
+        return "사용 가능";
+    }
     public function userModeUsernameExisted(): string
     {
         return "사용자 이름이 이미 존재합니다.";

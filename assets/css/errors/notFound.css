@@ -11,8 +11,8 @@
 }
 .notfound-content:after {
   content: "";
-  background-color: #777eff;
-  background-image: linear-gradient(to bottom, #916CFF 0%, #5C8FFF 100%);
+  background-color: #305791;
+  background-image: linear-gradient(to bottom, #4682B4 0%, #1A2B6D 100%);
   opacity: 0.4;
   top: 0;
   left: 0;
@@ -65,12 +65,12 @@
 .notfound-content .notfound-ground:after {
   left: 50%;
   margin-left: -166.66666675px;
-  box-shadow: -335px 265px 15px #91a1bc, -550px 650px 15px #b4bed1, -885px 915px 15px #9aa9c2, -1160px 1240px 15px #8193b2, -1495px 1505px 15px #8193b2, -1785px 1815px 15px #9aa9c2, -2125px 2075px 15px #8496b4, -2435px 2365px 15px #8a9bb8, -2710px 2690px 15px #91a1bc, -3040px 2960px 15px #94a3be, -3295px 3305px 15px #97a6c0, -3625px 3575px 15px #8193b2, -3900px 3900px 15px #9dabc4, -4180px 4220px 15px #7e90b0, -4480px 4520px 15px #8a9bb8, -4790px 4810px 15px #8798b6;
+  box-shadow: -340px 260px 15px #a4b1c8, -570px 630px 15px #a4b1c8, -855px 945px 15px #97a6c0, -1200px 1200px 15px #97a6c0, -1495px 1505px 15px #8a9bb8, -1840px 1760px 15px #94a3be, -2100px 2100px 15px #8a9bb8, -2360px 2440px 15px #94a3be, -2690px 2710px 15px #8496b4, -2950px 3050px 15px #a7b4c9, -3270px 3330px 15px #94a3be, -3555px 3645px 15px #b7c1d3, -3910px 3890px 15px #aab6cb, -4240px 4160px 15px #b4bed1, -4515px 4485px 15px #b0bccf, -4755px 4845px 15px #8798b6;
 }
 .notfound-content .notfound-ground:before {
   right: 50%;
   margin-right: -166.66666675px;
-  box-shadow: 340px -260px 15px #bac4d5, 630px -570px 15px #a4b1c8, 930px -870px 15px #8798b6, 1185px -1215px 15px #91a1bc, 1550px -1450px 15px #aab6cb, 1795px -1805px 15px #91a1bc, 2115px -2085px 15px #94a3be, 2445px -2355px 15px #b4bed1, 2740px -2660px 15px #97a6c0, 3035px -2965px 15px #8496b4, 3255px -3345px 15px #94a3be, 3585px -3615px 15px #9aa9c2, 3880px -3920px 15px #8496b4, 4165px -4235px 15px #a4b1c8, 4505px -4495px 15px #a4b1c8, 4785px -4815px 15px #a4b1c8;
+  box-shadow: 300px -300px 15px #b0bccf, 630px -570px 15px #b0bccf, 860px -940px 15px #adb9cd, 1250px -1150px 15px #9dabc4, 1460px -1540px 15px #a4b1c8, 1850px -1750px 15px #8193b2, 2095px -2105px 15px #8e9eba, 2395px -2405px 15px #aab6cb, 2745px -2655px 15px #8798b6, 3000px -3000px 15px #8a9bb8, 3280px -3320px 15px #94a3be, 3555px -3645px 15px #94a3be, 3905px -3895px 15px #7e90b0, 4240px -4160px 15px #8798b6, 4485px -4515px 15px #8798b6, 4825px -4775px 15px #b4bed1;
 }
 .notfound-content .notfound-ground .notfound-mound {
   margin-top: -105px;
@@ -91,8 +91,8 @@
   top: 50px;
   z-index: 1;
   border-radius: 100%;
-  background-color: #5C8FFF;
-  background-image: linear-gradient(to bottom, #b79fff, #f6f9fa 60px);
+  background-color: #1A2B6D;
+  background-image: linear-gradient(to bottom, #699bc4, #f6f9fa 60px);
 }
 .notfound-content .notfound-ground .notfound-mound:after {
   content: "";

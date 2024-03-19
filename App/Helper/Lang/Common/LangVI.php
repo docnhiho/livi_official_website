@@ -147,4 +147,12 @@ class LangVI implements \App\Helper\Lang\CommonIF {
     {
         return 'Đăng xuất';
     }
+    public function notFound(): string
+    {
+        return 'Trang bạn tìm kiếm hiện không tồn tại!';
+    }
+    public function notFoundBackHome(): string
+    {
+        return 'Quay về trang chủ.';
+    }
 }

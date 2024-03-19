@@ -4,9 +4,13 @@ interface NotificationIF{
     public function anErrorOccurred(): string;
     public function tryAgainLater(): string;
     public function anErrorOccurredFull(): string;
+    public function userModeGenderMale(): string;
+    public function userModeGenderFemale(): string;
     public function userModeRoleMember(): string;
     public function userModeRoleCollaborator(): string;
     public function userModeRoleAdmin(): string;
+    public function userModeStatusLocked(): string;
+    public function userModeStatusAvailable(): string;
     public function userModeUsernameExisted(): string;
     public function userModeAccountIncorrect(): string;
     public function userModeEmailExisted(): string;

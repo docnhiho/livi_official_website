@@ -147,4 +147,12 @@ class LangEN implements \App\Helper\Lang\CommonIF {
     {
         return 'Log out';
     }
+    public function notFound(): string
+    {
+        return 'The page you are looking for does not exist!';
+    }
+    public function notFoundBackHome(): string
+    {
+        return 'Return to home page.';
+    }
 }

@@ -16,7 +16,14 @@ class LangVI implements \App\Helper\Lang\NotificationIF {
     {
         return "Đã xảy ra lỗi, vui lòng thử lại sau!";
     }
-
+    public function userModeGenderMale(): string
+    {
+        return "Nam";
+    }
+    public function userModeGenderFemale(): string
+    {
+        return "Nữ";
+    }
     public function userModeRoleMember(): string
     {
         return "Thành viên";
@@ -31,7 +38,14 @@ class LangVI implements \App\Helper\Lang\NotificationIF {
     {
         return "Quản trị viên";
     }
-
+    public function userModeStatusLocked(): string
+    {
+        return "Bị khóa";
+    }
+    public function userModeStatusAvailable(): string
+    {
+        return "Hoạt động";
+    }
     public function userModeUsernameExisted(): string
     {
         return "Tên người dùng đã tồn tại";

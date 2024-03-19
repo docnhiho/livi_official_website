@@ -1,11 +1,14 @@
 <?php
 namespace App\Helper;
 
+use App\Helper\Lang\AboutUsIF;
 use App\Helper\Lang\CommonIF;
 use App\Helper\Lang\HomeIF;
+use App\Helper\Lang\PrivacyPolicyIF;
 use App\Helper\Lang\ServiceIF;
 use App\Helper\Lang\RecruitmentIF;
 use App\Helper\Lang\ContactIF;
+use App\Helper\Lang\TermOfUseIF;
 use App\Helper\Lang\UserIF;
 use App\Helper\Lang\NotificationIF;
 
@@ -72,6 +75,30 @@ class LangUtil {
      */
     public static function notification(string $lang = ''): NotificationIF{
         return self::getInstance('Notification', $lang);
+    }
+    /**
+     * Get instance for home translation
+     * @param string $lang custom language, if not passed then it will be language of this class
+     * @return AboutUsIF
+     */
+    public static function aboutUs(string $lang = ''): AboutUsIF{
+        return self::getInstance('AboutUs', $lang);
+    }
+    /**
+     * Get instance for home translation
+     * @param string $lang custom language, if not passed then it will be language of this class
+     * @return TermOfUseIF
+     */
+    public static function termOfUse(string $lang = ''): TermOfUseIF{
+        return self::getInstance('TermOfUse', $lang);
+    }
+    /**
+     * Get instance for home translation
+     * @param string $lang custom language, if not passed then it will be language of this class
+     * @return PrivacyPolicyIF
+     */
+    public static function privacyPolicy(string $lang = ''): PrivacyPolicyIF{
+        return self::getInstance('PrivacyPolicy', $lang);
     }
 
     private static function getInstance(string $package, string $lang){

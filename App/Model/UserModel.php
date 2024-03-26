@@ -144,7 +144,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         // If change email > check new email is duplicate
         $oldUser = $this->findOne($errors, [$this->fieldId]);
         if (!$oldUser->isEmpty()) {
-            if ($oldUser->fieldEmail->getValue() != $this->fieldEmail->getValue()) {
+            if ($this->fieldEmail->isSettedValue() && $oldUser->fieldEmail->getValue() != $this->fieldEmail->getValue()) {
                 if ($this->isDuplicateEmail()) {
                     $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeEmailExisted();
                     return false;

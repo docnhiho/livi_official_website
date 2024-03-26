@@ -155,4 +155,38 @@ class LangKO implements \App\Helper\Lang\CommonIF {
     {
         return '홈 페이지로 돌아갑니다.';
     }
+    public function menuTechnologyLvIntelligence(): string
+    {
+        return 'LV 인텔리전스';
+    }
+
+    public function menuTechnologyIrEngine(): string
+    {
+        return 'IR 엔진';
+    }
+
+    public function menuAddNews(): string
+    {
+        return '뉴스 추가';
+    }
+
+    public function menuBZItems(): string
+    {
+        return 'BZ 품목';
+    }
+
+    public function menuLiviLife(): string
+    {
+        return 'Livi 라이프';
+    }
+
+    public function menuNotice(): string
+    {
+        return '알아채다';
+    }
+
+    public function menuPdfSynthetic(): string
+    {
+        return 'PDF 합성';
+    }
 }

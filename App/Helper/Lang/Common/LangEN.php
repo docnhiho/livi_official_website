@@ -155,4 +155,39 @@ class LangEN implements \App\Helper\Lang\CommonIF {
     {
         return 'Return to home page.';
     }
+
+    public function menuTechnologyLvIntelligence(): string
+    {
+        return 'LV Intelligence';
+    }
+
+    public function menuTechnologyIrEngine(): string
+    {
+        return 'IR engine';
+    }
+
+    public function menuAddNews(): string
+    {
+        return 'Add News';
+    }
+
+    public function menuBZItems(): string
+    {
+        return 'BZ Items';
+    }
+
+    public function menuLiviLife(): string
+    {
+        return 'Livi Life';
+    }
+
+    public function menuNotice(): string
+    {
+        return 'Notice';
+    }
+
+    public function menuPdfSynthetic(): string
+    {
+        return 'PDF Synthetic';
+    }
 }

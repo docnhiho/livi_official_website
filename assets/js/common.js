@@ -652,6 +652,19 @@ function timeUtil() {
         };
 
         // Events
+        $('.header-item-menu').click(function (){
+            let menuActive = $(this).data("menu-key");
+            localStorage.setItem("menuActive", menuActive);
+        });
+
+        var menuActive = localStorage.getItem("menuActive");
+        if (menuActive !== null) {
+            $(".header-item-menu").each(function() {
+                if ($(this).data("menu-key") == menuActive) {
+                    $(this).addClass("active");
+                }
+            });
+        }
         //translate
         $('.header-lang .translate-icon').click(function (){
             $('.header-lang .lang-area').toggleClass('hide');

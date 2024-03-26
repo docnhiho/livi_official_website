@@ -51,10 +51,10 @@
 </div>
 <div class="page-cover"></div>
 <header>
-    <div class="padding-3 border-bottom border-color-ccc">
+    <div class="header-cover padding-3 border-bottom border-color-ccc">
         <div class="max-width-page">
             <div class="header-main">
-                <div class="header-logo-area">
+                <div class="header-main-item header-logo-area">
                     <a href="">
                         <img src='assets/img/system/lazyload-small.gif'
                              data-original="assets/img/system/liviLogo.png"
@@ -64,18 +64,88 @@
                     </a>
 
                 </div>
-
-                <div class="header-menu-box">
+                <div class="header-main-item header-menu-box">
                     <span class="float-left header-menu-btnshow">
                         <span class="header-menu-btnshow-top"></span>
                         <span class="header-menu-btnshow-middle"></span>
                         <span class="header-menu-btnshow-bottom"></span>
                     </span>
                     <div class="align-left header-menu header-menu-display-desktop">
-                        <div>{{header_menus|html}}</div>
+                        <ul data-menu-active="{{menu_active}}">
+                            <li class="header-item-menu" data-menu-key="home">
+                                <a href="" class="header-link-menu" title="home">{{tMenuHome}}</a>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="technology">
+                                <a href="technology.html" class="header-link-menu" title="Technology">{{tMenuTechnology}}</a>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu">
+                                        <a href="lvintelligence.html" class="header-link-menu" title="LV Intelligence">LV Intelligence</a>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="irengine.html" class="header-link-menu" title="IR engine">IR engine</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="service">
+                                <a href="aiparking.html" class="header-link-menu" title="service">{{tMenuService}}</a>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu">
+                                        <a href="aiparking.html" class="header-link-menu" title="AI Parking">AI Parking</a>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="xtalab.html" class="header-link-menu" title="Xtalab">Xtalab</a>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="visionverse.html" class="header-link-menu" title="Vision Verse">Vision Verse</a>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="elp.html" class="header-link-menu" title="ELP">ELP</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="sns">
+                                <span class="header-link-menu" title="SNS">SNS</span>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu">
+                                        <span class="header-link-menu" title="Blog">{{tSubMenuBlog}}</span>
+                                        <ul class="header-submenu-child">
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222806299133"
+                                                   class="header-link-menu" title="Add News" target="_blank">{{tMenuAddNews}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222626998440"
+                                                   class="header-link-menu" title="BZ Items" target="_blank">{{tMenuBZItems}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222986712280"
+                                                   class="header-link-menu" title="Livi Life" target="_blank">{{tMenuLiviLife}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222254652355"
+                                                   class="header-link-menu" title="Notice" target="_blank">{{tMenuNotice}}</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="https://www.youtube.com/@user-jn4pr4ql9n" class="header-link-menu"
+                                           title="Youtube" target="_blank">{{tSubMenuYoutube}}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="recruitment">
+                                <a href="recruitment.html" class="header-link-menu" title="Recruitment">{{tMenuRecruitment}}</a>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="contact">
+                                <a href="contact.html" class="header-link-menu" title="Contact">{{tContact}}</a>
+                            </li>
+                            <li class="header-item-menu" data-menu-key="pdfSynthetic">
+                                <a href="pdfSynthetic.html" class="header-link-menu" title="PDF Synthetic">{{tMenuPdfSynthetic}}</a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
-                <div class="header-lang">
+                <div class="header-main-item header-lang">
                     <span class="myicon myicon-translate translate-icon"></span>
                     <div class="lang-area hide">
                         <a href="web/setLanguage/en" class="lang-item en">
@@ -104,7 +174,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="header-info">
+                <div class="header-main-item header-info">
                     <div class="header-user-area">
                         {{header_user_area|html}}
                     </div>
@@ -193,7 +263,8 @@
                                    placeholder="{{tfooterContactFormEmail}}" required>
                         </div>
                         <div class="margin-top-3">
-                            <textarea class="footer-quickContact-item footer-quickContact-content" placeholder="{{tfooterContactFormContent}}"
+                            <textarea class="footer-quickContact-item footer-quickContact-content"
+                                      placeholder="{{tfooterContactFormContent}}"
                                       required></textarea>
                         </div>
                         <div class="margin-bottom-3 align-right">

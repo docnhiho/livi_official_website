@@ -1,6 +1,6 @@
 exports.list = {
     "files/common.scss":                  "../css/common.css",
-     "files/errors/notFound.scss":         "../css/errors/notFound.css",
+    // "files/errors/notFound.scss":         "../css/errors/notFound.css",
     // "files/user/register.scss":           "../css/user/register.css",
     // "files/user/login.scss":              "../css/user/login.css",
     // "files/user/profile.scss":            "../css/user/profile.css",

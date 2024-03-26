@@ -155,4 +155,38 @@ class LangVI implements \App\Helper\Lang\CommonIF {
     {
         return 'Quay về trang chủ.';
     }
+    public function menuTechnologyLvIntelligence(): string
+    {
+        return 'Sự thông minh LV';
+    }
+
+    public function menuTechnologyIrEngine(): string
+    {
+        return 'Động cơ hồng ngoại';
+    }
+
+    public function menuAddNews(): string
+    {
+        return 'Thêm tin tức';
+    }
+
+    public function menuBZItems(): string
+    {
+        return 'Chuyên mục BZ';
+    }
+
+    public function menuLiviLife(): string
+    {
+        return 'Cuộc sống ở Livi';
+    }
+
+    public function menuNotice(): string
+    {
+        return 'Thông báo';
+    }
+
+    public function menuPdfSynthetic(): string
+    {
+        return 'PDF tổng hợp';
+    }
 }

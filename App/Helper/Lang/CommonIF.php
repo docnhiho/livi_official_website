@@ -4,7 +4,14 @@ interface CommonIF{
     public function menuHome(): string;
     public function menuService(): string;
     public function menuTechnology(): string;
+    public function menuTechnologyLvIntelligence(): string;
+    public function menuTechnologyIrEngine(): string;
     public function menuRecruitment(): string;
+    public function menuAddNews(): string;
+    public function menuBZItems(): string;
+    public function menuLiviLife(): string;
+    public function menuNotice(): string;
+    public function menuPdfSynthetic(): string;
     public function menuContact(): string;
     public function subMenuAIParking(): string;
     public function subMenuELP(): string;

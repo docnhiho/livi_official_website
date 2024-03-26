@@ -65,12 +65,12 @@
 .notfound-content .notfound-ground:after {
   left: 50%;
   margin-left: -166.66666675px;
-  box-shadow: -340px 260px 15px #a4b1c8, -570px 630px 15px #a4b1c8, -855px 945px 15px #97a6c0, -1200px 1200px 15px #97a6c0, -1495px 1505px 15px #8a9bb8, -1840px 1760px 15px #94a3be, -2100px 2100px 15px #8a9bb8, -2360px 2440px 15px #94a3be, -2690px 2710px 15px #8496b4, -2950px 3050px 15px #a7b4c9, -3270px 3330px 15px #94a3be, -3555px 3645px 15px #b7c1d3, -3910px 3890px 15px #aab6cb, -4240px 4160px 15px #b4bed1, -4515px 4485px 15px #b0bccf, -4755px 4845px 15px #8798b6;
+  box-shadow: -345px 255px 15px #a1aec6, -570px 630px 15px #a4b1c8, -900px 900px 15px #8e9eba, -1245px 1155px 15px #a7b4c9, -1545px 1455px 15px #9aa9c2, -1810px 1790px 15px #9aa9c2, -2140px 2060px 15px #7e90b0, -2365px 2435px 15px #8e9eba, -2705px 2695px 15px #94a3be, -3025px 2975px 15px #9aa9c2, -3290px 3310px 15px #a7b4c9, -3555px 3645px 15px #a7b4c9, -3945px 3855px 15px #b4bed1, -4235px 4165px 15px #9dabc4, -4500px 4500px 15px #97a6c0, -4805px 4795px 15px #b4bed1;
 }
 .notfound-content .notfound-ground:before {
   right: 50%;
   margin-right: -166.66666675px;
-  box-shadow: 300px -300px 15px #b0bccf, 630px -570px 15px #b0bccf, 860px -940px 15px #adb9cd, 1250px -1150px 15px #9dabc4, 1460px -1540px 15px #a4b1c8, 1850px -1750px 15px #8193b2, 2095px -2105px 15px #8e9eba, 2395px -2405px 15px #aab6cb, 2745px -2655px 15px #8798b6, 3000px -3000px 15px #8a9bb8, 3280px -3320px 15px #94a3be, 3555px -3645px 15px #94a3be, 3905px -3895px 15px #7e90b0, 4240px -4160px 15px #8798b6, 4485px -4515px 15px #8798b6, 4825px -4775px 15px #b4bed1;
+  box-shadow: 275px -325px 15px #97a6c0, 585px -615px 15px #8193b2, 880px -920px 15px #a1aec6, 1190px -1210px 15px #bac4d5, 1540px -1460px 15px #9dabc4, 1815px -1785px 15px #a7b4c9, 2090px -2110px 15px #aab6cb, 2400px -2400px 15px #9aa9c2, 2745px -2655px 15px #8193b2, 3000px -3000px 15px #a4b1c8, 3260px -3340px 15px #7e90b0, 3620px -3580px 15px #91a1bc, 3885px -3915px 15px #a7b4c9, 4250px -4150px 15px #b0bccf, 4485px -4515px 15px #97a6c0, 4830px -4770px 15px #bac4d5;
 }
 .notfound-content .notfound-ground .notfound-mound {
   margin-top: -105px;

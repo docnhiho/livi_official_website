@@ -139,6 +139,23 @@ abstract class ViewPublic extends View {
             'tfooterContactFormEmail' => $tCommon->footerContactFormEmail(),
             'tfooterContactFormContent' => $tCommon->footerContactFormContent(),
             'tsendBtn' => $tCommon->sendBtn(),
+            'tMenuHome'=> $tCommon->menuHome(),
+            'tMenuService'=> $tCommon->menuService(),
+            'tMenuTechnology'=> $tCommon->menuTechnology(),
+            'tMenuTechnologyLvIntelligence'=> $tCommon->menuTechnologyLvIntelligence(),
+            'tMenuTechnologyIrEngine'=> $tCommon->menuTechnologyIrEngine(),
+            'tMenuRecruitment'=> $tCommon->menuRecruitment(),
+            'tMenuAddNews'=> $tCommon->menuAddNews(),
+            'tMenuBZItems'=> $tCommon->menuBZItems(),
+            'tMenuLiviLife'=> $tCommon->menuLiviLife(),
+            'tMenuNotice'=> $tCommon->menuNotice(),
+            'tMenuPdfSynthetic'=> $tCommon->menuPdfSynthetic(),
+            'tMenuContact'=> $tCommon->menuContact(),
+            'tSubMenuAIParking'=> $tCommon->subMenuAIParking(),
+            'tSubMenuELP'=> $tCommon->subMenuELP(),
+            'tSubMenuXtalab'=> $tCommon->subMenuXtalab(),
+            'tSubMenuBlog'=> $tCommon->subMenuBlog(),
+            'tSubMenuYoutube'=> $tCommon->subMenuYoutube(),
             'author'                => $this->metaData->author,
             'title'                 => $this->metaData->title,
             'dc_source'             => $this->metaData->dcSource,
@@ -152,9 +169,9 @@ abstract class ViewPublic extends View {
             'og_image'              => $this->metaData->ogImage,
             'baseurl'               => $this->metaData->baseurl,
             'canoncial'             => $this->metaData->canocialUrl,
+            'menu_active'           => json_encode($this->getHeaderMenuActive()),
             'header_search_action'  => $this->headerSearchAction,
             'header_search_keyword' => $this->headerSearchKeyword,
-            'header_menus'          => $this->renderHeaderMenu(),
             'header_user_area'      => $headerUserArea,
             'dynamic_content'       => $dynamicPageContent,
             'company_name'          => $this->companyInfo->name,
@@ -195,87 +212,6 @@ abstract class ViewPublic extends View {
 
     protected function getHeaderMenuActive(): array {
         return ['home'];
-    }
-
-    // For internal use ONLY
-
-    private function renderHeaderMenu(): string {
-        $t          = $this->templateHelper->loadTemplate('_public/header_menu_item.html');
-        $tCommon = LangUtil::common();
-        $menu       = [
-            'home'    => [
-                'link'  => '',
-                'title' => $tCommon->menuHome(),
-                'submenu1' => '',
-                'link1'  => '',
-                'submenu2' => '',
-                'link2'  => '',
-                'submenu3' => '',
-                'link3'  => '',
-                'class' => ''
-            ],
-            'service' => [
-                'link'  => 'aiparking.html',
-                'title' => $tCommon->menuService(),
-                'submenu1' => $tCommon->subMenuAIParking(),
-                'link1'  => 'aiparking.html',
-                'submenu2' => $tCommon->subMenuELP(),
-                'link2'  => 'elp.html',
-                'submenu3' => $tCommon->subMenuXtalab(),
-                'link3'  => 'xtalab.html',
-                'class' => 'active'
-            ],
-            'technology'    => [
-                'link'  => '',
-                'title' => $tCommon->menuTechnology(),
-                'submenu1' => $tCommon->subMenuBlog(),
-                'link1'  => 'https://blog.naver.com/livi_livi',
-                'submenu2' => $tCommon->subMenuYoutube(),
-                'link2'  => 'https://www.youtube.com/@user-jn4pr4ql9n',
-                'submenu3' => '',
-                'link3'  => '',
-                'class' => 'active'
-            ],
-            'recruitment'    => [
-                'link'  => 'recruitment.html',
-                'title' => $tCommon->menuRecruitment(),
-                'submenu1' => '',
-                'link1'  => '',
-                'submenu2' => '',
-                'link2'  => '',
-                'submenu3' => '',
-                'link3'  => '',
-                'class' => ''
-            ],
-            'contact' => [
-                'link'  => 'contact.html',
-                'title' => $tCommon->menuContact(),
-                'submenu1' => '',
-                'link1'  => '',
-                'submenu2' => '',
-                'link2'  => '',
-                'submenu3' => '',
-                'link3'  => '',
-                'class' => ''
-            ],
-        ];
-        $menuActive = $this->getHeaderMenuActive();
-        $str        = '';
-        foreach ($menu as $menuKey => $menuItem) {
-            $str .= $this->templateHelper->getFromTemplate($t, [
-                'active_class' => $menuActive[0] == $menuKey ? 'active' : '',
-                'link'         => $menuItem['link'],
-                'title'        => $menuItem['title'],
-                'submenu1'        => $menuItem['submenu1'],
-                'link1'         => $menuItem['link1'],
-                'submenu2'        => $menuItem['submenu2'],
-                'link2'         => $menuItem['link2'],
-                'submenu3'        => $menuItem['submenu3'],
-                'link3'         => $menuItem['link3'],
-                'class'         => $menuItem['class'],
-            ]);
-        }
-        return $str;
     }
 
     private function autoFillMetaData() {

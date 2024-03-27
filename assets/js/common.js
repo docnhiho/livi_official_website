@@ -656,6 +656,9 @@ function timeUtil() {
             let menuActive = $(this).data("menu-key");
             localStorage.setItem("menuActive", menuActive);
         });
+        $('.header-logo-area').click(function (){
+            localStorage.setItem("menuActive", "home");
+        });
 
         var menuActive = localStorage.getItem("menuActive");
         if (menuActive !== null) {

@@ -1234,6 +1234,11 @@ label {
 }
 /** header */
 header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  background: #fff;
   font-size: 16px;
   font-weight: 300;
   color: black;
@@ -1343,6 +1348,19 @@ header .header-cover .header-main .header-menu-box .header-menu .header-item-men
 header .header-cover .header-main .header-menu-box .header-menu .header-item-menu .header-submenu-child {
   margin-left: 10px;
   width: max-content;
+}
+header .header-cover .header-main .header-zoomText .zoomText-icon {
+  user-select: none;
+  font-size: 32px;
+}
+header .header-cover .header-main .header-zoomText .zoomText-icon.disabledIcon {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+@media only screen and (max-width: 470px) {
+  header .header-cover .header-main .header-zoomText .zoomText-icon {
+    font-size: 28px;
+  }
 }
 header .header-cover .header-main .header-lang {
   height: 40px;

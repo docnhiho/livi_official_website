@@ -979,7 +979,11 @@ header {
   ol, ul {
     padding-inline-start: 0px;
   }
-
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  background: #fff;
   font-size: 16px;
   font-weight: 300;
   color: black;
@@ -1102,6 +1106,20 @@ header {
                 width: max-content;
               }
             }
+          }
+        }
+      }
+
+      .header-zoomText{
+        .zoomText-icon{
+          user-select: none;
+          font-size: 32px;
+          &.disabledIcon{
+            cursor: not-allowed;
+            opacity: 0.5;
+          }
+          @include responsiveMax(470px) {
+              font-size: 28px;
           }
         }
       }

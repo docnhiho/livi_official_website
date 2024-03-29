@@ -650,8 +650,40 @@ function timeUtil() {
                     .ajaxCall();
 
         };
+        this.zoomText = function (zoomIndex){
+            console.log(zoomIndex);
+            if (zoomIndex == 0){
+                $('.header-zoomText .shrinkText').addClass('disabledIcon');
+                $('.zoomText-content').css('font-size','90%');
+            }
+            else if (zoomIndex == 1){
+                $('.header-zoomText .shrinkText').removeClass('disabledIcon');
+                $('.zoomText-content').css('font-size','100%');
+            }
+            else if (zoomIndex == 2){
+                $('.header-zoomText .enlargeText').removeClass('disabledIcon');
+                $('.zoomText-content').css('font-size','120%');
+            }
+            else if (zoomIndex == 3){
+                $('.header-zoomText .enlargeText').addClass('disabledIcon');
+                $('.zoomText-content').css('font-size','140%');
+            }
+        }
 
         // Events
+        var zoomIndex = 1;
+        $('.header-zoomText .shrinkText').click(function (){
+            if(zoomIndex>0){
+                zoomIndex--;
+                self.zoomText(zoomIndex);
+            }
+        });
+        $('.header-zoomText .enlargeText').click(function (){
+            if(zoomIndex<3){
+                zoomIndex++;
+                self.zoomText(zoomIndex);
+            }
+        });
         $('.header-item-menu').click(function (){
             let menuActive = $(this).data("menu-key");
             localStorage.setItem("menuActive", menuActive);

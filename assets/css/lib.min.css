@@ -37,6 +37,14 @@
     content: "\f002";
 }
 
+.myicon-search-plus:before {
+    content: "\F00E";
+}
+
+.myicon-search-minus:before {
+    content: "\f010";
+}
+
 .myicon-info:before {
     content: "\f129";
 }

@@ -41,7 +41,4 @@ class ELP extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/service/elp.js");
     }
-    protected function getHeaderMenuActive(): array {
-        return ['service'];
-    }
 }

@@ -40,8 +40,4 @@ class Main extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/recruitment/index.js");
     }
-    protected function getHeaderMenuActive(): array {
-        return ['recruitment'];
-    }
-
 }

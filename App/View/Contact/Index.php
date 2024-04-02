@@ -31,8 +31,4 @@ class Index extends \App\Base\ViewPublic{
             'tPhoneNumberBranch2' => $tContact->phoneNumberBranch2(),
         ]);
     }
-
-    protected function getHeaderMenuActive(): array {
-        return ['contact'];
-    }
 }

@@ -19,10 +19,24 @@ class Routes extends \Core\Config\Routes {
                 self::KEY_TO => 'admin/dashboard',
                 self::KEY_MODE => self::VALUE_MODE_REDIRECT
             ],
-
+            [
+                self::KEY_FROM => '^lvIntelligence\.html',
+                self::KEY_TO => 'lvIntelligence/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
+            [
+                self::KEY_FROM => '^irEngine\.html',
+                self::KEY_TO => 'irEngine/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
             [
                 self::KEY_FROM => '^aiparking\.html',
                 self::KEY_TO => 'aiParking/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
+            [
+                self::KEY_FROM => '^visionverse\.html',
+                self::KEY_TO => 'visionVerse/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
             [
@@ -43,6 +57,11 @@ class Routes extends \Core\Config\Routes {
             [
                 self::KEY_FROM => '^contact\.html',
                 self::KEY_TO => 'contact/index',
+                self::KEY_MODE => self::VALUE_MODE_DEFAULT
+            ],
+            [
+                self::KEY_FROM => '^pdfSynthetic\.html',
+                self::KEY_TO => 'pdfSynthetic/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
             [

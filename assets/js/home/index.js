@@ -31,7 +31,7 @@
                     '                             class="home-partner-item-logo-img"' +
                     '                        />' +
                     '                    </div>' +
-                    '                    <p class="home-partner-item-name textColor-dark">' + partnerList[i][langSelected] + '</p>' +
+                    '                    <p class="home-partner-item-name textColor-dark ">' + partnerList[i][langSelected] + '</p>' +
                     '                </div>');
             }
         }

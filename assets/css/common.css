@@ -20,11 +20,11 @@
 
 /* reset html */
 html {
-  font-size: 16px;
+  font-size: 1rem;
 }
 @media only screen and (max-width: 768px) {
   html {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
@@ -38,7 +38,7 @@ html {
   left: 0px;
   right: 0px;
   bottom: 0px;
-  font-size: 30px;
+  font-size: 1.875rem;
   z-index: 99999;
 }
 
@@ -111,7 +111,7 @@ input, select {
   width: 100%;
   max-width: 100%;
   border: solid 1px #cccccc;
-  font-size: 16px;
+  font-size: 1rem;
   border-radius: 10px;
 }
 
@@ -124,7 +124,7 @@ textarea {
   min-height: 150px;
   width: 100%;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   border-radius: 20px;
   border-color: #ccc;
 }
@@ -653,7 +653,7 @@ label {
 
 .btn-small {
   padding: 5px;
-  font-size: 70%;
+  font-size: 0.7rem;
   min-height: 0px;
 }
 
@@ -789,7 +789,7 @@ label {
 }
 
 .fontsize-d2 {
-  font-size: 85%;
+  font-size: 0.85rem;
 }
 
 .bold {
@@ -1071,7 +1071,7 @@ label {
 }
 .common-dialog .common-dialog-popup-box .common-dialog-popup .common-dialog-title .common-dialog-cancel {
   color: red;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .common-dialog .common-dialog-popup-box .common-dialog-popup .common-dialog-content {
   padding-left: 15px;
@@ -1117,7 +1117,7 @@ label {
   padding: 15px;
 }
 #showMsg-main .showMsg-item-box .showMsg-item .msg-icon {
-  font-size: 20px;
+  font-size: 1.25rem;
   padding: 15px;
   border-top-left-radius: 15px;
   border-bottom-left-radius: 5px;
@@ -1239,7 +1239,7 @@ header {
   left: 0;
   z-index: 999999;
   background: #fff;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 300;
   color: black;
 }
@@ -1351,7 +1351,7 @@ header .header-cover .header-main .header-menu-box .header-menu .header-item-men
 }
 header .header-cover .header-main .header-zoomText .zoomText-icon {
   user-select: none;
-  font-size: 32px;
+  font-size: 2rem;
 }
 header .header-cover .header-main .header-zoomText .zoomText-icon.disabledIcon {
   cursor: not-allowed;
@@ -1359,7 +1359,7 @@ header .header-cover .header-main .header-zoomText .zoomText-icon.disabledIcon {
 }
 @media only screen and (max-width: 470px) {
   header .header-cover .header-main .header-zoomText .zoomText-icon {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 }
 header .header-cover .header-main .header-lang {
@@ -1372,7 +1372,7 @@ header .header-cover .header-main .header-lang img {
   height: 100%;
 }
 header .header-cover .header-main .header-lang .translate-icon {
-  font-size: 32px;
+  font-size: 2rem;
 }
 header .header-cover .header-main .header-lang .lang-area {
   position: relative;
@@ -1401,7 +1401,7 @@ header .header-cover .header-main .header-lang .lang-area .lang-item.vi {
     width: 30px;
   }
   header .header-cover .header-main .header-lang .translate-icon {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   header .header-cover .header-main .header-lang .lang-area {
     height: 92px;
@@ -1478,7 +1478,7 @@ header .header-cover .header-main .header-info .header-user-area .header-userIco
 }
 @media only screen and (min-width: 768px) {
   header .header-cover {
-    padding: 15px 7.5px 50px 7.5px;
+    padding: 15px 7.5px 70px 7.5px;
   }
   header .header-cover .header-main {
     position: relative;
@@ -1546,7 +1546,7 @@ header .header-cover .header-main .header-info .header-user-area .header-userIco
 
 /** footer */
 footer {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: lighter;
   color: #fff;
 }
@@ -1614,7 +1614,7 @@ footer .footer-bg .footer-quickContact .footer-quickQuestion-btn {
 }
 footer .footer-bg .footer-copyRight .footer-copyRight-content {
   text-align: center;
-  font-size: 16px;
+  font-size: 1rem;
   margin-bottom: 15px;
 }
 
@@ -1933,7 +1933,7 @@ footer .footer-bg .footer-copyRight .footer-copyRight-content {
   }
 }
 .container .contact-greeting {
-  font-size: 20px;
+  font-size: 1.25rem;
   background: #fff;
   color: #1A2B6D;
   padding: 30px;

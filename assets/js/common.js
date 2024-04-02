@@ -651,22 +651,24 @@ function timeUtil() {
 
         };
         this.zoomText = function (zoomIndex){
-            console.log(zoomIndex);
             if (zoomIndex == 0){
                 $('.header-zoomText .shrinkText').addClass('disabledIcon');
-                $('.zoomText-content').css('font-size','90%');
+                $('html').css('font-size','0.875rem');
             }
             else if (zoomIndex == 1){
                 $('.header-zoomText .shrinkText').removeClass('disabledIcon');
-                $('.zoomText-content').css('font-size','100%');
+                $('html').css('font-size','1rem');
+                $('.service-aiParking-feature-item').css('height', '300px');
             }
             else if (zoomIndex == 2){
                 $('.header-zoomText .enlargeText').removeClass('disabledIcon');
-                $('.zoomText-content').css('font-size','120%');
+                $('html').css('font-size','1.25rem');
+                $('.service-aiParking-feature-item').css('height', '350px');
             }
             else if (zoomIndex == 3){
                 $('.header-zoomText .enlargeText').addClass('disabledIcon');
-                $('.zoomText-content').css('font-size','140%');
+                $('html').css('font-size','1.5rem');
+                $('.service-aiParking-feature-item').css('height', '450px');
             }
         }
 

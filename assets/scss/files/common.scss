@@ -24,9 +24,9 @@
 /* reset html */
 
 html {
-  font-size: 16px;
+  font-size: 1rem;
   @include responsiveMax(768px) {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
@@ -40,7 +40,7 @@ html {
   left: 0px;
   right: 0px;
   bottom: 0px;
-  font-size: 30px;
+  font-size: 1.875rem;
   z-index: 99999;
 }
 
@@ -115,7 +115,7 @@ input, select {
   width: 100%;
   max-width: 100%;
   border: solid 1px #cccccc;
-  font-size: 16px;
+  font-size: 1rem;
   border-radius: 10px;
 }
 
@@ -128,7 +128,7 @@ textarea {
   min-height: 150px;
   width: 100%;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   border-radius: 20px;
   border-color: #ccc;
   @include responsiveMax(768px) {
@@ -335,7 +335,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
 
 .btn-small {
   padding: 5px;
-  font-size: 70%;
+  font-size: 0.7rem;
   min-height: 0px;
 }
 
@@ -472,7 +472,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
 }
 
 .fontsize-d2 {
-  font-size: 85%;
+  font-size: 0.85rem;
 }
 
 .bold {
@@ -784,7 +784,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
 
         .common-dialog-cancel {
           color: red;
-          font-size: 20px;
+          font-size: 1.25rem;
         }
       }
 
@@ -837,7 +837,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
       }
 
       .msg-icon {
-        font-size: 20px;
+        font-size: 1.25rem;
         padding: 15px;
         border-top-left-radius: 15px;
         border-bottom-left-radius: 5px;
@@ -984,7 +984,7 @@ header {
   left: 0;
   z-index: 999999;
   background: #fff;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 300;
   color: black;
 
@@ -1113,13 +1113,13 @@ header {
       .header-zoomText{
         .zoomText-icon{
           user-select: none;
-          font-size: 32px;
+          font-size: 2rem;
           &.disabledIcon{
             cursor: not-allowed;
             opacity: 0.5;
           }
           @include responsiveMax(470px) {
-              font-size: 28px;
+              font-size: 1.75rem;
           }
         }
       }
@@ -1135,7 +1135,7 @@ header {
         }
 
         .translate-icon {
-          font-size: 32px;
+          font-size: 2rem;
         }
 
         .lang-area {
@@ -1168,7 +1168,7 @@ header {
           height: 30px;
           width: 30px;
           .translate-icon {
-            font-size: 24px;
+            font-size: 1.5rem;
           }
           .lang-area {
             height: 92px;
@@ -1260,7 +1260,7 @@ header {
     }
 
     @include responsiveMin(768px) {
-      padding: 15px 7.5px 50px 7.5px;
+      padding: 15px 7.5px 70px 7.5px;
       .header-main {
         position: relative;
 
@@ -1355,7 +1355,7 @@ header {
 /** footer */
 
 footer {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: lighter;
   color: #fff;
 
@@ -1437,7 +1437,7 @@ footer {
     .footer-copyRight {
       .footer-copyRight-content {
         text-align: center;
-        font-size: 16px;
+        font-size: 1rem;
         margin-bottom: 15px;
       }
     }
@@ -1833,7 +1833,7 @@ footer {
   }
 
   .contact-greeting {
-    font-size: 20px;
+    font-size: 1.25rem;
     background: #fff;
     color: $main-color-dark;
     padding: 30px;

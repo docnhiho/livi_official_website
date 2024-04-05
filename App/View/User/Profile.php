@@ -20,17 +20,13 @@ class Profile extends \App\Base\ViewPublic {
         $dateUtil = new \App\Helper\TimeUtil();
         $lastOnlineDate = $dateUtil->setTime($profileUser->fieldTimeOnline->getValue());
 
-        $tUser = LangUtil::user();
         echo $this->templateHelper->getFromTemplateFile('user/profile.html', [
             'id'            => $profileUser->fieldId->getValue(),
             'name'          => $profileUser->fieldName->getValue(),
             'gender_text'   => $profileUser->fieldGender->getValueEnum(),
             'register_date' => $registerDate->toString('[ngay]-[thang]-[nam]'),
             'last_time'     => $lastOnlineDate->toString('[ngay]-[thang]-[nam], [gio]h[phut]'),
-            'avatar'        => $profileUser->getAvatarThumb('small'),
-            'tGender'       => $tUser->gender(),
-            'tParticipationTime' => $tUser->participationTime(),
-            'tLastAccessTime' => $tUser->publicPageLastAccessTime(),
+            'avatar'        => $profileUser->getAvatarThumb('small')
         ]);
     }
 

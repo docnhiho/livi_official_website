@@ -15,7 +15,6 @@ abstract class Model extends \Core\Model {
     const FIELD_SETTED_VALUE__BOTH = 4;
 
     protected SchemaFactory $sf;
-    protected \App\Helper\Lang\NotificationIF $tNotification;
     private int $limit = 0;
 
     /**
@@ -37,7 +36,6 @@ abstract class Model extends \Core\Model {
         if ($sessionUtil->has('lang')){
             LangUtil::$lang = $sessionUtil->get('lang');
         }
-        $this->tNotification = LangUtil::notification();
         $this->db->table($this::getTableName());
         $this->sf = new SchemaFactory();
         $this->runTraitInitializations();

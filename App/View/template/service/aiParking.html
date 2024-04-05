@@ -21,17 +21,16 @@
                 <div class="service-aiParking-define-content-main">
                     <div class="margin-bottom-2 ">
                         <span class="myicon myicon-hand-point-right margin-right"></span>
-
-                        <span>{{tParkingDefine1}}</span>
+                        <span>{{service.parkingDefine1||trans}}</span>
                     </div>
                     <div class="margin-left-3 margin-bottom-2 ">
                         <span class="myicon myicon-hand-point-right margin-right"></span>
-                        <span>{{tParkingDefine2}}</span>
+                        <span>{{service.parkingDefine2||trans}}</span>
                     </div>
                     <div class="margin-left-5 margin-bottom-2 ">
                         <b>
                             <span class="myicon myicon-check margin-right"></span>
-                            <span>{{tParkingDefine3}}</span>
+                            <span>{{service.parkingDefine3||trans}}</span>
                         </b>
                     </div>
                 </div>
@@ -45,7 +44,7 @@
                 <h2 class="title-twoSide-main">
                     <span class="theLine theLine-short"></span>
                     <span class="theLine theLine-long"></span>
-                    <span>{{tParkingFeature}}</span>
+                    <span>{{service.parkingFeature||trans}}</span>
                     <span class="theLine theLine-short reverse"></span>
                     <span class="theLine theLine-long reverse"></span>
                 </h2>
@@ -57,10 +56,10 @@
                         <div class="service-aiParking-feature-item-content bg-light-origin">
                             <p class="front ">
                                 <span class="myicon myicon-search margin-bottom-3"></span>
-                                <span>{{tParkingFeature1front}}</span>
+                                <span>{{service.parkingFeature1front||trans}}</span>
                             </p>
                             <p class="back ">
-                                {{tParkingFeature1back}}
+                                {{service.parkingFeature1back||trans}}
                             </p>
                         </div>
 
@@ -72,10 +71,10 @@
                         <div class="service-aiParking-feature-item-content bg-light-origin">
                             <p class="front ">
                                 <span class="myicon myicon-share margin-bottom-3"></span>
-                                <span>{{tParkingFeature2front}}</span>
+                                <span>{{service.parkingFeature2front||trans}}</span>
                             </p>
                             <p class="back ">
-                                {{tParkingFeature2back}}
+                                {{service.parkingFeature2back||trans}}
                             </p>
                         </div>
 
@@ -87,10 +86,10 @@
                         <div class="service-aiParking-feature-item-content bg-light-origin">
                             <p class="front ">
                                 <span class="myicon myicon-pan-parking margin-bottom-3"></span>
-                                <span>{{tParkingFeature3front}}</span>
+                                <span>{{service.parkingFeature3front||trans}}</span>
                             </p>
                             <p class="back ">
-                                {{tParkingFeature3back}}
+                                {{service.parkingFeature3back||trans}}
                             </p>
                         </div>
 
@@ -102,10 +101,10 @@
                         <div class="service-aiParking-feature-item-content bg-light-origin">
                             <p class="front ">
                                 <span class="myicon myicon-auto margin-bottom-3"></span>
-                                <span>{{tParkingFeature4front}}</span>
+                                <span>{{service.parkingFeature4front||trans}}</span>
                             </p>
                             <p class="back ">
-                                {{tParkingFeature4back}}
+                                {{service.parkingFeature4back||trans}}
                             </p>
                         </div>
 
@@ -119,15 +118,15 @@
         <div class="max-width-page">
             <div class="service-aiParking-coreValue-title">
                 <h2 class="textColor-dark">
-                    <span>{{tParkingCoreValue}}</span>
+                    <span>{{service.parkingCoreValue||trans}}</span>
                 </h2>
             </div>
             <div class="service-aiParking-coreValue-content ">
-                <p class="service-aiParking-coreValue-content-item">{{tParkingCoreValue1}}</p>
-                <p class="service-aiParking-coreValue-content-item">{{tParkingCoreValue2}}</p>
-                <p class="service-aiParking-coreValue-content-item">{{tParkingCoreValue3}}</p>
-                <p class="service-aiParking-coreValue-content-item">{{tParkingCoreValue4}}</p>
-                <p class="service-aiParking-coreValue-content-item">{{tParkingCoreValue5}}</p>
+                <p class="service-aiParking-coreValue-content-item">{{service.parkingCoreValue1||trans}}</p>
+                <p class="service-aiParking-coreValue-content-item">{{service.parkingCoreValue2||trans}}</p>
+                <p class="service-aiParking-coreValue-content-item">{{service.parkingCoreValue3||trans}}</p>
+                <p class="service-aiParking-coreValue-content-item">{{service.parkingCoreValue4||trans}}</p>
+                <p class="service-aiParking-coreValue-content-item">{{service.parkingCoreValue5||trans}}</p>
             </div>
         </div>
     </div>
@@ -136,7 +135,7 @@
         <div class="max-width-page">
             <div class="service-aiParking-demo-title">
                 <h2 class="textColor-dark">
-                    <span>{{tParkingDemo}}</span>
+                    <span>{{service.parkingDemo||trans}}</span>
                 </h2>
             </div>
             <div class="service-aiParking-demo-content">
@@ -148,21 +147,21 @@
                 <div class="service-aiParking-demo-moreInfo">
                     <div class="service-aiParking-demo-moreInfo-item service-aiParking-demo-tryIt">
                         <h3 class="textColor-dark margin-bottom-3">
-                            <span>{{tParkingTryIt}}</span>
+                            <span>{{service.tryIt||trans}}</span>
                         </h3>
                         <div class="btn">
-                            <a href="https://play.google.com/store/apps/details?id=lightvision.ai_parking" download>{{tParkingAndroid}}</a>
+                            <a href="https://play.google.com/store/apps/details?id=lightvision.ai_parking" download>{{service.parkingAndroid||trans}}</a>
                         </div>
                         <div class="btn margin-right-2">
-                            <a href="https://apps.apple.com/kr/app/ai-parking/id1590244206" download>{{tParkingIOS}}</a>
+                            <a href="https://apps.apple.com/kr/app/ai-parking/id1590244206" download>{{service.parkingIOS||trans}}</a>
                         </div>
                     </div>
                     <div class="service-aiParking-demo-moreInfo-item service-aiParking-demo-knowMore">
                         <h3 class="textColor-dark margin-bottom-3">
-                            <span>{{tParkingKnowMore}}</span>
+                            <span>{{service.parkingKnowMore||trans}}</span>
                         </h3>
                         <div class="btn">
-                            <a href="/contact">{{tParkingContact}}</a>
+                            <a href="/contact">{{common.menuContact||trans}}</a>
                         </div>
                     </div>
                 </div>

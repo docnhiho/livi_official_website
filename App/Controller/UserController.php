@@ -6,6 +6,8 @@ use App\Model\UserModel as UserModel;
 use App\Model\ResetPassModel as ResetPassModel;
 use App\Helper\InputUtil as Input;
 use App\Helper\ApiResultUtil as ApiResult;
+use App\Helper\LangUtil;
+
 
 class UserController extends \App\Base\Controller {
 
@@ -61,17 +63,17 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiRegister() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, $this->tNotification->registeredSuccessful());
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, LangUtil::trans('notification.registeredSuccessful'));
         $rawJson = Input::rawJson();
         $captchaCode = $rawJson['captcha'];
         $sessionUtil = new \App\Helper\SessionUtil();
         if ($captchaCode == '' || $captchaCode !== $sessionUtil->get('register-captcha')) {
             $apiResult->status = ApiResult::STATUS_NG;
-            $apiResult->msg = $this->tNotification->registerFailed();
+            $apiResult->msg = LangUtil::trans('notification.registerFailed');
             $apiResult->data = [
                 'errors' => [
                     'captcha' => [
-                        $this->tNotification->securityIncorrect()
+                        LangUtil::trans('notification.securityIncorrect')
                     ]
                 ]
             ];
@@ -102,7 +104,7 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiLogin() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, $this->tNotification->loggedInSuccessful());
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, LangUtil::trans('notification.loggedInSuccessful'));
         $user = new UserModel();
         $user->fieldUsername->setValue(Input::post('username'));
         $user->fieldPassword->setValue(Input::post('password'));
@@ -111,7 +113,7 @@ class UserController extends \App\Base\Controller {
 
         if ($ret !== true) {
             $apiResult->status = ApiResult::STATUS_NG;
-            $apiResult->msg = $this->tNotification->logInFailed();
+            $apiResult->msg = LangUtil::trans('notification.logInFailed');
             $apiResult->data = [
                 'errors' => $errors
             ];
@@ -130,7 +132,7 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiUpdate() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, $this->tNotification->updatedSuccessfully());
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, LangUtil::trans('notification.updatedSuccessfully'));
         $rawJson = Input::rawJson();
 
         $userModel = new UserModel();
@@ -145,10 +147,10 @@ class UserController extends \App\Base\Controller {
 
         if (isset($rawJson['password']) && $rawJson['password'] != '') {
             if (!isset($rawJson['oldPassword'])){
-                $errors['old_password'] = [$this->tNotification->userControllerEnterOldPw()];
+                $errors['old_password'] = [LangUtil::trans('notification.userControllerEnterOldPw')];
 
             } else if(!$userModel->isPasswordCorrect($rawJson['oldPassword'])){
-                $errors['old_password'] = [$this->tNotification->userControllerOldPwIncorrect()];
+                $errors['old_password'] = [LangUtil::trans('notification.userControllerOldPwIncorrect')];
 
             } else {
                 $userModel->fieldPassword->setValue($rawJson['password']);
@@ -160,7 +162,7 @@ class UserController extends \App\Base\Controller {
         }
 
         if (!empty($errors)) {
-            $apiResult->setNG($this->tNotification->updateFailed());
+            $apiResult->setNG(LangUtil::trans('notification.updateFailed'));
             $apiResult->data = [
                 'errors' => $errors
             ];
@@ -170,18 +172,18 @@ class UserController extends \App\Base\Controller {
     }
 
     public function apiUpdateAvatar() {
-        $apiResult = new ApiResult(ApiResult::STATUS_OK, $this->tNotification->updatedSuccessfully());
+        $apiResult = new ApiResult(ApiResult::STATUS_OK, LangUtil::trans('notification.updatedSuccessfully'));
         $rawJson = Input::rawJson();
 
         if (empty($this->userInfo)) {
-            $apiResult->setNG($this->tNotification->userControllerLoginToUpdateAvatar());
+            $apiResult->setNG(LangUtil::trans('notification.userControllerLoginToUpdateAvatar'));
         } else {
             $userModel = new UserModel();
             $userModel->fieldId->setValue($this->userInfo['id']);
             $ret = $userModel->setAvatarOriginal($rawJson['avatar']);
 
             if ($ret !== true) {
-                $apiResult->setNG($this->tNotification->updateFailed());
+                $apiResult->setNG(LangUtil::trans('notification.updateFailed'));
             }
         }
 
@@ -208,7 +210,7 @@ class UserController extends \App\Base\Controller {
             $password = Input::post('password');
             $repassword = Input::post('repassword');
             if ($password != $repassword) {
-                $errors = [$this->tNotification->userControllerRepeatPwIncorrect()];
+                $errors = [LangUtil::trans('notification.userControllerRepeatPwIncorrect')];
             } else {
                 $ret = $resetPassModel->updatePass($password, $errors);
                 if ($ret) {

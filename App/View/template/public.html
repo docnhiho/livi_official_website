@@ -71,12 +71,12 @@
                         <span class="header-menu-btnshow-bottom"></span>
                     </span>
                     <div class="align-left header-menu header-menu-display-desktop">
-                        <ul data-menu-active="{{menu_active}}">
+                        <ul>
                             <li class="header-item-menu" data-menu-key="home">
-                                <a href="" class="header-link-menu " title="home">{{tMenuHome}}</a>
+                                <a href="" class="header-link-menu " title="home">{{common.menuHome||trans}}</a>
                             </li>
                             <li class="header-item-menu" data-menu-key="technology">
-                                <a href="lvIntelligence.html" class="header-link-menu" title="Technology">{{tMenuTechnology}}</a>
+                                <a href="lvIntelligence.html" class="header-link-menu" title="{{common.menuTechnology||trans}}">{{common.menuTechnology||trans}}</a>
                                 <ul class="header-submenu">
                                     <li class="header-item-menu">
                                         <a href="lvIntelligence.html" class="header-link-menu" title="LV Intelligence">LV Intelligence</a>
@@ -87,7 +87,7 @@
                                 </ul>
                             </li>
                             <li class="header-item-menu" data-menu-key="service">
-                                <a href="aiparking.html" class="header-link-menu" title="service">{{tMenuService}}</a>
+                                <a href="aiparking.html" class="header-link-menu" title="{{common.menuService||trans}}">{{common.menuService||trans}}</a>
                                 <ul class="header-submenu">
                                     <li class="header-item-menu">
                                         <a href="aiparking.html" class="header-link-menu" title="AI Parking">AI Parking</a>
@@ -107,40 +107,40 @@
                                 <span class="header-link-menu" title="SNS">SNS</span>
                                 <ul class="header-submenu">
                                     <li class="header-item-menu">
-                                        <span class="header-link-menu" title="Blog">{{tSubMenuBlog}}</span>
+                                        <span class="header-link-menu" title="{{common.subMenuBlog||trans}}">{{common.subMenuBlog||trans}}</span>
                                         <ul class="header-submenu-child">
                                             <li class="header-item-menu">
                                                 <a href="https://blog.naver.com/livi_livi/222806299133"
-                                                   class="header-link-menu" title="Add News" target="_blank">{{tMenuAddNews}}</a>
+                                                   class="header-link-menu" title="{{common.menuAddNews||trans}}" target="_blank">{{common.menuAddNews||trans}}</a>
                                             </li>
                                             <li class="header-item-menu">
                                                 <a href="https://blog.naver.com/livi_livi/222626998440"
-                                                   class="header-link-menu" title="BZ Items" target="_blank">{{tMenuBZItems}}</a>
+                                                   class="header-link-menu" title="{{common.menuBZItems||trans}}" target="_blank">{{common.menuBZItems||trans}}</a>
                                             </li>
                                             <li class="header-item-menu">
                                                 <a href="https://blog.naver.com/livi_livi/222986712280"
-                                                   class="header-link-menu" title="Livi Life" target="_blank">{{tMenuLiviLife}}</a>
+                                                   class="header-link-menu" title="{{common.menuLiviLife||trans}}" target="_blank">{{common.menuLiviLife||trans}}</a>
                                             </li>
                                             <li class="header-item-menu">
                                                 <a href="https://blog.naver.com/livi_livi/222254652355"
-                                                   class="header-link-menu" title="Notice" target="_blank">{{tMenuNotice}}</a>
+                                                   class="header-link-menu" title="{{common.menuNotice||trans}}" target="_blank">{{common.menuNotice||trans}}</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="header-item-menu">
                                         <a href="https://www.youtube.com/@user-jn4pr4ql9n" class="header-link-menu"
-                                           title="Youtube" target="_blank">{{tSubMenuYoutube}}</a>
+                                           title="Youtube" target="_blank">{{common.subMenuYoutube||trans}}</a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="header-item-menu" data-menu-key="recruitment">
-                                <a href="recruitment.html" class="header-link-menu" title="Recruitment">{{tMenuRecruitment}}</a>
+                                <a href="recruitment.html" class="header-link-menu" title="{{common.menuRecruitment||trans}}">{{common.menuRecruitment||trans}}</a>
                             </li>
                             <li class="header-item-menu" data-menu-key="contact">
-                                <a href="contact.html" class="header-link-menu" title="Contact">{{tContact}}</a>
+                                <a href="contact.html" class="header-link-menu" title="{{common.menuContact||trans}}">{{common.menuContact||trans}}</a>
                             </li>
                             <li class="header-item-menu" data-menu-key="pdfSynthetic">
-                                <a href="pdfSynthetic.html" class="header-link-menu" title="PDF Synthetic">{{tMenuPdfSynthetic}}</a>
+                                <a href="pdfSynthetic.html" class="header-link-menu" title="{{common.menuPdfSynthetic||trans}}">{{common.menuPdfSynthetic||trans}}</a>
                             </li>
                         </ul>
                     </div>
@@ -205,20 +205,20 @@
             <div class="row">
                 <div class="col-12 col-md-9 col-lg-4 margin-vertical-3">
                     <div class="display-flex-nowrap">
-                        <span class="margin-right-2">{{tAddress}}</span>
-                        <span>{{tAddressContent}}</span>
+                        <span class="margin-right-2">{{common.footerAddress||trans}}</span>
+                        <span>{{common.footerAddressContent||trans}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">{{tfooterBusiness}}</span>
-                        <span>{{tfooterBusinessContent}}</span>
+                        <span class="margin-right-2">{{common.footerBusiness||trans}}</span>
+                        <span>{{common.footerBusinessContent||trans}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">{{tfooterRepresentative}}</span>
-                        <span>{{tfooterRepresentativeContent}}</span>
+                        <span class="margin-right-2">{{common.footerRepresentative||trans}}</span>
+                        <span>{{common.footerRepresentativeContent||trans}}</span>
                     </div>
                     <div class="display-flex-nowrap margin-top-3">
-                        <span class="margin-right-2">{{tfooterPhoneNumber}}</span>
-                        <span>{{tfooterPhoneNumberContent}}</span>
+                        <span class="margin-right-2">{{common.footerPhoneNumber||trans}}</span>
+                        <span>{{common.footerPhoneNumberContent||trans}}</span>
                     </div>
                 </div>
                 <div class="col-12 col-md-3 col-lg-4 margin-vertical-3">
@@ -227,31 +227,31 @@
                         <a href="" class="footer-link-home footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                {{tHome}}
+                                {{common.menuHome||trans}}
                             </span>
                         </a>
                         <a href="company.html" class="footer-link-service footer-hover-affect footer-line">
                             <span>
                                 <span class="margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                {{tfooterAboutUs}}
+                                {{common.footerAboutUs||trans}}
                             </span>
                         </a>
                         <a href="termsofuse.html" class="footer-link-technology footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                {{tfooterTermsOfUse}}
+                                {{common.footerTermsOfUse||trans}}
                             </span>
                         </a>
                         <a href="policy.html" class="footer-link-privacyPolicy footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                {{tfooterPrivacyPolicy}}
+                                {{common.footerPrivacyPolicy||trans}}
                             </span>
                         </a>
                         <a href="contact.html" class="footer-link-contact footer-hover-affect footer-line">
                             <span>
                                 <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
-                                {{tContact}}
+                                {{common.menuContact||trans}}
                             </span>
                         </a>
                     </div>
@@ -260,21 +260,21 @@
                     <form action="javascript:void(0)" class="footer-quickContact">
                         <div>
                             <input type="text" class="footer-quickContact-item footer-quickContact-name"
-                                   placeholder="{{tfooterContactFormName}}" required>
+                                   placeholder="{{common.footerContactFormName||trans}}" required>
                         </div>
                         <div class="margin-top-3">
                             <input type="email" class="footer-quickContact-item footer-quickContact-email"
-                                   placeholder="{{tfooterContactFormEmail}}" required>
+                                   placeholder="{{common.footerContactFormEmail||trans}}" required>
                         </div>
                         <div class="margin-top-3">
                             <textarea class="footer-quickContact-item footer-quickContact-content"
-                                      placeholder="{{tfooterContactFormContent}}"
+                                      placeholder="{{common.footerContactFormContent||trans}}"
                                       required></textarea>
                         </div>
                         <div class="margin-bottom-3 align-right">
                             <button type="submit" class="btn margin-vertical-3 footer-quickQuestion-btn">
                                 <span class="myicon myicon-send margin-right"></span>
-                                {{tsendBtn}}
+                                {{common.sendBtn||trans}}
                             </button>
                         </div>
                     </form>

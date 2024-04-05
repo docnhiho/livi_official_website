@@ -10,27 +10,7 @@ use App\Helper\LangUtil;
 class Xtalab extends \App\Base\ViewPublic {
 
     protected function renderMain() {
-        $tService = LangUtil::service();
-        echo $this->templateHelper->getFromTemplateFile('service/xtalab.html',[
-            'tXtalabBannerHeaderHTML' => $tService->xtalabBannerHeaderHTML(),
-            'tXtalabBannerContentHTML' => $tService->xtalabBannerContentHTML(),
-            'tXtalabVideoDemo' => $tService->xtalabVideoDemo(),
-            'tXtalabFeatureHeader1' => $tService->xtalabFeatureHeader1(),
-            'tXtalabFeatureHeader2HTML' => $tService->xtalabFeatureHeader2HTML(),
-            'tXtalabFeatureItemTitle1' => $tService->xtalabFeatureItemTitle1(),
-            'tXtalabFeatureItemTitle2' => $tService->xtalabFeatureItemTitle2(),
-            'tXtalabFeatureItemTitle3' => $tService->xtalabFeatureItemTitle3(),
-            'tXtalabFeatureItemTitle4' => $tService->xtalabFeatureItemTitle4(),
-            'tXtalabFeatureItemTitle5' => $tService->xtalabFeatureItemTitle5(),
-            'tXtalabFeatureItemContent1HTML' => $tService->xtalabFeatureItemContent1HTML(),
-            'tXtalabFeatureItemContent2HTML' => $tService->xtalabFeatureItemContent2HTML(),
-            'tXtalabFeatureItemContent3HTML' => $tService->xtalabFeatureItemContent3HTML(),
-            'tXtalabFeatureItemContent4HTML' => $tService->xtalabFeatureItemContent4HTML(),
-            'tXtalabFeatureItemContent5HTML' => $tService->xtalabFeatureItemContent5HTML(),
-            'tXtalabType' => $tService->xtalabType(),
-            'tXtalabTypeContent1' => $tService->xtalabTypeContent1(),
-            'tXtalabTypeContent2' => $tService->xtalabTypeContent2(),
-        ]);
+        echo $this->templateHelper->getFromTemplateFile('service/xtalab.html');
     }
 
     protected function init() {

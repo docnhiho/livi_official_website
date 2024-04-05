@@ -5,19 +5,19 @@
         <div class="max-width-page">
             <div class="home-mission-content align-items-center">
                 <h2 class="textColor-dark margin-bottom-5">
-                    <span>{{tMission}}</span>
+                    <span>{{home.mission||trans}}</span>
                 </h2>
                 <div class="row">
                     <div class="col-4">
                         <h3 class="home-mission-title textColor-dark">
-                            <span>{{tMissionTitle}}</span>
+                            <span>{{home.missionTitle||trans}}</span>
                         </h3>
                     </div>
                     <div class="col-8">
                         <div class="home-mission-text">
-                            <p class="margin-bottom-3 ">{{tMissionContent1}}</p>
-                            <p class="margin-bottom-3 ">{{tMissionContent2}}</p>
-                            <p>{{tMissionContent3}}</p>
+                            <p class="margin-bottom-3 ">{{home.missionContent1||trans}}</p>
+                            <p class="margin-bottom-3 ">{{home.missionContent2||trans}}</p>
+                            <p>{{home.missionContent3||trans}}</p>
                         </div>
                     </div>
                 </div>
@@ -40,13 +40,13 @@
                     </div>
                     <div class="col-12 col-sm-6">
                         <h2 class="textColor-dark margin-bottom-5">
-                            <span>{{tAiParking}}</span>
+                            <span>{{home.aiParking||trans}}</span>
                         </h2>
-                        <p class="margin-bottom-3 ">{{tAiParkingContent1}}</p>
-                        <p class="margin-bottom-3 ">{{tAiParkingContent2}}</p>
-                        <p class="margin-bottom-5 ">{{tAiParkingContent3}}</p>
+                        <p class="margin-bottom-3 ">{{home.aiParkingContent1||trans}}</p>
+                        <p class="margin-bottom-3 ">{{home.aiParkingContent2||trans}}</p>
+                        <p class="margin-bottom-5 ">{{home.aiParkingContent3||trans}}</p>
                         <div class="btn home-service-btn home-service-parking-btn margin-top-3 float-right">
-                            <a href="aiparking.html">{{tReadMore}}</a>
+                            <a href="aiparking.html">{{home.readMore||trans}}</a>
                         </div>
                         <div class="clear-both"></div>
                     </div>
@@ -58,13 +58,13 @@
 
                     <div class="col-12 col-sm-6 margin-bottom-3">
                         <h2 class="textColor-dark margin-bottom-5">
-                            <span>{{tElp}}</span>
+                            <span>{{home.elp||trans}}</span>
                         </h2>
-                        <p class="margin-bottom-3 ">{{tElpContent1}}</p>
-                        <p class="margin-bottom-3 ">{{tElpContent2}}</p>
-                        <p class="margin-bottom-5 ">{{tElpContent3}}</p>
+                        <p class="margin-bottom-3 ">{{home.elpContent1||trans}}</p>
+                        <p class="margin-bottom-3 ">{{home.elpContent2||trans}}</p>
+                        <p class="margin-bottom-5 ">{{home.elpContent3||trans}}</p>
                         <div class="btn home-service-btn home-service-elp-btn margin-top-3 float-right">
-                            <a href="elp.html">{{tReadMore}}</a>
+                            <a href="elp.html">{{home.readMore||trans}}</a>
                         </div>
                         <div class="clear-both"></div>
                     </div>
@@ -90,12 +90,12 @@
                     </div>
                     <div class="col-12 col-sm-6">
                         <h2 class="textColor-dark margin-bottom-5">
-                            <span>{{tXtable}}</span>
+                            <span>{{home.xtalab||trans}}</span>
                         </h2>
-                        <p class="margin-bottom-3 ">{{tXtableContent1}}</p>
-                        <p class="margin-bottom-5 ">{{tXtableContent2}}</p>
+                        <p class="margin-bottom-3 ">{{home.xtalabContent1||trans}}</p>
+                        <p class="margin-bottom-5 ">{{home.xtalabContent2||trans}}</p>
                         <div class="btn home-service-btn home-service-xtalab-btn margin-top-3 float-right">
-                            <a href="xtalab.html">{{tReadMore}}</a>
+                            <a href="xtalab.html">{{home.readMore||trans}}</a>
                         </div>
                         <div class="clear-both"></div>
                     </div>
@@ -107,16 +107,16 @@
     <div class="home-achievement">
         <div class="max-width-page">
             <h2 class="home-title home-achievement-title textColor-dark margin-bottom-5">
-                <span>{{tAchieved}}</span>
+                <span>{{home.achieved||trans}}</span>
             </h2>
 
             <div class="row margin-vertical-5">
                 <div class="col-12 col-sm-6 margin-bottom-2">
                     <div class="home-achievement-box full-height">
                         <div class="home-achievement-item padding-3 margin-horizontal-2 full-height align-center">
-                            <p class="margin-bottom-5 ">{{tAchieved11}}</p>
-                            <p class="margin-bottom-3 ">{{tAchieved12}}</p>
-                            <p>{{tAchieved13}}</p>
+                            <p class="margin-bottom-5 ">{{home.achievedItem1Sentence1||trans}}</p>
+                            <p class="margin-bottom-3 ">{{home.achievedItem1Sentence2||trans}}</p>
+                            <p>{{home.achievedItem1Sentence3||trans}}</p>
                         </div>
                     </div>
                 </div>
@@ -124,9 +124,9 @@
                 <div class="col-12 col-sm-6 margin-bottom-2">
                     <div class="home-achievement-box full-height">
                         <div class="home-achievement-item delay padding-3 margin-horizontal-2 full-height align-center">
-                            <p class="margin-bottom-5 ">{{tAchieved21}}</p>
-                            <p class="margin-bottom-3 ">{{tAchieved22}}</p>
-                            <p>{{tAchieved23}}</p>
+                            <p class="margin-bottom-5 ">{{home.achievedItem2Sentence1||trans}}</p>
+                            <p class="margin-bottom-3 ">{{home.achievedItem2Sentence2||trans}}</p>
+                            <p>{{home.achievedItem2Sentence3||trans}}</p>
                         </div>
                     </div>
                 </div>
@@ -162,25 +162,25 @@
     <div class="home-coreValue">
         <div class="max-width-page">
             <h2 class="home-title home-coreValue-title textColor-dark margin-bottom-5">
-                <span>{{tCoreValue}}</span>
+                <span>{{home.coreValue||trans}}</span>
             </h2>
 
             <div class="home-coreValue-list">
 
                 <div class="home-coreValue-item">
-                    <p>{{tCoreValueContent1}}</p>
+                    <p>{{home.coreValueContent1||trans}}</p>
                 </div>
                 <div class="home-coreValue-item">
-                    <p>{{tCoreValueContent2}}</p>
+                    <p>{{home.coreValueContent2||trans}}</p>
                 </div>
                 <div class="home-coreValue-item">
-                    <p>{{tCoreValueContent3}}</p>
+                    <p>{{home.coreValueContent3||trans}}</p>
                 </div>
                 <div class="home-coreValue-item">
-                    <p>{{tCoreValueContent4}}</p>
+                    <p>{{home.coreValueContent4||trans}}</p>
                 </div>
                 <div class="home-coreValue-item">
-                    <p>{{tCoreValueContent5}}</p>
+                    <p>{{home.coreValueContent5||trans}}</p>
                 </div>
 
                 <ul class="bg-bubbles">
@@ -203,12 +203,11 @@
         <div class="max-width-page">
             <div class="home-partner-hidderOverflow">
                 <h2 class="padding-vertical-5 textColor-dark align-center">
-                    <span>{{tPartner}}</span>
+                    <span>{{home.partner||trans}}</span>
                 </h2>
                 <div class="home-partner-list">
                 </div>
             </div>
         </div>
-
     </div>
 </div>

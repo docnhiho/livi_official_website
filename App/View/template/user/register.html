@@ -1,5 +1,5 @@
 <form action="action" method="post" class="register-form">
-    <h3 class="single-Title">Register</h3>
+    <h3 class="single-Title">{{user.register||trans}}</h3>
 
     <div class="register-lineStep-desktop align-center margin-top-5">
         <div class="register-lineStep register-step-1 step-active">
@@ -11,7 +11,7 @@
             <polygon
                 points="15 0, 135 0, 145 25, 135 50, 15 50, 25 25, 15 0"
                 fill="#4682B4" stroke="#1A2B6D" stroke-width="2" />
-            <text x="35" y="29" font-size="12px">{{tRegisterStep1}}</text>
+            <text x="35" y="29" font-size="12px">{{user.registerStep1|trans}}</text>
             </svg>
             </svg>
         </div>
@@ -25,7 +25,7 @@
             <polygon
                 points="15 0, 135 0, 145 25, 135 50, 15 50, 25 25, 15 0"
                 fill="#4682B4" stroke="#1A2B6D" stroke-width="2" />
-            <text x="35" y="29" font-size="12px">{{tRegisterStep2}}</text>
+            <text x="35" y="29" font-size="12px">{{user.registerStep2|trans}}</text>
             </svg>
             </svg>
         </div>
@@ -39,7 +39,7 @@
             <polygon
                 points="15 0, 135 0, 145 25, 135 50, 15 50, 25 25, 15 0"
                 fill="#4682B4" stroke="#1A2B6D" stroke-width="2" />
-            <text x="35" y="29" font-size="12px">{{tRegisterStep3}}</text>
+            <text x="35" y="29" font-size="12px">{{user.registerStep3|trans}}</text>
             </svg>
             </svg>
         </div>
@@ -86,9 +86,9 @@
 
 
         <svg width="300" height="50">
-        <text x="10" y="10" font-size="10px">{{tRegisterStep1}}</text>
-        <text x="110" y="10" font-size="10px">{{tRegisterStep2}}</text>
-        <text x="222" y="10" font-size="10px">{{tRegisterStep3}}</text>
+        <text x="10" y="10" font-size="10px">{{user.registerStep1|trans}}</text>
+        <text x="110" y="10" font-size="10px">{{user.registerStep2|trans}}</text>
+        <text x="222" y="10" font-size="10px">{{user.registerStep3|trans}}</text>
         </svg>
     </div>
 
@@ -96,9 +96,9 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="register-leftPage-infoAccount col-12 col-sm-6">
-                    <p class="register-sayHi"><span class="myicon myicon-stars"></span> {{tRegisterGreeting1}}</p>
-                    <p class="register-foreword">{{tRegisterGreeting2}}</p>
-                    <p class="register-foreword">{{tRegisterGreeting3}}<a href="user/login" class="register-transLogin"> {{tRegisterGreeting4}}</a></p>
+                    <p class="register-sayHi"><span class="myicon myicon-stars"></span> {{user.registerGreeting1|trans}}</p>
+                    <p class="register-foreword">{{user.registerGreeting2|trans}}</p>
+                    <p class="register-foreword">{{user.registerGreeting3|trans}}<a href="user/login" class="register-transLogin"> {{user.registerGreeting4|trans}}</a></p>
                 </div>
 
                 <div class="register-rightPage-infoAccount col-12 col-sm-6">
@@ -108,7 +108,7 @@
                                 <div class="container-fluid">
                                     <div class="row">
                                         <span class="col-12 register-infoAccount-item-title">
-                                            {{tRegisterUsername}} <span class="register-enterRequire">*</span>
+                                            {{user.registerUsername|trans}} <span class="register-enterRequire">*</span>
                                         </span>
                                         <input type="text" class="col-12 register-infoAccount-item-data margin-bottom-3" id="register-username" required>
                                         <p class="error-text register-username-error"></p>
@@ -120,7 +120,7 @@
                                 <div class="container-fluid">
                                     <div class="row">
                                         <span class="col-12 register-infoAccount-item-title">
-                                            {{tRegisterPassword}} <span class="register-enterRequire">*</span>
+                                            {{user.registerPassword|trans}} <span class="register-enterRequire">*</span>
                                         </span>
                                         <input type="password" class="col-12 register-infoAccount-item-data margin-bottom-3" id="register-password" required>
                                         <p class="error-text register-password-error"></p>
@@ -132,7 +132,7 @@
                                 <div class="container-fluid">
                                     <div class="row">
                                         <span class="col-12 register-infoAccount-item-title">
-                                            {{tRegisterRepeatPw}} <span class="register-enterRequire">*</span>
+                                            {{user.registerRepeatPw|trans}} <span class="register-enterRequire">*</span>
                                         </span>
                                         <input type="password" class="col-12 register-infoAccount-item-data margin-bottom-3" id="register-passwordRepeat" required>
                                         <p class="error-text register-passwordRepeat-error"></p>
@@ -142,7 +142,7 @@
                         </div>
                     </div>
                     <div class="register-btnGroup">
-                        <button type="button" class="btn  register-continue-btn margin-vertical-3 float-left register-step"  data-to="register-step-2">{{tRegisterNextBtn}}</button>
+                        <button type="button" class="btn  register-continue-btn margin-vertical-3 float-left register-step"  data-to="register-step-2">{{user.registerNextBtn|trans}}</button>
                         <div class="clear-both"></div>
                     </div>
                 </div>
@@ -156,21 +156,21 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12 col-md-6">
-                        <p class="register-infoUser-item-title">{{tRegisterFullName}}</p>
+                        <p class="register-infoUser-item-title">{{user.fullName|trans}}</p>
                         <input type="text" class="register-infoUser-item-data margin-bottom-3" id="register-infoUser-fullname">
                         <p class="error-text register-fullname-error"></p>
                     </div>
 
                     <div class="col-12 col-md-3">
-                        <p class="register-infoUser-item-title">{{tRegisterGender}}</p>
+                        <p class="register-infoUser-item-title">{{user.gender|trans}}</p>
                         <select name="register-infoUser-gender" class="register-infoUser-item-data margin-bottom-3" id="register-infoUser-gender">
-                            <option value="1">{{tRegisterGenderM}}</option>
-                            <option value="2" selected="selected">{{tRegisterGenderF}}</option>
+                            <option value="1">{{user.genderM|trans}}</option>
+                            <option value="2" selected="selected">{{user.genderF|trans}}</option>
                         </select>
                     </div>
 
                     <div class="col-12 col-md-3">
-                        <p class="register-infoUser-item-title">{{tRegisterBirthday}}</p>
+                        <p class="register-infoUser-item-title">{{user.birthday|trans}}</p>
                         <input type="date" class="register-infoUser-item-data margin-bottom-3" min="1970-01-01" value="2000-01-01" id="register-infoUser-birthday">
                         <p class="error-text register-birthday-error"></p>
                     </div>
@@ -184,13 +184,13 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12 col-md-6">
-                        <p class="register-infoUser-item-title">{{tRegisterPhone}}</p>
+                        <p class="register-infoUser-item-title">{{user.phoneNumber|trans}}</p>
                         <input type="text" class="register-infoUser-item-data margin-bottom-3" id="register-infoUser-phone">
                         <p class="error-text register-phone-error"></p>
                     </div>
 
                     <div class="col-12 col-md-6">
-                        <p class="register-infoUser-item-title">{{tRegisterEmail}}</p>
+                        <p class="register-infoUser-item-title">{{user.emailUser|trans}}</p>
                         <input type="email" class="register-infoUser-item-data margin-bottom-3" id="register-infoUser-email">
                         <p class="error-text register-email-error"></p>
                     </div>
@@ -203,7 +203,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-12">
-                        <p class="register-infoUser-item-title">{{tRegisterAddress}}</p>
+                        <p class="register-infoUser-item-title">{{user.addressUser|trans}}</p>
                         <input type="text" class="col-12 register-infoUser-item-data margin-bottom-3" id="register-infoUser-address">
                         <p class="error-text register-address-error"></p>
                     </div>
@@ -213,11 +213,11 @@
         </div>
         <div class="register-btnGroup row">
             <div class="col-6 register-border-right">
-                <button type="button" class="btn btn-colorNegative register-cancel-btn margin-vertical-3 float-right register-step"  data-to="register-step-1">{{tRegisterCancelBtn}}</button>
+                <button type="button" class="btn btn-colorNegative register-cancel-btn margin-vertical-3 float-right register-step"  data-to="register-step-1">{{user.registerCancelBtn|trans}}</button>
                 <div class="clear-both"></div>
             </div>
             <div class="col-6">
-                <button type="button" class="btn  register-continue-btn margin-vertical-3 float-left register-step"  data-to="register-step-3">{{tRegisterNextBtn}}</button>
+                <button type="button" class="btn  register-continue-btn margin-vertical-3 float-left register-step"  data-to="register-step-3">{{user.registerNextBtn|trans}}</button>
                 <div class="clear-both"></div>
             </div>
         </div>
@@ -225,27 +225,27 @@
 
     <div class="register-captcha register-fullscreen register-step-3">
         <div class="register-captcha-content align-center">
-            <p class="register-captcha-preface">{{tRegisterCaptchaPreface}}</p>
+            <p class="register-captcha-preface">{{user.registerCaptchaPreface|trans}}</p>
             <div class="register-captcha-main display-flex-center">
                 <img src="{{captcha-image}}" alt="" class="register-captcha-img"/>
-                <input type="text" placeholder="{{tRegisterCaptchaPlaceholder}}" id="register-captcha-value" required>
+                <input type="text" placeholder="{{user.registerCaptchaPlaceholder|trans}}" id="register-captcha-value" required>
             </div>
 
             <div class="register-captcha-condition display-flex-center">
                 <input type="checkbox" name="register-captcha-checkbox" id="register-captcha-checkbox" required>
-                <label for="register-captcha-checkbox">{{tRegisterAcceptCondition}} &nbsp;</label>
-                <span onclick="view_policy()" class="register-captcha-highlight">{{tRegisterCondition}}</span>
+                <label for="register-captcha-checkbox">{{user.registerAcceptCondition|trans}} &nbsp;</label>
+                <span onclick="view_policy()" class="register-captcha-highlight">{{user.registerCondition|trans}}</span>
             </div>
         </div>
 
 
         <div class="register-btnGroup row">
             <div class="col-6 register-border-right">
-                <button type="button" class="btn btn-colorNegative register-cancel-btn margin-vertical-3 float-right register-step"  data-to="register-step-2">{{tRegisterCancelBtn}}</button>
+                <button type="button" class="btn btn-colorNegative register-cancel-btn margin-vertical-3 float-right register-step"  data-to="register-step-2">{{user.registerCancelBtn|trans}}</button>
                 <div class="clear-both"></div>
             </div>
             <div class="col-6">
-                <button type="button" class="btn  register-submit-btn margin-vertical-3 float-left">{{tRegister}}</button>
+                <button type="button" class="btn  register-submit-btn margin-vertical-3 float-left">{{user.register|trans}}</button>
                 <div class="clear-both"></div>
             </div>
         </div>

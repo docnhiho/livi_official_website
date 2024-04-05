@@ -15,14 +15,8 @@ class ResetPassSuccess extends \App\Base\ViewPublic{
     }
 
     protected function renderMain() {
-        $tUser = LangUtil::user();
         echo $this->templateHelper->getFromTemplateFile('user/reset_pass_success.html', [
-            'user_name' => $this->user->fieldName->getValue(),
-            'tResetPw' => $tUser->resetPw(),
-            'tResetPwHi' => $tUser->resetPwHi(),
-            'tResetPwSuccess' => $tUser->resetSuccessful(),
-            'tResetPwMoveToLogin' => $tUser->resetMoveToLogin(),
-            'tLogin' => $tUser->logIn(),
+            'user_name' => $this->user->fieldName->getValue()
         ]);
     }
 }

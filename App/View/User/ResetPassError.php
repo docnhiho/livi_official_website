@@ -13,12 +13,8 @@ class ResetPassError extends \App\Base\ViewPublic{
     }
 
     protected function renderMain() {
-        $tUser = LangUtil::user();
-        $tNotification = LangUtil::notification();
         echo $this->templateHelper->getFromTemplateFile('user/reset_pass_error.html', [
             'errors' => implode('<br>', $this->errors),
-            'tResetPw' => $tUser->resetPw(),
-            'tErrors' => $tNotification->anErrorOccurred(),
         ]);
     }
 }

@@ -61,7 +61,6 @@ abstract class ViewPublic extends View {
      * {@inheritDoc}
      */
     public function render() {
-        $tCommon = LangUtil::common();
         $this->setDefaultData();
         $this->init();
         $this->autoFillMetaData();
@@ -106,56 +105,15 @@ abstract class ViewPublic extends View {
         $headerUserArea = '';
         if (empty($this->userInfo)) {
             // no logged in
-            $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html', [
-                'tloginBtn' => $tCommon->loginBtn(),
-                'tloginHover' => $tCommon->loginHover(),
-            ]);
+            $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html');
         } else {
             // logged in
             $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_logged_in.html', [
                 'avatar'           => $this->userInfo['avatar_verysmall'],
-                'goto_admin_class' => $this->userInfo['role'] > 1 ? '' : 'hide',
-                'tprofileBtn' => $tCommon->profileBtn(),
-                'tmanagerBtn' => $tCommon->managerBtn(),
-                'tlogoutBtn' => $tCommon->logoutBtn(),
+                'goto_admin_class' => $this->userInfo['role'] > 1 ? '' : 'hide'
             ]);
         }
         echo $this->templateHelper->getFromTemplateFile('public.html', [
-            'tAddress' => $tCommon->footerAddress(),
-            'tAddressContent' => $tCommon->footerAddressContent(),
-            'tfooterBusiness' => $tCommon->footerBusiness(),
-            'tfooterRepresentative' => $tCommon->footerRepresentative(),
-            'tfooterPhoneNumber' => $tCommon->footerPhoneNumber(),
-            'tfooterAddressContent' => $tCommon->footerAddressContent(),
-            'tfooterBusinessContent' => $tCommon->footerBusinessContent(),
-            'tfooterRepresentativeContent' => $tCommon->footerRepresentativeContent(),
-            'tfooterPhoneNumberContent' => $tCommon->footerPhoneNumberContent(),
-            'tHome' => $tCommon->menuHome(),
-            'tContact' => $tCommon->menuContact(),
-            'tfooterAboutUs' => $tCommon->footerAboutUs(),
-            'tfooterTermsOfUse' => $tCommon->footerTermsOfUse(),
-            'tfooterPrivacyPolicy' => $tCommon->footerPrivacyPolicy(),
-            'tfooterContactFormName' => $tCommon->footerContactFormName(),
-            'tfooterContactFormEmail' => $tCommon->footerContactFormEmail(),
-            'tfooterContactFormContent' => $tCommon->footerContactFormContent(),
-            'tsendBtn' => $tCommon->sendBtn(),
-            'tMenuHome'=> $tCommon->menuHome(),
-            'tMenuService'=> $tCommon->menuService(),
-            'tMenuTechnology'=> $tCommon->menuTechnology(),
-            'tMenuTechnologyLvIntelligence'=> $tCommon->menuTechnologyLvIntelligence(),
-            'tMenuTechnologyIrEngine'=> $tCommon->menuTechnologyIrEngine(),
-            'tMenuRecruitment'=> $tCommon->menuRecruitment(),
-            'tMenuAddNews'=> $tCommon->menuAddNews(),
-            'tMenuBZItems'=> $tCommon->menuBZItems(),
-            'tMenuLiviLife'=> $tCommon->menuLiviLife(),
-            'tMenuNotice'=> $tCommon->menuNotice(),
-            'tMenuPdfSynthetic'=> $tCommon->menuPdfSynthetic(),
-            'tMenuContact'=> $tCommon->menuContact(),
-            'tSubMenuAIParking'=> $tCommon->subMenuAIParking(),
-            'tSubMenuELP'=> $tCommon->subMenuELP(),
-            'tSubMenuXtalab'=> $tCommon->subMenuXtalab(),
-            'tSubMenuBlog'=> $tCommon->subMenuBlog(),
-            'tSubMenuYoutube'=> $tCommon->subMenuYoutube(),
             'author'                => $this->metaData->author,
             'title'                 => $this->metaData->title,
             'dc_source'             => $this->metaData->dcSource,

@@ -10,27 +10,7 @@ use App\Helper\LangUtil;
 class ELP extends \App\Base\ViewPublic {
 
     protected function renderMain() {
-        $tService = LangUtil::service();
-        echo $this->templateHelper->getFromTemplateFile('service/elp.html',[
-            'tElpBannerText1' => $tService->elpBannerText1(),
-            'tElpBannerText2' => $tService->elpBannerText2(),
-            'tElpBannerRun1' => $tService->elpBannerRun1(),
-            'tElpBannerRun2' => $tService->elpBannerRun2(),
-            'tElpBannerRun3' => $tService->elpBannerRun3(),
-            'tElpFeature1' => $tService->elpFeature1(),
-            'tElpFeature2' => $tService->elpFeature2(),
-            'tElpFeature3' => $tService->elpFeature3(),
-            'tElpFeature4' => $tService->elpFeature4(),
-            'tElpAdvantageHeader1' => $tService->elpAdvantageHeader1(),
-            'tElpAdvantageHeader2' => $tService->elpAdvantageHeader2(),
-            'tElpAdvantageHeader3' => $tService->elpAdvantageHeader3(),
-            'tElpAdvantageHeader4' => $tService->elpAdvantageHeader4(),
-            'tElpAdvantageContent1' => $tService->elpAdvantageContent1(),
-            'tElpAdvantageContent2' => $tService->elpAdvantageContent2(),
-            'tElpAdvantageContent3' => $tService->elpAdvantageContent3(),
-            'tElpAdvantageContent4' => $tService->elpAdvantageContent4(),
-            'tTryIt' => $tService->tryIt(),
-        ]);
+        echo $this->templateHelper->getFromTemplateFile('service/elp.html');
     }
 
     protected function init() {

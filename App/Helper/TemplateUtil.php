@@ -13,4 +13,8 @@ class TemplateUtil extends \Core\Helper\Template{
         return __DIR__ . '/../View/template/';
     }
 
+    protected function translate(string $key): string {
+        return LangUtil::trans($key);
+    }
+
 }

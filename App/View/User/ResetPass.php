@@ -17,7 +17,6 @@ class ResetPass extends \App\Base\ViewPublic{
 
     protected function renderMain() {
         $errors = [];
-        $tUser = LangUtil::user();
         foreach ($this->errors as $errorItem){
             if (!is_array($errorItem)){
                 $errors[] = $errorItem;
@@ -30,14 +29,7 @@ class ResetPass extends \App\Base\ViewPublic{
         echo $this->templateHelper->getFromTemplateFile('user/reset_pass.html', [
             'user_name' => $this->user->fieldName->getValue(),
             'link' => UrlUtil::getFullUrl(),
-            'errors' => implode('<br>', $errors),
-            'tResetPw' => $tUser->resetPw(),
-            'tResetPwHi' => $tUser->resetPwHi(),
-            'tResetPwGreeting1' => $tUser->resetPwGreeting1(),
-            'tResetPwGreeting2' => $tUser->resetPwGreeting2(),
-            'tResetPwNewPw' => $tUser->resetPwNewPw(),
-            'tResetPwNewPwRepeat' => $tUser->resetPwNewPwRepeat(),
-            'tResetPwOKBtn' => $tUser->resetPwOKBtn(),
+            'errors' => implode('<br>', $errors)
         ]);
     }
 }

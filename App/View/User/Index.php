@@ -21,7 +21,6 @@ class Index extends \App\Base\ViewPublic {
         $registerDate = $registerDate->toString('[ngay]/[thang]/[nam]');
         $avatar = $currentUser->getAvatarThumb('small');
         $avatar = $currentUser->getAvatarByGender($avatar);
-        $tUser = LangUtil::user();
 
         echo $this->templateHelper->getFromTemplateFile('user/index.html', [
             'avatar'                 => $avatar,
@@ -34,23 +33,7 @@ class Index extends \App\Base\ViewPublic {
             'gender_female_selected' => $currentUser->fieldGender->getValue() == UserModel::VALUE_GENDER__FEMALE ? 'selected' : '',
             'phone'                  => $currentUser->fieldPhone->getValue(),
             'email'                  => $currentUser->fieldEmail->getValue(''),
-            'address'                => $currentUser->fieldAddress->getValue(''),
-            'tPublicPage'            => $tUser->profilePublicPage(),
-            'tRole'                  => $tUser->profileRole(),
-            'tParticipationTime'     => $tUser->participationTime(),
-            'tEditProfile'           => $tUser->profileEdit(),
-            'tFullName'              => $tUser->fullName(),
-            'tGender'                => $tUser->gender(),
-            'tGenderF'               => $tUser->genderF(),
-            'tGenderM'               => $tUser->genderM(),
-            'tBirthday'              => $tUser->birthday(),
-            'tPhone'                 => $tUser->phoneNumber(),
-            'tEmail'                 => $tUser->emailUser(),
-            'tAddress'               => $tUser->addressUser(),
-            'tChangePw'              => $tUser->profileChangeThePw(),
-            'tOldPw'                 => $tUser->profileOldPw(),
-            'tNewPw'                 => $tUser->profileNewPw(),
-            'tUpdateBtn'             => $tUser->profileUpdateBtn(),
+            'address'                => $currentUser->fieldAddress->getValue('')
         ]);
     }
 

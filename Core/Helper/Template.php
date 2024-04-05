@@ -14,13 +14,28 @@ abstract class Template{
      * Trả về text sau khi thay thế dữ liệu từ một text mẫu.
      * 
      * @param string $template Dữ liệu mẫu. <br> Tất cả các key giữ chỗ sẽ được escape html thành chuỗi html entity, nếu muốn giữ nguyên giá trị, truyền vào key dạng key|html
-     * @param array $array_replace Dữ liệu thay thế. key => value.
+     * @param array $placeholders Dữ liệu thay thế. key => value.
      * @return string|null -String: khi quá trình thay thế thành công<br>-null: Dữ liệu thay thế được truyền vào không phải là một mảng.
      */
-    public function getFromTemplate($template, array $array_replace = []): string {
+    public function getFromTemplate($template, array $placeholders = []): string {
         //$template = $this->parseForeachs($template);
+        // Detect translations in the template, then add data to placeholder
+        $search = [];
         $trans = [];
-        foreach ($array_replace as $key => $value){
+        preg_match_all('/\{\{([^{}]*\|trans[^{}]*)\}\}/', $template, $search);
+        if (!empty($search) && !empty($search[1])){
+            foreach ($search[1] as $keyInTemplate){
+                $keyInTemplateParts = explode('|', $keyInTemplate, 2);
+                $keyToTranslate = $keyInTemplateParts[0];
+                $placeHolderTranslate = str_replace('|trans', '', $keyInTemplate);
+                $trans['{{' . $keyInTemplate . '}}'] = '{{' . $placeHolderTranslate . '}}';
+                $placeholders[$placeHolderTranslate] = $this->translate($keyToTranslate);
+            }
+            $template = strtr($template, $trans);
+        }
+
+        $trans = [];
+        foreach ($placeholders as $key => $value){
             $keyPreg = preg_quote($key);
             $search = [];
             preg_match_all('/{{' . $keyPreg. '(\|html)*}}/', $template, $search);
@@ -64,7 +79,7 @@ abstract class Template{
         return file_get_contents($this->templateFolder . $file);
     }
 
-    protected abstract function getTemplateFolder(): string;
+    protected abstract function translate(string $key): string;
     
     private function parseForeachs(string $input): string {
         $foreachs = [];

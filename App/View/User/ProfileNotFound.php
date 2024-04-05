@@ -9,13 +9,7 @@ use App\Helper\LangUtil;
 
 class ProfileNotFound extends \App\Base\ViewPublic {
     protected function renderMain() {
-        $tUser = LangUtil::user();
-        echo $this->templateHelper->getFromTemplateFile('user/profileNotFound.html', [
-            'tProfileNotFound1' => $tUser->ProfileNotFound1(),
-            'tProfileNotFound2' => $tUser->ProfileNotFound2(),
-            'tProfileNotFound3' => $tUser->ProfileNotFound3(),
-            'tProfileNotFound4' => $tUser->ProfileNotFound4(),
-        ]);
+        echo $this->templateHelper->getFromTemplateFile('user/profileNotFound.html');
     }
 
     protected function init() {

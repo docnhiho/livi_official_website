@@ -68,8 +68,8 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         $this->fieldGender = $this->sf::number('m_gender', 'Gender')
             ->setNullAble(false)
             ->setEnum([
-                self::VALUE_GENDER__MALE   => $this->tNotification->userModeGenderMale(),
-                self::VALUE_GENDER__FEMALE => $this->tNotification->userModeGenderFemale()
+                self::VALUE_GENDER__MALE   => LangUtil::trans('notification.userModeGenderMale'),
+                self::VALUE_GENDER__FEMALE => LangUtil::trans('notification.userModeGenderFemale')
             ])
             ->createField();
 
@@ -98,16 +98,16 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         $this->fieldRole = $this->sf::number('m_role', 'Role')
             ->setNullAble(false)
             ->setEnum([
-                self::VALUE_ROLE__USER      => $this->tNotification->userModeRoleMember(),
-                self::VALUE_ROLE__ASSISTANT => $this->tNotification->userModeRoleCollaborator(),
-                self::VALUE_ROLE__ADMIN     => $this->tNotification->userModeRoleAdmin()
+                self::VALUE_ROLE__USER      => LangUtil::trans('notification.userModeRoleMember'),
+                self::VALUE_ROLE__ASSISTANT => LangUtil::trans('notification.userModeRoleCollaborator'),
+                self::VALUE_ROLE__ADMIN     => LangUtil::trans('notification.userModeRoleAdmin')
             ])
             ->createField();
 
         $this->fieldLock = $this->sf::number('m_lock', 'Lock user')
             ->setEnum([
-                self::VALUE_LOCK__NO  => $this->tNotification->userModeStatusAvailable(),
-                self::VALUE_LOCK__YES => $this->tNotification->userModeStatusLocked()
+                self::VALUE_LOCK__NO  => LangUtil::trans('notification.userModeStatusAvailable'),
+                self::VALUE_LOCK__YES => LangUtil::trans('notification.userModeStatusLocked')
             ])
             ->createField();
     }
@@ -123,12 +123,12 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
 
         // Check duplicate user
         if ($this->isDuplicateUserName()) {
-            $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeUsernameExisted();
+            $errors[$this->fieldUsername->schema()->name][] = LangUtil::trans('notification.userModeUsernameExisted');
             return false;
         }
 
         if ($this->isDuplicateEmail()) {
-            $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeEmailExisted();
+            $errors[$this->fieldUsername->schema()->name][] = LangUtil::trans('notification.userModeEmailExisted');
             return false;
         }
         // encrypt password
@@ -146,7 +146,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
         if (!$oldUser->isEmpty()) {
             if ($this->fieldEmail->isSettedValue() && $oldUser->fieldEmail->getValue() != $this->fieldEmail->getValue()) {
                 if ($this->isDuplicateEmail()) {
-                    $errors[$this->fieldUsername->schema()->name][] = $this->tNotification->userModeEmailExisted();
+                    $errors[$this->fieldUsername->schema()->name][] = LangUtil::trans('notification.userModeEmailExisted');
                     return false;
                 }
             }
@@ -202,7 +202,7 @@ class UserModel extends \App\Base\Model implements \App\Base\Model\Part\AvatarIF
             if ($this->db->getErrorText() != '') {
                 $errors['dbError'] = [$this->db->getErrorText()];
             } else {
-                $errors['usernameOrPassword'] = [$this->tNotification->userModeAccountIncorrect()];
+                $errors['usernameOrPassword'] = [LangUtil::trans('notification.userModeAccountIncorrect')];
             }
 
             return false;

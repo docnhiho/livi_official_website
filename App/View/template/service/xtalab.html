@@ -4,10 +4,10 @@
             <div class="xtalab-banner-main">
                 <div class="xtalab-banner-content">
                     <h2 class="textColor-dark xtalab-banner-content-head">
-                        {{tXtalabBannerHeaderHTML|html}}
+                        {{service.xtalabBannerHeaderHTML||trans|html}}
                     </h2>
                     <p class="textColor-dark xtalab-banner-content-detail">
-                        {{tXtalabBannerContentHTML|html}}
+                        {{service.xtalabBannerContentHTML||trans|html}}
                     </p>
                 </div>
                 <div class="xtalab-banner-microscope">
@@ -20,7 +20,7 @@
             </div>
             <div class="align-center xtalab-banner-btn">
                 <a href="https://youtu.be/48brSrFzYdc?si=mtFkKUwRn6-F4aGo" target="_blank">
-                    <span class="btn">{{tXtalabVideoDemo}}</span>
+                    <span class="btn">{{service.xtalabVideoDemo||trans}}</span>
                 </a>
             </div>
         </div>
@@ -30,10 +30,10 @@
             <div class="xtalab-feature-header">
                 <span class="myicon myicon-infinity textColor-dark xtalab-feature-header-icon"></span>
                 <h2 class="textColor-dark margin-bottom-5">
-                    {{tXtalabFeatureHeader1}}
+                    {{service.xtalabFeatureHeader1||trans}}
                 </h2>
                 <p>
-                    {{tXtalabFeatureHeader2HTML|html}}
+                    {{service.xtalabFeatureHeader2HTML||trans|html}}
                 </p>
             </div>
             <div class="xtalab-feature-content">
@@ -43,11 +43,11 @@
                             <p class="myicon myicon-target xtalab-feature-content-item-icon"></p>
                             <p class="xtalab-feature-content-item-title">
                                 <b class="textColor-light">
-                                    {{tXtalabFeatureItemTitle1}}
+                                    {{service.xtalabFeatureItemTitle1||trans}}
                                 </b>
                             </p>
                             <p class="textColor-dark xtalab-feature-content-item-main">
-                                {{tXtalabFeatureItemContent1HTML|html}}
+                                {{service.xtalabFeatureItemContent1HTML||trans|html}}
                             </p>
                         </div>
                     </div>
@@ -56,11 +56,11 @@
                             <p class="myicon myicon-stars xtalab-feature-content-item-icon"></p>
                             <p class="xtalab-feature-content-item-title">
                                 <b class="textColor-light">
-                                    {{tXtalabFeatureItemTitle2}}
+                                    {{service.xtalabFeatureItemTitle2||trans}}
                                 </b>
                             </p>
                             <p class="textColor-dark xtalab-feature-content-item-main">
-                                {{tXtalabFeatureItemContent2HTML|html}}
+                                {{service.xtalabFeatureItemContent2HTML||trans|html}}
                             </p>
                         </div>
                     </div>
@@ -69,11 +69,11 @@
                             <p class="myicon myicon-eye xtalab-feature-content-item-icon"></p>
                             <p class="xtalab-feature-content-item-title">
                                 <b class="textColor-light">
-                                    {{tXtalabFeatureItemTitle3}}
+                                    {{service.xtalabFeatureItemTitle3||trans}}
                                 </b>
                             </p>
                             <p class="textColor-dark xtalab-feature-content-item-main">
-                                {{tXtalabFeatureItemContent3HTML|html}}
+                                {{service.xtalabFeatureItemContent3HTML||trans|html}}
                             </p>
                         </div>
                     </div>
@@ -82,11 +82,11 @@
                             <p class="myicon myicon-light xtalab-feature-content-item-icon"></p>
                             <p class="xtalab-feature-content-item-title">
                                 <b class="textColor-light">
-                                    {{tXtalabFeatureItemTitle4}}
+                                    {{service.xtalabFeatureItemTitle4||trans}}
                                 </b>
                             </p>
                             <p class="textColor-dark xtalab-feature-content-item-main">
-                                {{tXtalabFeatureItemContent4HTML|html}}
+                                {{service.xtalabFeatureItemContent4HTML||trans|html}}
                             </p>
                         </div>
                     </div>
@@ -95,11 +95,11 @@
                             <p class="myicon myicon-plane xtalab-feature-content-item-icon"></p>
                             <p class="xtalab-feature-content-item-title">
                                 <b class="textColor-light">
-                                    {{tXtalabFeatureItemTitle5}}
+                                    {{service.xtalabFeatureItemTitle5||trans}}
                                 </b>
                             </p>
                             <p class="textColor-dark xtalab-feature-content-item-main">
-                                {{tXtalabFeatureItemContent5HTML|html}}
+                                {{service.xtalabFeatureItemContent5HTML||trans|html}}
                             </p>
                         </div>
                     </div>
@@ -111,7 +111,7 @@
         <div class="max-width-page">
             <div class="xtalab-type-header">
                 <h2 class="textColor-dark">
-                    {{tXtalabType}}
+                    {{service.xtalabType||trans}}
                 </h2>
             </div>
 
@@ -124,7 +124,7 @@
                         <foreignObject x="15%" y="40%" width="70%" height="100%" dominant-baseline="middle"
                                        text-anchor="middle" class="textColor-dark">
                             <p class="xtalab-type-content-item-text textColor-dark" xmlns="http://www.w3.org/1999/xhtml">
-                                {{tXtalabTypeContent1}}
+                                {{service.xtalabTypeContent1||trans}}
                             </p>
                         </foreignObject>
                     </svg>
@@ -136,7 +136,7 @@
                         <foreignObject x="15%" y="40%" width="70%" height="100%" dominant-baseline="middle"
                                        text-anchor="middle">
                             <p xmlns="http://www.w3.org/1999/xhtml" class="xtalab-type-content-item-text textColor-white">
-                                {{tXtalabTypeContent2}}
+                                {{service.xtalabTypeContent2||trans}}
                             </p>
                         </foreignObject>
                     </svg>

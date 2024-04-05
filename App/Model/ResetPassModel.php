@@ -38,7 +38,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldEmail->setValue($email);
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()) {
-            $errors = [$this->tNotification->resetPwEmailNoExist()];
+            $errors = [LangUtil::trans('notification.resetPwEmailNoExist')];
             return false;
         }
         // Check if exists information before
@@ -47,7 +47,7 @@ class ResetPassModel extends \App\Base\Model {
         $resetPassModel = $resetPassModel->findOne();
 
         if (!$resetPassModel->isEmpty()) {
-            $errors = [$this->tNotification->resetPwRequestBeSentBefore()];
+            $errors = [LangUtil::trans('notification.resetPwRequestBeSentBefore')];
             return false;
         }
 
@@ -59,7 +59,7 @@ class ResetPassModel extends \App\Base\Model {
         $this->fieldToken->setValue($token);
         $this->fieldTime->setValue(time());
         if (!$this->add()) {
-            $errors = [$this->tNotification->anErrorOccurredFull()];
+            $errors = [LangUtil::trans('notification.anErrorOccurredFull')];
             return false;
         }
 
@@ -71,7 +71,7 @@ class ResetPassModel extends \App\Base\Model {
         // Check record exist
         $resetPass = $this->findOne($errors, [$this->fieldIdUser]);
         if ($resetPass->isEmpty()){
-            $errors = [$this->tNotification->resetPwRequestNotFound()];
+            $errors = [LangUtil::trans('notification.resetPwRequestNotFound')];
             return $userModel;
         }
         $token = $this->fieldToken->getValue();
@@ -79,14 +79,14 @@ class ResetPassModel extends \App\Base\Model {
 
         // Check time is in 1 hour
         if (time() - $this->fieldTime->getValue() > 60 * 60){
-            $errors = [$this->tNotification->resetPwRequestOverTime()];
+            $errors = [LangUtil::trans('notification.resetPwRequestOverTime')];
             $this->delete();
             return $userModel;
         }
 
         // Check token is correct
         if ($token != $this->fieldToken->getValue()){
-            $errors = [$this->tNotification->resetPwIncorrectToken()];
+            $errors = [LangUtil::trans('notification.resetPwIncorrectToken')];
             if ($this->fieldNumcheck->getValue() >= 3){
                 $this->delete();
             } else{
@@ -103,7 +103,7 @@ class ResetPassModel extends \App\Base\Model {
         $userModel->fieldId->setValue($this->fieldIdUser->getValue());
         $userModel = $userModel->findOne();
         if ($userModel->isEmpty()){
-            $errors = [$this->tNotification->resetPwUserNotFound()];
+            $errors = [LangUtil::trans('notification.resetPwUserNotFound')];
             $this->delete();
             return $userModel;
         }

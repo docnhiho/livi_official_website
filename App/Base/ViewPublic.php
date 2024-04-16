@@ -8,7 +8,6 @@ use App\Base\View\PageSetting as PageSetting;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
 use App\Helper\TimeUtil as TimeUtil;
-use App\Helper\LangUtil;
 
 /**
  * Customize the public view for this website.

@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Helper\LangUtil;
 use App\Model\ContactFormModel as ContactFormModel;
 use App\Helper\ApiResultUtil as ApiResult;
 
@@ -17,7 +18,7 @@ class CommonAPIController extends \App\Base\Controller\APIController {
     }
     
     public function addContactForm() {
-        $this->api->msg = $this->tNotification->addedSuccessfully();
+        $this->api->msg = LangUtil::trans('notification.addedSuccessfully');
         $contactFormModel = new ContactFormModel();
         $contactFormModel->fieldIdUser->setValue(empty($this->userInfo) ? -1: $this->userInfo['id']);
         $contactFormModel->fieldEmail->setValue($this->rawJson['email']);
@@ -27,7 +28,7 @@ class CommonAPIController extends \App\Base\Controller\APIController {
         $ret = $contactFormModel->add($errors);
 
         if ($ret !== true) {
-            $this->api->setNG($this->tNotification->addFailed());
+            $this->api->setNG(LangUtil::trans('notification.addFailed'));
             $this->api->data = [
                 'errors' => $errors
             ];

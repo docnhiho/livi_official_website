@@ -10,11 +10,7 @@ use App\Helper\LangUtil;
 class Notfound extends \App\Base\ViewPublic {
 
     protected function renderMain() {
-        $tNotFound = LangUtil::common();
-        echo $this->templateHelper->getFromTemplateFile('errors/notfound.html', [
-            'tNotFound' => $tNotFound->notFound(),
-            'tNotFoundBack' => $tNotFound->notFoundBackHome(),
-        ]);
+        echo $this->templateHelper->getFromTemplateFile('errors/notfound.html');
     }
 
     protected function init() {

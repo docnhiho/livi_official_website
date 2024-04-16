@@ -1,12 +1,14 @@
 (function ($) {
-    var login = function () {
-        var self = this;
+    let login = function (translateData) {
+        let self = this;
         this.ajaxUtil = new ajaxCaller();
+        let langSelected = $('#pageSetting').data('lang');
+        let tDataSelected = translateData[langSelected];
 
         this.forgetPasswordSend = function(){
             var email = $('.login-forgetPassword-data').val();
             if (email == ''){
-                addDialog('An error has occurred!', 'Please enter the email associated with your account.');
+                addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
                 return false;
             }
             this.ajaxUtil
@@ -17,14 +19,14 @@
                     email: email
                 })
                 .setBeforeSend(function(){
-                    $('#login-forgetPassword-form').text('Processing, please wait...');
+                    $('#login-forgetPassword-form').text(tDataSelected['notification']['forgetPwInProcess']);
                 })
                 .setSuccess(function(result){
                     result = JSON.parse(result);
                     if (result.status == 'NG'){
                         $('#login-forgetPassword-form').html(result.data.errors.join('<br>'));
                     } else {
-                        $('#login-forgetPassword-form').text('Password reset information has been sent successfully, please check your email and follow the instructions.');
+                        $('#login-forgetPassword-form').text(tDataSelected['notification']['resetPwRequireSent']);
                     }
                 })
                 .ajaxCall();
@@ -32,11 +34,11 @@
 
         // catch event
         $('.login-forgetPassword').click(function () {
-            addDialog("Forget password", ""
+            addDialog(tDataSelected['user']['logInForgetPwBtn'], ""
                     + "<div id='login-forgetPassword-form'>"
-                    + "    <p class='margin-bottom-3'>Enter email:</p>"
+                    + "    <p class='margin-bottom-3'>"+ tDataSelected['notification']['forgetPwFormEnterEmail'] +"</p>"
                     + "    <input type='email' class='login-forgetPassword-data'>"
-                    + "    <button type='button' class='btn float-right margin-vertical-3' id='login-forgetPassword-btn-send'>Next</button>"
+                    + "    <button type='button' class='btn float-right margin-vertical-3' id='login-forgetPassword-btn-send'>"+ tDataSelected['user']['registerNextBtn'] +"</button>"
                     + "</div>");
             $("#login-forgetPassword-btn-send").click(function(){
                 self.forgetPasswordSend();
@@ -56,7 +58,7 @@
                     password: password
                 },
                 error: function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
+                    addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
                 },
                 success: function (result) {
                     result = JSON.parse(result);
@@ -74,7 +76,7 @@
                                 errorArray.push(result.data.errors.usernameOrPassword[i]);
                             }
                         }
-                        addDialog('An error has occurred!', errorArray.join("<br>"));
+                        addDialog(tDataSelected['notification']['anErrorOccurred'], errorArray.join("<br>"));
                     } else {
                         window.location.href = "";
                     }
@@ -83,6 +85,12 @@
         });
     };
     $(document).ready(function () {
-        new login();
+        getTrans(['notification', 'user'])
+            .then(function(result){
+                new login(result.data);
+            })
+            .catch(function (e) {
+                console.log(e);
+            })
     });
 })($);

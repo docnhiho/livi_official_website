@@ -1,6 +1,9 @@
 (function ($) {
-    var user = function () {
+    var user = function (translateData) {
         var self = this;
+        let langSelected = $('#pageSetting').data('lang');
+        let tDataSelected = translateData[langSelected];
+
 
         $('.user-page #user-edit-btn').click(function () {
             var idUser = $('.user-page #user-edit-id').val();
@@ -11,8 +14,6 @@
             var passNew = $('.user-page #user-edit-password-new').val();
             var phone = $('.user-page #user-edit-phone').val();
             var email = $('.user-page #user-edit-email').val();
-            var provine = $('.user-page #user-edit-provine').val();
-//            var provine = 14;
             var address = $('.user-page #user-edit-address').val();
 
 
@@ -34,7 +35,7 @@
                         "address": address
                     })
                     .setError(function () {
-                        addDialog('An error has occurred!', 'Please try again later.');
+                        addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
                     })
                     .setSuccess(function (result) {
                         result = JSON.parse(result);
@@ -81,9 +82,9 @@
                                     errorArray.push(result.data.errors.m_address[i]);
                                 }
                             }
-                            addDialog('An error has occurred!', errorArray.join("<br>"));
+                            addDialog(tDataSelected['notification']['anErrorOccurred'], errorArray.join("<br>"));
                         } else {
-                            showMessage("Successfully updated!").msgSuccess();
+                            showMessage(tDataSelected['notification']['updatedSuccessfully']).msgSuccess();
                         }
                     })
                     .ajaxCall();
@@ -104,13 +105,13 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     const result = e.target.result;
-                    addDialog("Update profile picture", ""
+                    addDialog(tDataSelected['user']['profileAvtUpdate'], ""
                             + "<div class='user-preview-new-avatar'>"
                             + "<img src=" + result + " alt='New Avatar' class='user-preview-new-avatar-img '/>"
                             + "</div>"
                             + "<div class='align-center'>"
-                            + "<button class='btn btn-colorNegative margin-right-3 use-updata-new-avatar-cancel'>Cancel</button>"
-                            + "<button class='btn  margin-left-3 use-updata-new-avatar-save'>Save</button>"
+                            + "<button class='btn btn-colorNegative margin-right-3 use-updata-new-avatar-cancel'>"+ tDataSelected['notification']['cancel'] +"</button>"
+                            + "<button class='btn  margin-left-3 use-updata-new-avatar-save'>"+ tDataSelected['notification']['save'] +"</button>"
                             + "</div>"
                             );
 
@@ -130,12 +131,12 @@
                                     "avatar": result
                                 })
                                 .setError(function () {
-                                    addDialog('An error has occurred!', 'Please try again later.');
+                                    addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
                                 })
                                 .setSuccess(function (resultReceive) {
                                     resultReceive = JSON.parse(resultReceive);
                                     if (resultReceive.status === "NG") {
-                                        addDialog('An error has occurred!', 'Updating profile picture failed, please try again.');
+                                        addDialog(tDataSelected['notification']['anErrorOccurred'],tDataSelected['user']['profileUpdateFailed']);
                                     } else {
                                         window.location.href = "user";
                                     }
@@ -152,6 +153,12 @@
 
     };
     $(document).ready(function () {
-        new user();
+        getTrans(['service'])
+            .then(function (result) {
+                new user(result.data);
+            })
+            .catch(function (e) {
+                console.log(e);
+            })
     });
 })($);

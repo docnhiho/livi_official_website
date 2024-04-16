@@ -38,18 +38,18 @@ dialogOption = function () {
 
 function addDialog(title, content, option = new dialogOption()) {
     var dialogStr = ''
-            + '<div class="common-dialog active">'
-            + '    <div class="common-dialog-popup-box">'
-            + '        <div class="common-dialog-popup">'
-            + '            <div class="common-dialog-title">'
-            + '                <span class="common-dialog-title-text"></span>'
-            + '                <span class="myicon myicon-xmark-circle float-right common-dialog-cancel">'
-            + '                <div class="clear-both"></div>'
-            + '            </div>'
-            + '            <div class="common-dialog-content margin-vertical-5"></div>'
-            + '        </div>'
-            + '    </div>'
-            + '</div>';
+        + '<div class="common-dialog active">'
+        + '    <div class="common-dialog-popup-box">'
+        + '        <div class="common-dialog-popup">'
+        + '            <div class="common-dialog-title">'
+        + '                <span class="common-dialog-title-text"></span>'
+        + '                <span class="myicon myicon-xmark-circle float-right common-dialog-cancel">'
+        + '                <div class="clear-both"></div>'
+        + '            </div>'
+        + '            <div class="common-dialog-content margin-vertical-5"></div>'
+        + '        </div>'
+        + '    </div>'
+        + '</div>';
 
     var dialog = $(dialogStr);
     dialogs.push(dialog);
@@ -103,6 +103,7 @@ function closeDialog() {
     var dialog = dialogs.pop();
     dialog.remove();
 }
+
 // End for dialog
 
 function ajaxCaller() {
@@ -111,9 +112,12 @@ function ajaxCaller() {
     this.method = "get";
     this.contentType = "";
     this.data = {};
-    this.beforeSend = function () {};
-    this.error = function () {};
-    this.success = function () {};
+    this.beforeSend = function () {
+    };
+    this.error = function () {
+    };
+    this.success = function () {
+    };
 
     // Get new instance to perform new ajax request
     this.reset = function () {
@@ -174,37 +178,37 @@ function ajaxCaller() {
 }
 
 //show message
-function showMessageItem(msg){
+function showMessageItem(msg) {
     var self = this;
     this.container = $('#showMsg-main');
     this.msgItem = $(''
         + '<div class="showMsg-item-box">'
         + '    <div class="showMsg-item margin-bottom-2">'
-        + '        <span class="msg-content" >'+msg+'</span>'
+        + '        <span class="msg-content" >' + msg + '</span>'
         + '    </div>'
         + '</div>');
 
-    this.msgError = function(){
+    this.msgError = function () {
         this.msgItem.find('.showMsg-item').prepend('<span class="myicon myicon-xmark-circle msg-icon msg-error"></span>');
         this.container.append(this.msgItem);
     };
-    this.msgSuccess = function(){
+    this.msgSuccess = function () {
         this.msgItem.find('.showMsg-item').prepend('<span class="myicon myicon-check msg-icon msg-success"></span>');
         this.container.append(this.msgItem);
     };
-    this.msgNotification = function(){
+    this.msgNotification = function () {
         this.msgItem.find('.showMsg-item').prepend('<span class="myicon myicon-info msg-icon msg-notif"></span>');
         this.container.append(this.msgItem);
     };
 
-    setTimeout(function(){
+    setTimeout(function () {
         self.msgItem.remove();
-    },3000);
+    }, 3000);
     return this;
 };
 showMessageItem = showMessageItem.bind({});
 
-function showMessage(msg){
+function showMessage(msg) {
     return new showMessageItem(msg);
 }
 
@@ -372,29 +376,49 @@ function timeUtil() {
         const now = new Date();
         const duration = Math.floor((now - date) / 1000); // seconds
         if (duration < 60) {
-            return duration + " giây trước";
+            return duration + " seconds ago";
         }
         const minutes = Math.floor(duration / 60);
         if (minutes < 60) {
-            return minutes + " phút trước";
+            return minutes + " minutes ago";
         }
         const hours = Math.floor(minutes / 60);
         if (hours < 24) {
-            return hours + " giờ trước";
+            return hours + " hours ago";
         }
         const days = Math.floor(hours / 24);
         if (days < 30) {
-            return days + " ngày trước";
+            return days + " day ago";
         }
         const months = Math.floor(days / 30);
         if (months < 12) {
-            return months + " tháng trước";
+            return months + " month ago";
         }
         const years = Math.floor(months / 12);
-        return years + " năm trước";
+        return years + " year ago";
     };
 }
 
+function getTrans(modulesArray) {
+    return new Promise(function (resolve, reject) {
+        var ajaxUtil = new ajaxCaller();
+        ajaxUtil.setUrl('webAPI/getTrans?modules=' + modulesArray.join(","))
+            .setMethod('GET')
+            .setContentType('application/json')
+            .setError(function () {
+                reject('An error has occurred, Please try again later.');
+            })
+            .setSuccess(function (result) {
+                result = JSON.parse(result);
+                if (result.status === "NG") {
+                    reject("Get translate data failed!");
+                } else {
+                    resolve(result);
+                }
+            })
+            .ajaxCall();
+    });
+}
 (function ($) {
     /*
      * Check all checkbox or radio
@@ -436,7 +460,7 @@ function timeUtil() {
 
     /**
      * Bind the event when the file of input[type=file] has been selected by user
-     * @param callback cbOnCompleted(result, element) the function that run after loaded file(s), with params:  
+     * @param callback cbOnCompleted(result, element) the function that run after loaded file(s), with params:
      * - result: information of file(s)
      * - element: current input[type=file]
      * @returns void
@@ -465,7 +489,7 @@ function timeUtil() {
                             if (result.size > maxSize) {
                                 result.validateErrors.push({
                                     code: 'max-size',
-                                    msg: 'Dữ liệu tải lên vượt quá kích thước giới hạn (' + numberWithCommas(maxSize) + ' Bytes)'
+                                    msg: 'Uploaded data exceeds size limit (' + numberWithCommas(maxSize) + ' Bytes)'
                                 });
                             }
                         }
@@ -481,14 +505,14 @@ function timeUtil() {
                                 if (supportedMineType.indexOf(result.type) == -1) {
                                     result.validateErrors.push({
                                         code: 'type',
-                                        msg: 'File type không hợp lệ (chỉ file hình ảnh png, jpg được chấp nhận)'
+                                        msg: 'Invalid file type (only png, jpg image files are accepted)'
                                     });
                                 } else {
                                     var image = new Image();
                                     image.onerror = function () {
                                         result.validateErrors.push({
                                             code: 'content',
-                                            msg: 'Nội dung hình ảnh không hợp lệ'
+                                            msg: 'Invalid image content'
                                         });
                                         cbOnCompleted(result, self);
                                     };
@@ -585,8 +609,11 @@ function timeUtil() {
 
 // Init the data and event
 (function () {
-    var common = function () {
+    var common = function (translateData) {
         var self = this;
+        let langSelected = $('#pageSetting').data('lang');
+        let tDataSelected = translateData[langSelected];
+        console.log(tDataSelected);
         this.selectors = {
             quickContactForm: $('footer .footer-quickContact'),
             quickContactName: $('footer .footer-quickContact-name'),
@@ -608,15 +635,15 @@ function timeUtil() {
                     if (gaID != '') {
                         console.log('load GA');
                         $('body').append(''
-                                + '<script async src="https://www.googletagmanager.com/gtag/js?id=' + gaID + '"></script>'
-                                + '<script>'
-                                + '    window.dataLayer = window.dataLayer || [];'
-                                + '    function gtag(){dataLayer.push(arguments);}'
-                                + '    gtag("js", new Date());'
+                            + '<script async src="https://www.googletagmanager.com/gtag/js?id=' + gaID + '"></script>'
+                            + '<script>'
+                            + '    window.dataLayer = window.dataLayer || [];'
+                            + '    function gtag(){dataLayer.push(arguments);}'
+                            + '    gtag("js", new Date());'
 
-                                + '    gtag("config", "' + gaID + '");'
-                                + '</script>'
-                                );
+                            + '    gtag("config", "' + gaID + '");'
+                            + '</script>'
+                        );
                     }
                 }
             }
@@ -630,80 +657,77 @@ function timeUtil() {
             var content = self.selectors.quickContactContent.val();
             var fromLink = window.location.href;
             this.ajaxUtil.reset()
-                    .setUrl('CommonAPI/addContactForm')
-                    .setMethod('post')
-                    .setData({
-                        "name": name,
-                        "email": email,
-                        "content": content,
-                        "from_link": fromLink,
-                    })
-                    .setError(function () {
-                        alert('Can not send data, please try again!');
-                    })
-                    .setSuccess(function (data) {
-                        self.selectors.quickContactName.val("");
-                        self.selectors.quickContactEmail.val("");
-                        self.selectors.quickContactContent.val("");
-                        addDialog('Contact', 'Your contact information has been updated into the system<br>We will contact you as soon as possible.');
-                    })
-                    .ajaxCall();
+                .setUrl('CommonAPI/addContactForm')
+                .setMethod('post')
+                .setData({
+                    "name": name,
+                    "email": email,
+                    "content": content,
+                    "from_link": fromLink,
+                })
+                .setError(function () {
+                    alert(tDataSelected['notification']['sendQuestionFail']);
+                })
+                .setSuccess(function (data) {
+                    self.selectors.quickContactName.val("");
+                    self.selectors.quickContactEmail.val("");
+                    self.selectors.quickContactContent.val("");
+                    addDialog(tDataSelected['common']['menuContact'], tDataSelected['notification']['sendQuestionSuccessful']);
+                })
+                .ajaxCall();
 
         };
-        this.zoomText = function (zoomIndex){
-            if (zoomIndex == 0){
+        this.zoomText = function (zoomIndex) {
+            if (zoomIndex == 0) {
                 $('.header-zoomText .shrinkText').addClass('disabledIcon');
-                $('html').css('font-size','0.875rem');
-            }
-            else if (zoomIndex == 1){
+                $('html').css('font-size', '0.875rem');
+            } else if (zoomIndex == 1) {
                 $('.header-zoomText .shrinkText').removeClass('disabledIcon');
-                $('html').css('font-size','1rem');
+                $('html').css('font-size', '1rem');
                 $('.service-aiParking-feature-item').css('height', '300px');
-            }
-            else if (zoomIndex == 2){
+            } else if (zoomIndex == 2) {
                 $('.header-zoomText .enlargeText').removeClass('disabledIcon');
-                $('html').css('font-size','1.25rem');
+                $('html').css('font-size', '1.25rem');
                 $('.service-aiParking-feature-item').css('height', '350px');
-            }
-            else if (zoomIndex == 3){
+            } else if (zoomIndex == 3) {
                 $('.header-zoomText .enlargeText').addClass('disabledIcon');
-                $('html').css('font-size','1.5rem');
+                $('html').css('font-size', '1.5rem');
                 $('.service-aiParking-feature-item').css('height', '450px');
             }
         }
 
         // Events
         var zoomIndex = 1;
-        $('.header-zoomText .shrinkText').click(function (){
-            if(zoomIndex>0){
+        $('.header-zoomText .shrinkText').click(function () {
+            if (zoomIndex > 0) {
                 zoomIndex--;
                 self.zoomText(zoomIndex);
             }
         });
-        $('.header-zoomText .enlargeText').click(function (){
-            if(zoomIndex<3){
+        $('.header-zoomText .enlargeText').click(function () {
+            if (zoomIndex < 3) {
                 zoomIndex++;
                 self.zoomText(zoomIndex);
             }
         });
-        $('.header-item-menu').click(function (){
+        $('.header-item-menu').click(function () {
             let menuActive = $(this).data("menu-key");
             localStorage.setItem("menuActive", menuActive);
         });
-        $('.header-logo-area').click(function (){
+        $('.header-logo-area').click(function () {
             localStorage.setItem("menuActive", "home");
         });
 
         var menuActive = localStorage.getItem("menuActive");
         if (menuActive !== null) {
-            $(".header-item-menu").each(function() {
+            $(".header-item-menu").each(function () {
                 if ($(this).data("menu-key") == menuActive) {
                     $(this).addClass("active");
                 }
             });
         }
         //translate
-        $('.header-lang .translate-icon').click(function (){
+        $('.header-lang .translate-icon').click(function () {
             $('.header-lang .lang-area').toggleClass('hide');
         });
 
@@ -743,7 +767,7 @@ function timeUtil() {
             if (!popupUser.is(e.target) && popupUser.has(e.target).length === 0) {
                 popupUser.removeClass('active');
             }
-            
+
             if (!popupMenu.is(e.target) && popupMenu.has(e.target).length === 0) {
                 popupMenu.removeClass('active');
                 btnTop.removeClass('header-menu-btnshow-top-dynamic');
@@ -752,7 +776,16 @@ function timeUtil() {
                 pageCover.removeClass('active');
             }
         });
-
+        // Fast contact
+        if (langSelected == "ko"){
+            $('.public-fast-contact .zalo').css({'display':'none'});
+            $('.public-fast-contact .kakaotalk').css({'display':'inline-block'});
+            $('.public-fast-contact .phone').attr('href','tel:01057887960');
+        }else{
+            $('.public-fast-contact .kakaotalk').css({'display':'none'});
+            $('.public-fast-contact .zalo').css({'display':'inline-block'});
+            $('.public-fast-contact .phone').attr('href','tel:0903308700');
+        }
         this.selectors.quickContactForm.submit(function () {
             self.sendQuestion();
         });
@@ -769,7 +802,13 @@ function timeUtil() {
             $("img[data-original]").lazyLoadImages({
                 attribute: "data-original"
             });
-            new common();
+            getTrans(['common','notification'])
+                .then(function (result) {
+                    new common(result.data);
+                })
+                .catch(function (e) {
+                    console.log(e);
+                })
         });
         loadCSS();
     });

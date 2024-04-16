@@ -23,7 +23,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
     // For reset pass
 
     public function addResetPass() {
-        $this->api->msg = $this->tNotification->userAPIInfoSentSuccessfully();
+        $this->api->msg = LangUtil::trans('notification.userAPIInfoSentSuccessfully');
         $resetPassModel = new ResetPassModel();
         $userModel = new UserModel();
         $token = '';
@@ -32,7 +32,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
         $ret = $resetPassModel->createInfo($userModel, $this->rawJson['email'], $errors, $token);
 
         if ($ret !== true) {
-            $this->api->setNG($this->tNotification->userAPIUnableToSendInfo());
+            $this->api->setNG(LangUtil::trans('notification.userAPIUnableToSendInfo'));
             $this->api->data = [
                 'errors' => $errors
             ];
@@ -68,7 +68,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
                 $mail->send();
             } catch (\Exception $ex) {
 
-                $this->api->setNG($this->tNotification->userAPIUnableToSendAuthenticationInfo());
+                $this->api->setNG(LangUtil::trans('notification.userAPIUnableToSendAuthenticationInfo'));
             }
         }
 

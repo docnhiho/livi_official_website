@@ -606,14 +606,39 @@ function getTrans(modulesArray) {
         lazyLoad();
     };
 }($));
-
+function goToTop(){
+    var self = this;
+    this.selectorBtn = $("#goToTop-button");
+    this.show = function(){
+        this.selectorBtn.show();
+        $('body').attr('data-show-goToTop', 1);
+    }
+    this.hide = function(){
+        this.selectorBtn.hide();
+        $('body').attr('data-show-goToTop', null);
+    }
+    this.activeEffect = function(x0){
+        x = (x0 < 10) ? x0 * 0.9 : x0 * 0.8;
+        if (x < 2){
+            x = 0;
+        }
+        $(window).scrollTop(x);
+        if (x0 != 0){
+            setTimeout(function(){
+                self.activeEffect(x);
+            }, 50);
+        }
+    }
+    this.selectorBtn.click(function(){
+        self.activeEffect($(window).scrollTop());
+    });
+}
 // Init the data and event
 (function () {
     var common = function (translateData) {
         var self = this;
         let langSelected = $('#pageSetting').data('lang');
         let tDataSelected = translateData[langSelected];
-        console.log(tDataSelected);
         this.selectors = {
             quickContactForm: $('footer .footer-quickContact'),
             quickContactName: $('footer .footer-quickContact-name'),
@@ -696,6 +721,7 @@ function getTrans(modulesArray) {
             }
         }
 
+        this.goToTop = new goToTop();
         // Events
         var zoomIndex = 1;
         $('.header-zoomText .shrinkText').click(function () {
@@ -792,6 +818,11 @@ function getTrans(modulesArray) {
         $(window).scroll(function () {
             if ($(window).scrollTop() > 10) {
                 self.initPage();
+            }
+            if ($(window).scrollTop() > 200){
+                self.goToTop.show();
+            } else {
+                self.goToTop.hide();
             }
         });
 

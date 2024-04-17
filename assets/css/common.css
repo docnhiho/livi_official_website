@@ -1135,6 +1135,25 @@ label {
   color: #0000ff;
 }
 
+#goToTop-button {
+  position: fixed;
+  bottom: 7.5px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  line-height: 40px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #1A2B6D;
+  cursor: pointer;
+}
+#goToTop-button:hover {
+  background-color: #8db3d3;
+}
+
 .public-fast-contact {
   animation-name: fastContactAppear;
   animation-fill-mode: both;
@@ -1144,12 +1163,13 @@ label {
   animation-delay: 0.35s;
   position: fixed;
   bottom: 0;
-  right: 60px;
+  right: 15px;
   padding: 7.5px 15px;
   background-color: #ffffff;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
   box-shadow: 0px 5px 10px #333333;
+  transition: right 0.3s;
 }
 @keyframes fastContactAppear {
   0% {
@@ -1194,6 +1214,10 @@ label {
   left: 0px;
   animation: circlePhone 1.3s linear infinite;
 }
+body[data-show-gototop="1"] .public-fast-contact {
+  right: 70px;
+}
+
 /* paging*/
 .admin-paging-area {
   display: flex;

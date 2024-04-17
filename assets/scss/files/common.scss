@@ -860,7 +860,24 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
     }
   }
 }
-
+#goToTop-button{
+  position: fixed;
+  bottom: 7.5px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  line-height: 40px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #fff;
+  color: $main-color-dark;
+  cursor: pointer;
+  &:hover{
+    background-color: $main-bg-light;
+  }
+}
 .public-fast-contact {
   @include keyFrames(fastContactAppear) {
     0% {
@@ -891,15 +908,15 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
   animation-iteration-count: 1;
   animation-timing-function: ease-out;
   animation-delay: 0.35s;
-
   position: fixed;
   bottom: 0;
-  right: 60px;
+  right: 15px;
   padding: 7.5px 15px;
   background-color: #ffffff;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
   box-shadow: 0px 5px 10px #333333;
+  transition: right 0.3s;
 
   .public-fast-contact-btn {
     display: inline-block;
@@ -930,7 +947,9 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
     }
   }
 }
-
+body[data-show-gototop="1"] .public-fast-contact{
+  right: 70px;
+}
 /* paging*/
 .admin-paging-area {
   display: flex;

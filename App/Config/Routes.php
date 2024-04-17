@@ -5,12 +5,7 @@ namespace App\Config;
 use App\Helper\StringUtil as StringUtil;
 
 class Routes extends \Core\Config\Routes {
-    // This bellow is need to change
-    public static function getBaseUrl(): string {
-        return 'https://livi.local/';
-    }
-    
-    // This bellow is DONT need to change
+    // This bellow is DON'T need to change
 
     public static function getRoutes(): array {
         return [

@@ -26,6 +26,7 @@ abstract class Routes {
         }
         // Get the protocol (http or https)
         $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+        $protocol = isset($_SERVER['HTTP_X_FORWARDED_PROTO']) ? $_SERVER['HTTP_X_FORWARDED_PROTO'] : $protocol;
         $domain = $_SERVER['HTTP_HOST'];
 
         $basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), DIRECTORY_SEPARATOR);

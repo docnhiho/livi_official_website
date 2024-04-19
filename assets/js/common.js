@@ -744,6 +744,10 @@ function goToTop(){
             let menuActive = $(this).data("menu-key");
             localStorage.setItem("menuActive", menuActive);
         });
+        $('.footer-item-menu').click(function () {
+            let menuActive = $(this).data("menu-key");
+            localStorage.setItem("menuActive", menuActive);
+        });
         $('.header-logo-area').click(function () {
             localStorage.setItem("menuActive", "home");
         });

@@ -48,7 +48,15 @@ class ResetPassModel extends \App\Base\Model {
 
         if (!$resetPassModel->isEmpty()) {
             $errors = [LangUtil::trans('notification.resetPwRequestBeSentBefore')];
-            return false;
+            if ($resetPassModel->fieldTime->getValue() < time() - 5 * 60){
+                // delete record after 5mins
+                $resetPassModel->delete();
+            } else {
+                // don't create new record within 5min
+                $timeLeft = $resetPassModel->fieldTime->getValue() + 5 * 60 - time();
+                $errors = [LangUtil::trans('notification.resetPwRequestBeSentBefore') . $timeLeft . LangUtil::trans('common.timeSecond')];
+                return false;
+            }
         }
 
         // Create record

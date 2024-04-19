@@ -16,7 +16,7 @@
   "forgetPwFormEnterEmail": "Nhập email: ",
   "resetPwRequireSent": "Thông tin đặt lại mật khẩu đã được gửi thành công, vui lòng kiểm tra email và làm theo hướng dẫn.",
   "resetPwEmailNoExist": "Không có người dùng nào liên kết với địa chỉ email này",
-  "resetPwRequestBeSentBefore": "Thông tin đặt lại mật khẩu đã được tạo trước đó, vui lòng kiểm tra email của bạn lại, hoặc thử lại sau.",
+  "resetPwRequestBeSentBefore": "Thông tin đặt lại mật khẩu đã được tạo trước đó, vui lòng kiểm tra email của bạn lại, hoặc thử lại sau ",
   "resetPwRequestNotFound": "Không tìm thấy thông tin đặt lại mật khẩu!",
   "resetPwRequestOverTime": "Thời gian đặt lại mật khẩu đã hết, vui lòng thử lại sau.",
   "resetPwIncorrectToken": "Mã xác thực không chính xác, vui lòng kiểm tra lại thông tin!",

@@ -16,7 +16,7 @@
   "forgetPwFormEnterEmail": "Enter email: ",
   "resetPwRequireSent": "Password reset information has been sent successfully, please check your email and follow the instructions.",
   "resetPwEmailNoExist": "There is no user associated with the email address",
-  "resetPwRequestBeSentBefore": "Password reset information has been previously created, please check your email again, or try again later.",
+  "resetPwRequestBeSentBefore": "Password reset information has been previously created, please check your email again, or try again after ",
   "resetPwRequestNotFound": "Password reset information not found!",
   "resetPwRequestOverTime": "Password reset time has expired, please try again later.",
   "resetPwIncorrectToken": "The authentication code is incorrect, please check the information again!",

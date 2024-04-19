@@ -402,21 +402,25 @@ function timeUtil() {
 function getTrans(modulesArray) {
     return new Promise(function (resolve, reject) {
         var ajaxUtil = new ajaxCaller();
-        ajaxUtil.setUrl('webAPI/getTrans?modules=' + modulesArray.join(","))
-            .setMethod('GET')
-            .setContentType('application/json')
-            .setError(function () {
-                reject('An error has occurred, Please try again later.');
-            })
-            .setSuccess(function (result) {
-                result = JSON.parse(result);
-                if (result.status === "NG") {
-                    reject("Get translate data failed!");
-                } else {
-                    resolve(result);
-                }
-            })
-            .ajaxCall();
+        try{
+            ajaxUtil.setUrl('webAPI/getTrans?modules=' + modulesArray.join(","))
+                .setMethod('GET')
+                .setContentType('application/json')
+                .setError(function () {
+                    reject('An error has occurred, Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    result = JSON.parse(result);
+                    if (result.status === "NG") {
+                        reject("Get translate data failed!");
+                    } else {
+                        resolve(result);
+                    }
+                })
+                .ajaxCall();
+        }catch (e) {
+            reject("Get translate data failed!");
+        }
     });
 }
 (function ($) {

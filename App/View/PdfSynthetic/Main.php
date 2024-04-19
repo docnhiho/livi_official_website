@@ -15,7 +15,6 @@ class Main extends \App\Base\ViewPublic{
     }
 
     protected function renderMain() {
-        $tContact = LangUtil::contact();
         echo $this->templateHelper->getFromTemplateFile('pdfSynthetic/index.html');
     }
 }

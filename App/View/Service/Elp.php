@@ -7,7 +7,7 @@ use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
 use App\Helper\LangUtil;
 
-class ELP extends \App\Base\ViewPublic {
+class Elp extends \App\Base\ViewPublic {
 
     protected function renderMain() {
         echo $this->templateHelper->getFromTemplateFile('service/elp.html');

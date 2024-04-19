@@ -66,7 +66,7 @@ class Routes extends \Core\Config\Routes {
             ],
             [
                 self::KEY_FROM => '^termsofuse\.html',
-                self::KEY_TO => 'termsofuse/index',
+                self::KEY_TO => 'termsOfUse/index',
                 self::KEY_MODE => self::VALUE_MODE_DEFAULT
             ],
             [

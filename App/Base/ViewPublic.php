@@ -8,6 +8,7 @@ use App\Base\View\PageSetting as PageSetting;
 use App\Base\View\Css as Css;
 use App\Base\View\Js as Js;
 use App\Helper\TimeUtil as TimeUtil;
+use App\Helper\UrlUtil;
 
 /**
  * Customize the public view for this website.
@@ -104,7 +105,9 @@ abstract class ViewPublic extends View {
         $headerUserArea = '';
         if (empty($this->userInfo)) {
             // no logged in
-            $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html');
+            $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_client.html',[
+                'redirect_login' => base64_encode(UrlUtil::getFullUrl())
+            ]);
         } else {
             // logged in
             $headerUserArea = $this->templateHelper->getFromTemplateFile('_public/header_user_logged_in.html', [

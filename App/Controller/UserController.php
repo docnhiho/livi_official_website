@@ -35,8 +35,9 @@ class UserController extends \App\Base\Controller {
         $this->view($view);
     }
 
-    public function login() {
+    public function login($redirect = '') {
         $view = new \App\View\User\LogIn();
+        $view->redirectUrl = $redirect;
         $this->view($view);
     }
 

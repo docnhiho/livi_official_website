@@ -5,6 +5,48 @@
         let langSelected = $('#pageSetting').data('lang');
         let tDataSelected = translateData[langSelected];
 
+        this.login = function () {
+            var username = $('#login-page-username').val();
+            var password = $('#login-page-password').val();
+            $.ajax({
+                url: 'user/apiLogin',
+                method: 'POST',
+                data: {
+                    username: username,
+                    password: password
+                },
+                error: function () {
+                    addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
+                },
+                success: function (result) {
+                    result = JSON.parse(result);
+
+                    if (result.status === "NG") {
+                        var errorArray = [];
+                        if (typeof (result.data.errors.dbError) !== "undefined") {
+                            for (var i = 0; i < result.data.errors.dbError.length; i++) {
+                                errorArray.push(result.data.errors.dbError[i]);
+                            }
+                        }
+                        if (typeof (result.data.errors.usernameOrPassword) !== "undefined") {
+
+                            for (var i = 0; i < result.data.errors.usernameOrPassword.length; i++) {
+                                errorArray.push(result.data.errors.usernameOrPassword[i]);
+                            }
+                        }
+                        addDialog(tDataSelected['notification']['anErrorOccurred'], errorArray.join("<br>"));
+                    } else {
+                        var redirectUrl = $("#login-page-redirect").attr('data-rdr');
+                        if (redirectUrl != ''){
+                            window.location.href = redirectUrl;
+                            return;
+                        }
+                        window.location.href = "";
+                    }
+                }
+            });
+        };
+
         this.forgetPasswordSend = function(){
             var email = $('.login-forgetPassword-data').val();
             if (email == ''){
@@ -48,40 +90,7 @@
 
         // event login
         $('.login-page .login-mainContent .login-btn').click(function () {
-            var username = $('#login-page-username').val();
-            var password = $('#login-page-password').val();
-            $.ajax({
-                url: 'user/apiLogin',
-                method: 'POST',
-                data: {
-                    username: username,
-                    password: password
-                },
-                error: function () {
-                    addDialog(tDataSelected['notification']['anErrorOccurred'], tDataSelected['notification']['tryAgainLater']);
-                },
-                success: function (result) {
-                    result = JSON.parse(result);
-
-                    if (result.status === "NG") {
-                        var errorArray = [];
-                        if (typeof (result.data.errors.dbError) !== "undefined") {
-                            for (var i = 0; i < result.data.errors.dbError.length; i++) {
-                                errorArray.push(result.data.errors.dbError[i]);
-                            }
-                        }
-                        if (typeof (result.data.errors.usernameOrPassword) !== "undefined") {
-
-                            for (var i = 0; i < result.data.errors.usernameOrPassword.length; i++) {
-                                errorArray.push(result.data.errors.usernameOrPassword[i]);
-                            }
-                        }
-                        addDialog(tDataSelected['notification']['anErrorOccurred'], errorArray.join("<br>"));
-                    } else {
-                        window.location.href = "";
-                    }
-                }
-            });
+            self.login();
         });
     };
     $(document).ready(function () {

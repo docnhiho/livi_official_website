@@ -8,9 +8,11 @@ use App\Base\View\Js as Js;
 use App\Helper\LangUtil;
 
 class LogIn extends \App\Base\ViewPublic {
-
+    public string $redirectUrl = '';
     protected function renderMain() {
-        echo $this->templateHelper->getFromTemplateFile('user/login.html');
+        echo $this->templateHelper->getFromTemplateFile('user/login.html',[
+            'redirect_login' => base64_decode($this->redirectUrl)
+        ]);
     }
 
     protected function init() {

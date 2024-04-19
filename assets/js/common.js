@@ -402,27 +402,29 @@ function timeUtil() {
 function getTrans(modulesArray) {
     return new Promise(function (resolve, reject) {
         var ajaxUtil = new ajaxCaller();
-        try{
-            ajaxUtil.setUrl('webAPI/getTrans?modules=' + modulesArray.join(","))
-                .setMethod('GET')
-                .setContentType('application/json')
-                .setError(function () {
-                    reject('An error has occurred, Please try again later.');
-                })
-                .setSuccess(function (result) {
+        ajaxUtil.setUrl('webAPI/getTrans?modules=' + modulesArray.join(","))
+            .setMethod('GET')
+            .setContentType('application/json')
+            .setError(function () {
+                reject('An error has occurred, Please try again later.');
+            })
+            .setSuccess(function (result) {
+                try {
                     result = JSON.parse(result);
                     if (result.status === "NG") {
                         reject("Get translate data failed!");
                     } else {
                         resolve(result);
                     }
-                })
-                .ajaxCall();
-        }catch (e) {
-            reject("Get translate data failed!");
-        }
+                } catch (e) {
+                    reject("Get translate data failed!");
+                }
+            })
+            .ajaxCall();
+
     });
 }
+
 (function ($) {
     /*
      * Check all checkbox or radio
@@ -610,33 +612,35 @@ function getTrans(modulesArray) {
         lazyLoad();
     };
 }($));
-function goToTop(){
+
+function goToTop() {
     var self = this;
     this.selectorBtn = $("#goToTop-button");
-    this.show = function(){
+    this.show = function () {
         this.selectorBtn.show();
         $('body').attr('data-show-goToTop', 1);
     }
-    this.hide = function(){
+    this.hide = function () {
         this.selectorBtn.hide();
         $('body').attr('data-show-goToTop', null);
     }
-    this.activeEffect = function(x0){
+    this.activeEffect = function (x0) {
         x = (x0 < 10) ? x0 * 0.9 : x0 * 0.8;
-        if (x < 2){
+        if (x < 2) {
             x = 0;
         }
         $(window).scrollTop(x);
-        if (x0 != 0){
-            setTimeout(function(){
+        if (x0 != 0) {
+            setTimeout(function () {
                 self.activeEffect(x);
             }, 50);
         }
     }
-    this.selectorBtn.click(function(){
+    this.selectorBtn.click(function () {
         self.activeEffect($(window).scrollTop());
     });
 }
+
 // Init the data and event
 (function () {
     var common = function (translateData) {
@@ -811,14 +815,14 @@ function goToTop(){
             }
         });
         // Fast contact
-        if (langSelected == "ko"){
-            $('.public-fast-contact .zalo').css({'display':'none'});
-            $('.public-fast-contact .kakaotalk').css({'display':'inline-block'});
-            $('.public-fast-contact .phone').attr('href','tel:01057887960');
-        }else{
-            $('.public-fast-contact .kakaotalk').css({'display':'none'});
-            $('.public-fast-contact .zalo').css({'display':'inline-block'});
-            $('.public-fast-contact .phone').attr('href','tel:0903308700');
+        if (langSelected == "ko") {
+            $('.public-fast-contact .zalo').css({'display': 'none'});
+            $('.public-fast-contact .kakaotalk').css({'display': 'inline-block'});
+            $('.public-fast-contact .phone').attr('href', 'tel:01057887960');
+        } else {
+            $('.public-fast-contact .kakaotalk').css({'display': 'none'});
+            $('.public-fast-contact .zalo').css({'display': 'inline-block'});
+            $('.public-fast-contact .phone').attr('href', 'tel:0903308700');
         }
         this.selectors.quickContactForm.submit(function () {
             self.sendQuestion();
@@ -827,7 +831,7 @@ function goToTop(){
             if ($(window).scrollTop() > 10) {
                 self.initPage();
             }
-            if ($(window).scrollTop() > 200){
+            if ($(window).scrollTop() > 200) {
                 self.goToTop.show();
             } else {
                 self.goToTop.hide();
@@ -841,7 +845,7 @@ function goToTop(){
             $("img[data-original]").lazyLoadImages({
                 attribute: "data-original"
             });
-            getTrans(['common','notification'])
+            getTrans(['common', 'notification'])
                 .then(function (result) {
                     new common(result.data);
                 })

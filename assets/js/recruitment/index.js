@@ -18,8 +18,6 @@
                     widthShapeRight = $(this).find('.recruitment-shape-right').css('height').replace('px','');
                     widthShape = widthShapeRight > widthShapeLeft ? widthShapeRight : widthShapeLeft;
                     halfWidthShape = (widthShape)/2;
-                    console.log(widthShapeLeft, widthShapeRight);
-                    console.log(widthShape, halfWidthShape);
                     $(this).find('.recruitment-shape-middle').css({
                         'width': widthShape + 'px',
                         'height': widthShape + 'px',

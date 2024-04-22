@@ -114,7 +114,10 @@
         }
         &-text{
           word-wrap: break-word;
-          font-size: 18px;
+          font-size: 1.125rem;
+          height: 100%;
+          display: flex;
+          align-items: center;
         }
       }
       @include responsiveMin(768px){
@@ -125,7 +128,7 @@
             margin-top: 0;
           }
           &-text{
-            font-size: 20px;
+            font-size: 1.25rem;
           }
         }
       }

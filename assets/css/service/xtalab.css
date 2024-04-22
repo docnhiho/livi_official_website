@@ -106,7 +106,10 @@
 }
 .xtalab-type-content-item-text {
   word-wrap: break-word;
-  font-size: 18px;
+  font-size: 1.125rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 @media only screen and (min-width: 768px) {
   .xtalab-type-content {
@@ -117,6 +120,6 @@
     margin-top: 0;
   }
   .xtalab-type-content-item-text {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 }

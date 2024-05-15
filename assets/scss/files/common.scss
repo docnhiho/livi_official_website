@@ -1168,7 +1168,7 @@ header {
             position: absolute;
             left: 5px;
             width: 30px;
-            height: auto;
+            height: 30px;
             &.en {
               top: 10px;
             }
@@ -1194,6 +1194,7 @@ header {
 
             .lang-item {
               width: 24px;
+              height: 24px;
               left: 3px;
 
               &.en {

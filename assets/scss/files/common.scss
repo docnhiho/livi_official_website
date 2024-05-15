@@ -1167,8 +1167,10 @@ header {
           .lang-item {
             position: absolute;
             left: 5px;
-            width: 30px;
-            height: 30px;
+            img {
+              width: 30px;
+              height: 30px;
+            }
             &.en {
               top: 10px;
             }
@@ -1193,8 +1195,10 @@ header {
             height: 92px;
 
             .lang-item {
-              width: 24px;
-              height: 24px;
+              img {
+                width: 24px;
+                height: 24px;
+              }
               left: 3px;
 
               &.en {

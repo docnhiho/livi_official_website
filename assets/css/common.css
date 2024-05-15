@@ -1408,6 +1408,8 @@ header .header-cover .header-main .header-lang .lang-area {
 header .header-cover .header-main .header-lang .lang-area .lang-item {
   position: absolute;
   left: 5px;
+}
+header .header-cover .header-main .header-lang .lang-area .lang-item img {
   width: 30px;
   height: 30px;
 }
@@ -1432,9 +1434,11 @@ header .header-cover .header-main .header-lang .lang-area .lang-item.vi {
     height: 92px;
   }
   header .header-cover .header-main .header-lang .lang-area .lang-item {
+    left: 3px;
+  }
+  header .header-cover .header-main .header-lang .lang-area .lang-item img {
     width: 24px;
     height: 24px;
-    left: 3px;
   }
   header .header-cover .header-main .header-lang .lang-area .lang-item.en {
     top: 5px;

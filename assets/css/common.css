@@ -1409,6 +1409,7 @@ header .header-cover .header-main .header-lang .lang-area .lang-item {
   position: absolute;
   left: 5px;
   width: 30px;
+  height: auto;
 }
 header .header-cover .header-main .header-lang .lang-area .lang-item.en {
   top: 10px;

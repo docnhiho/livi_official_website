@@ -5,6 +5,7 @@
   position: relative;
   padding-top: 50px;
   padding-bottom: 50px;
+  overflow: hidden;
 }
 .xtalab-banner:before {
   position: absolute;
@@ -96,6 +97,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
 }
 .xtalab-type-content-item {
   max-width: 432px;
@@ -110,6 +113,8 @@
   height: 100%;
   display: flex;
   align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
 }
 @media only screen and (min-width: 768px) {
   .xtalab-type-content {

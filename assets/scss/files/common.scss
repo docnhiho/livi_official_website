@@ -478,7 +478,20 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
 .bold {
   font-weight: bold;
 }
-
+.overflow-x-scroll{
+  overflow-x: scroll;
+  &::-webkit-scrollbar{
+    width: 4px;
+    height: 4px;
+  }
+}
+.overflow-y-scroll{
+  overflow-y: scroll;
+  &::-webkit-scrollbar{
+    width: 4px;
+    height: 4px;
+  }
+}
 .img-box-1-1 {
   max-width: 100%;
   position: relative;
@@ -657,7 +670,7 @@ $vectors: "", "-left", "-right", "-top", "-bottom";
 .page-cover {
   display: none;
   background: #000;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;

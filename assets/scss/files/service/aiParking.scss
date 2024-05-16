@@ -160,6 +160,9 @@
       }
     }
     &-content{
+      &-video{
+        max-width: 100%;
+      }
       .service-aiParking-demo-moreInfo{
         display: flex;
         justify-content: center;

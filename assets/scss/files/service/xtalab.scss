@@ -104,7 +104,6 @@
     }
     &-content{
       display: flex;
-      display: -ms-flexbox;
       flex-direction: column;
       justify-content: center;
       align-items: center;
@@ -119,11 +118,6 @@
         &-text{
           word-wrap: break-word;
           font-size: 1.125rem;
-          height: 100%;
-          display: flex;
-          align-items: center;
-          -webkit-box-align: center;
-          -ms-flex-align: center;
         }
       }
       @include responsiveMin(768px){

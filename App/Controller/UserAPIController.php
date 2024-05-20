@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Helper\UrlUtil;
 use App\Model\UserModel as UserModel;
 use App\Model\ParamModel as ParamModel;
 use App\Model\ResetPassModel as ResetPassModel;
@@ -43,7 +44,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
             $paramModel = new ParamModel();
 
             $domainName = $paramModel->getValueByName('website.domain');
-            $link = Routes::getBaseUrl() . 'user/resetPass/' . $userModel->fieldId->getValue() . '/' . $token;
+            $link = UrlUtil::getBaseUrl() . 'user/resetPass/' . $userModel->fieldId->getValue() . '/' . $token;
 
             try {
                 $mail = MailConfig::getInfoAccount();

@@ -188,7 +188,7 @@ class AdminController extends \App\Base\Controller {
             $currentUserRole = $this->userInfo['role'] * 1;
         }
         if ($currentUserRole < $minRole){
-            $this->redirect(\App\Config\Routes::getBaseUrl() . 'user/login');
+            $this->redirect('user/login');
         }
     }
 }

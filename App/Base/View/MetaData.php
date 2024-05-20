@@ -128,7 +128,7 @@ class MetaData {
     const ASSET_FOLDER = 'assets/';
 
     public function __construct() {
-        $this->baseurl      = \App\Config\Routes::getBaseUrl();
+        $this->baseurl      = \App\Helper\UrlUtil::getBaseUrl();
         $this->url          = \App\Helper\UrlUtil::getFullUrl();
         $this->assetVersion = \App\Config\Common::getAssetVersion();
 

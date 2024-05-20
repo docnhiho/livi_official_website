@@ -1,7 +1,7 @@
 <?php
 
 namespace Core;
-
+use Core\Helper\Url;
 class Request {
 
     /**
@@ -10,21 +10,21 @@ class Request {
      * @var string  controller name for this request.
      *              Ex: With uri=/Home, we will have controller = Home
      */
-    public $controller = '';
+    public string $controller = '';
 
     /**
      * 
      * @var string method for this request  <br>
      * Ex: index
      */
-    public $action = '';
+    public string $action = '';
 
     /**
      * 
      * @var array associative array of argument, that will passed into controller->action(...)  <br>
      * Ex: with uri=/home/index/username/1, we will have params=[username, 1]
      */
-    public $params = [];
+    public array $params = [];
 
     /**
      * 
@@ -39,23 +39,17 @@ class Request {
      *     ]
      * </pre>
      */
-    public $query = [];
+    public array $query = [];
 
     public function __construct() {
-        return $this->init();
-    }
-
-    private function init() {
         $uri = $this->getUri();
-        $uri = explode('?', $uri);
+        $uri = explode('?', $uri, 2);
 
         $this->parseUri($uri[0]);
 
-        if (isset($uri[1])) {
-            $this->parseQuery($uri[1]);
+        if (isset($uri[1])){
+            parse_str($uri[1], $this->query);
         }
-
-        return $this;
     }
 
     private function parseUri($uri) {
@@ -83,8 +77,7 @@ class Request {
     }
 
     private function getUri() {
-        // TODO: fix to working on situation: http://localhost/mysite/home/index
-        $uri = $_SERVER['REQUEST_URI'];
+        $uri = Url::getURI();
         $uri = ltrim($uri, '/');
 
         // For routes
@@ -98,7 +91,7 @@ class Request {
                 $uriNew = preg_replace("/$regix/", $to, $uri);
                 if ($uriNew != $uri) {
                     if ($mode == \App\Config\Routes::VALUE_MODE_REDIRECT) {
-                        header('location: ' . \App\Config\Routes::getBaseUrl() . $uriNew);
+                        header('location: ' . \Core\Helper\Url::getBaseUrl() . $uriNew);
                         return;
                     }
                     $uri = $uriNew;
@@ -108,18 +101,4 @@ class Request {
         }
         return $uri;
     }
-
-    private function parseQuery($query = '') {
-        if ($query == '') {
-            $this->query = [];
-            return $this;
-        }
-        $params = explode('&', $query);
-        foreach ($params as $item) {
-            $pipes = explode('=', $item);
-            $this->query[$pipes[0]] = (isset($pipes[1])) ? $pipes[1] : '';
-        }
-        return $this;
-    }
-
 }

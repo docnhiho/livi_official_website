@@ -44,7 +44,7 @@ class UserController extends \App\Base\Controller {
     public function logout() {
         $sessionUtil = new \App\Helper\SessionUtil();
         $sessionUtil->remove('user-info');
-        $this->redirect(\App\Config\Routes::getBaseUrl());
+        $this->redirect(\App\Config\Routes::getDefaulController());
     }
 
     public function profile($id = '') {

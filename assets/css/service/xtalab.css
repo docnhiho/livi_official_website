@@ -94,6 +94,7 @@
 }
 .xtalab-type-content {
   display: flex;
+  display: -ms-flexbox;
   flex-direction: column;
   justify-content: center;
   align-items: center;

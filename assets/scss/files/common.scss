@@ -103,6 +103,9 @@ ul, p {
 ol, ul {
   list-style-position: inside;
   padding-inline-start: 40px;
+  &.no-padding-start{
+    padding-inline-start: 0;
+  }
 }
 
 p {

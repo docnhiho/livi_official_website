@@ -22,4 +22,7 @@ class VisionVerse extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/service/visionVerse.js");
     }
+    protected function getHeaderMenuActive(): array {
+        return ['service', 'visionVerse'];
+    }
 }

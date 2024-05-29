@@ -22,4 +22,7 @@ class IrEngine extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/technology/irEngine.js");
     }
+    protected function getHeaderMenuActive(): array {
+        return ['technology', 'ir'];
+    }
 }

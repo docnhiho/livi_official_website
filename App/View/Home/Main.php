@@ -21,5 +21,7 @@ class Main extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/home/index.js");
     }
-
+    protected function getHeaderMenuActive(): array {
+        return ['home'];
+    }
 }

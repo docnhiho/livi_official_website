@@ -21,4 +21,7 @@ class AiParking extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/service/aiParking.js");
     }
+    protected function getHeaderMenuActive(): array {
+        return ['service', 'parking'];
+    }
 }

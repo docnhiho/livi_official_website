@@ -21,4 +21,7 @@ class Xtalab extends \App\Base\ViewPublic {
         // For js
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/service/xtalab.js");
     }
+    protected function getHeaderMenuActive(): array {
+        return ['service', 'xtalab'];
+    }
 }

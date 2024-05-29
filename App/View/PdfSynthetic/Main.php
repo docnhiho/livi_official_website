@@ -17,4 +17,7 @@ class Main extends \App\Base\ViewPublic{
     protected function renderMain() {
         echo $this->templateHelper->getFromTemplateFile('pdfSynthetic/index.html');
     }
+    protected function getHeaderMenuActive(): array {
+        return ['pdfSynthetic'];
+    }
 }

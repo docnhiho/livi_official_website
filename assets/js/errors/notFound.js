@@ -75,9 +75,6 @@
     }
 
     ready(function () {
-        $('.notfound-home-link').click(function (){
-            localStorage.setItem("menuActive", "home");
-        });
         var canvas = document.getElementById('notfound-snow');
         makeSnow(canvas);
     });

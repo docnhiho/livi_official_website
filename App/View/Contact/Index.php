@@ -17,4 +17,7 @@ class Index extends \App\Base\ViewPublic{
     protected function renderMain() {
         echo $this->templateHelper->getFromTemplateFile('contact/main.html');
     }
+    protected function getHeaderMenuActive(): array {
+        return ['contact'];
+    }
 }

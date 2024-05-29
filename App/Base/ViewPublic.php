@@ -115,7 +115,7 @@ abstract class ViewPublic extends View {
                 'goto_admin_class' => $this->userInfo['role'] > 1 ? '' : 'hide'
             ]);
         }
-        echo $this->templateHelper->getFromTemplateFile('public.html', [
+        $renderData = [
             'author'                => $this->metaData->author,
             'title'                 => $this->metaData->title,
             'dc_source'             => $this->metaData->dcSource,
@@ -144,7 +144,23 @@ abstract class ViewPublic extends View {
             'data.css'              => $cssString,
             'data.js_body_end'      => $jsBodyEnd,
             'lang'                  => $this->lang
-        ]);
+        ];
+
+        // Tính và thêm class active cho menu
+        $menuMixed = [];
+        foreach ($this->getHeaderMenuActive() as $key => $value) {
+            if ($key === 0) {
+                $menuMixed[] = $value;
+            } else {
+                $menuMixed[] = $menuMixed[$key - 1] . '-' . $value;
+            }
+        }
+
+        foreach($menuMixed as $menuActiveKey){
+            $renderData['header-item-menu-active-' . $menuActiveKey] = 'active';
+        }
+
+        echo $this->templateHelper->getFromTemplateFile('public.html', $renderData);
     }
 
     protected function renderPaging(\App\Helper\PagingUtil $paging, callable $calcHref): string {
@@ -162,7 +178,7 @@ abstract class ViewPublic extends View {
             ]);
         }
         return $this->templateHelper->getFromTemplateFile('_public/paging.html', [
-                    'pages' => $strPages
+            'pages' => $strPages
         ]);
     }
 

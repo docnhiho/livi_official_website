@@ -5,7 +5,12 @@
                 <div class="col-12 col-sm-6">
                     <div class="elp-banner-item-left">
                         <h2 class="textColor-dark elp-banner-item-left-textH1">{{service.elpBannerText1||trans}}</h2>
-                        <h2 class="elp-banner-item-left-slideText textColor-light slideRun-effect">{{service.elpBannerRun1||trans}}</h2>
+                        <div class="slideRun-effect">
+                            <h2 class="elp-banner-item-left-slideText textColor-light slideRun-effect-item slideRun-effect-item-1">{{service.elpBannerRun1||trans}}</h2>
+                            <h2 class="elp-banner-item-left-slideText textColor-light slideRun-effect-item slideRun-effect-item-2">{{service.elpBannerRun2||trans}}</h2>
+                            <h2 class="elp-banner-item-left-slideText textColor-light slideRun-effect-item slideRun-effect-item-3">{{service.elpBannerRun3||trans}}</h2>
+                        </div>
+
                         <p class="elp-banner-item-left-textP">{{service.elpBannerText2||trans}}</p>
                         <a href="https://seminar.lightvision.ai/livi/main" target="_blank">
                             <div class="btn margin-top-5 float-right">{{service.tryIt||trans}}</div>
@@ -16,15 +21,18 @@
                 <div class="col-12 col-sm-6">
                     <div class="elp-banner-item-right">
                         <div class="elp-banner-item-right-slideImg slideRun-effect">
-                            <img src="assets/img/page/service/elp/elp-connection.png"
+                            <img src="assets/img/page/service/elp/elp-connection.jpg"
                                  alt="Logo"
-                                 class="elp-banner-slideImg-img"
+                                 class="elp-banner-slideImg-img slideRun-effect-item slideRun-effect-item-1"
                             />
-                        </div>
-                        <div class="elp-banner-item-right-slideBar">
-                            <span class="elp-banner-item-right-slideBar-line line-0 active"></span>
-                            <span class="elp-banner-item-right-slideBar-line line-1"></span>
-                            <span class="elp-banner-item-right-slideBar-line line-2"></span>
+                            <img src="assets/img/page/service/elp/elp-creative.jpg"
+                                 alt="Logo"
+                                 class="elp-banner-slideImg-img slideRun-effect-item slideRun-effect-item-2"
+                            />
+                            <img src="assets/img/page/service/elp/elp-innovation.jpg"
+                                 alt="Logo"
+                                 class="elp-banner-slideImg-img slideRun-effect-item slideRun-effect-item-3"
+                            />
                         </div>
                     </div>
                 </div>

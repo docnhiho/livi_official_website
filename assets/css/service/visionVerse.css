@@ -6,6 +6,10 @@
     margin-bottom: 70px;
   }
 }
+.visionVerse-banner-main img {
+  width: 100%;
+  font-size: 0;
+}
 .visionVerse-briefDescription-main {
   width: 100%;
   max-width: 600px;

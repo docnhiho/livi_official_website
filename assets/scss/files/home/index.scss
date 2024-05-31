@@ -2,8 +2,22 @@
 
 .home {
   overflow-x: hidden;
+  &-banner{
+    background-image: url("assets/img/page/home/banner-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
 
-  .home-mission {
+    &-main{
+      padding-bottom: 50px;
+      padding-top: 50px;
+      &-img{
+        width: 100%;
+        height: auto;
+        font-size: 0;
+      }
+    }
+  }
+  &-mission {
     position: relative;
     margin-top: 220px;
     margin-bottom: 220px;

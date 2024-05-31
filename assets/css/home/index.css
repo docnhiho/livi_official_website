@@ -1,13 +1,27 @@
 .home {
   overflow-x: hidden;
 }
-.home .home-mission {
+.home-banner {
+  background-image: url("assets/img/page/home/banner-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.home-banner-main {
+  padding-bottom: 50px;
+  padding-top: 50px;
+}
+.home-banner-main-img {
+  width: 100%;
+  height: auto;
+  font-size: 0;
+}
+.home-mission {
   position: relative;
   margin-top: 220px;
   margin-bottom: 220px;
   background: #8db3d3;
 }
-.home .home-mission:before {
+.home-mission:before {
   content: "";
   width: 0;
   height: 0;
@@ -18,7 +32,7 @@
   top: -120px;
   left: 0;
 }
-.home .home-mission:after {
+.home-mission:after {
   content: "";
   width: 0;
   height: 0;
@@ -29,7 +43,7 @@
   top: -120px;
   left: 0;
 }
-.home .home-mission .home-mission-footer:before {
+.home-mission .home-mission-footer:before {
   content: "";
   width: 0;
   height: 0;
@@ -41,7 +55,7 @@
   left: 0;
   transform: rotateX(180deg);
 }
-.home .home-mission .home-mission-footer:after {
+.home-mission .home-mission-footer:after {
   content: "";
   width: 0;
   height: 0;
@@ -53,7 +67,7 @@
   left: 0;
   transform: rotateX(180deg);
 }
-.home .home-mission .home-mission-content {
+.home-mission .home-mission-content {
   margin: 50px 0;
   padding: 50px 0;
 }

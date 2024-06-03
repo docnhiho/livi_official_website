@@ -97,13 +97,19 @@
 
   &-feature {
     background: #efefef;
+    &-video{
+      width: 100%;
+      max-width: 600px;
+      margin-right: auto;
+      margin-left: auto;
+    }
 
     &-main {
       display: flex;
       justify-content: center;
       padding-top: 50px;
       padding-bottom: 50px;
-
+      height: 100%;
       &-item {
         padding: 30px;
         height: 200px;

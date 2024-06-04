@@ -7,6 +7,9 @@
     @include responsiveMin(768px){
       margin-bottom: 70px;
     }
+    @include responsiveMin(992px){
+      margin-bottom: 100px;
+    }
   }
   &-banner{
     &-main{

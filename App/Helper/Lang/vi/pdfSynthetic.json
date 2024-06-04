@@ -1,0 +1,18 @@
+{
+  "EnVersion": "Phiên bản tiếng Anh",
+  "ViVersion": "Phiên bản tiếng Việt",
+  "aiParkingContent1": "Ứng dụng bãi đậu xe dựa trên công nghệ AI này cách mạng hóa cách mà tài xế tìm và sử dụng chỗ đậu xe. Ứng dụng tự động tìm chỗ trống để đỗ xe, đảm bảo trải nghiệm dễ dàng cho người dùng.",
+  "aiParkingContent2": "Nó có tính năng xác thực xe ra vào bãi đỗ xe tự động, cung cấp quyền truy cập liền mạch vào các cơ sở đậu xe. Ngoài ra, ứng dụng tự động tính hóa đơn, giúp quy trình thanh toán trở nên dễ dàng hơn.",
+  "aiParkingContent3": "Ứng dụng còn bao gồm các tính năng bảo mật tiên tiến để phát hiện đỗ xe trái phép, nâng cao an ninh và tuân thủ quy định. Giải pháp toàn diện này làm cho việc đậu xe trở nên hiệu quả, an toàn và tiện lợi hơn cho tất cả người dùng.",
+  "xtalabContent1": "XTALAB là một ứng dụng tiên tiến cho Phân tích Hình ảnh TEM, sử dụng công nghệ AI tiên tiến. Với khả năng dự đoán nhóm không gian của tinh thể sử dụng SADPs với độ chính xác trên 92%, XTALAB nổi bật trong lĩnh vực phân tích hình ảnh kính hiển vi.",
+  "xtalabContent2": "Ứng dụng có thể tạo ra hình ảnh giống SADP tổng hợp từ các tệp CIF và biến đổi hình ảnh giống SADP tổng hợp (hoặc mô phỏng) thành các biểu diễn thực tế hơn. XTALAB cung cấp các giao diện đơn giản và toàn diện, cho phép người dùng dễ dàng khai thác các thuật toán AI mạnh mẽ của nó. Các thuật toán này, được gắn nhãn XTALABTM, có thể mở rộng để giải quyết các thách thức nghiên cứu trong nhiều lĩnh vực khác nhau.",
+  "xtalabContent3": "Đối với phân tích hình ảnh kính hiển vi thường yêu cầu chuyên môn và thời gian phân tích dài, XTALAB cung cấp một giải pháp nhanh chóng và hiệu quả, giảm đáng kể thời gian cần thiết cho phân tích chính xác.",
+  "elpContent1": "Nền tảng họp trực tuyến sáng tạo này được thiết kế để mọi người đều có thể tiếp cận, bao gồm cả người khiếm thị.",
+  "elpContent2": "Các tính năng chính bao gồm nhận diện biểu cảm khuôn mặt theo thời gian thực, cho phép người tham gia hiểu được cảm xúc của người khác trong cuộc họp. Nền tảng cũng cho phép người dùng chia sẻ và xem trước các tập tin một cách liền mạch.",
+  "elpContent3": "Là một giải pháp dựa trên nền tảng web, nó cung cấp khả năng truy cập dễ dàng từ bất kỳ thiết bị nào có kết nối internet. Ngoài ra, nền tảng còn có chức năng dịch văn bản thành âm thanh, đặc biệt dành cho người khiếm thị.",
+  "elpContent4": "Cách tiếp cận toàn diện này đảm bảo một trải nghiệm thân thiện và bao trùm cho tất cả người tham gia.",
+  "visionVerseContent1": "Ứng dụng sáng tạo này được thiết kế để hỗ trợ những người khiếm thị nhận diện số xe buýt một cách dễ dàng và tự tin. Ứng dụng có giao diện thân thiện với người dùng, đảm bảo việc điều hướng đơn giản và trực quan.",
+  "visionVerseContent2": "Để tăng cường khả năng đọc, văn bản được hiển thị bằng phông chữ lớn và đậm. Ứng dụng cung cấp khả năng nhận diện số xe buýt theo thời gian thực, sử dụng công nghệ tiên tiến để đảm bảo thông tin kịp thời và chính xác.",
+  "visionVerseContent3": "Giao diện sử dụng màu tương phản cao để cải thiện khả năng nhìn, giúp người dùng dễ dàng phân biệt các yếu tố trên màn hình. Ngoài ra, ứng dụng cung cấp phản hồi âm thanh chất lượng cao, cung cấp thông tin rõ ràng và chính xác về số xe buýt và các chi tiết liên quan khác.",
+  "visionVerseContent4": "Ứng dụng này giúp người khiếm thị tiếp cận phương tiện công cộng một cách dễ dàng và thân thiện hơn."
+}

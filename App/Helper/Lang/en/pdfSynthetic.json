@@ -1,0 +1,18 @@
+{
+  "EnVersion": "English Version",
+  "ViVersion": "Vietnamese Version",
+  "aiParkingContent1": "This AI-powered parking application revolutionizes the way drivers find and use parking spaces. The application automatically locates available parking spots, ensuring a hassle-free experience for users.",
+  "aiParkingContent2": "It features automated vehicle authentication for entry and exit, providing seamless access to parking facilities. Additionally, the application calculates parking fees automatically, streamlining the billing process.",
+  "aiParkingContent3": "It also includes advanced security features to detect unauthorized parking, enhancing overall safety and compliance. This comprehensive solution makes parking more efficient, secure, and convenient for all users.",
+  "xtalabContent1": "XTALAB is an advanced application for TEM Image Analysis, utilizing cutting-edge AI technology. With the ability to predict space groups of crystals using SADPs with over 92% accuracy, XTALAB stands out in the field of microscopic image analysis.",
+  "xtalabContent2": "The application can generate synthetic SADP-like images from CIF files and transform synthetic (or simulated) SADP-like images into more realistic representations. XTALAB offers simple and comprehensive interfaces, allowing users to easily harness its powerful AI algorithms. These algorithms, branded as XTALABTM, can be extended to address various research challenges across different fields.",
+  "xtalabContent3": "For microscopic image analysis that typically requires expertise and lengthy analysis times, XTALAB provides a rapid and efficient solution, significantly reducing the time needed for accurate analysis.",
+  "elpContent1": "This innovative online meeting platform is designed to be accessible for everyone, including the visually impaired.",
+  "elpContent2": "Key features include real-time facial expression recognition, allowing participants to understand the emotions of others during meetings. The platform also enables users to share and preview files seamlessly.",
+  "elpContent3": "As a web-based solution, it provides easy access from any device with an internet connection. Additionally, the platform includes a special function to translate text into audible speech, specifically catering to the needs of visually impaired users.",
+  "elpContent4": "This comprehensive approach ensures an inclusive and user-friendly experience for all participants.",
+  "visionVerseContent1": "This innovative application is designed to assist visually impaired individuals in recognizing bus numbers with ease and confidence. The app features a user-friendly interface, ensuring simple and intuitive navigation.",
+  "visionVerseContent2": "To enhance readability, the text is displayed in large, bold fonts. The application provides real-time recognition of bus numbers, utilizing advanced technology to ensure timely and accurate information.",
+  "visionVerseContent3": "The interface incorporates high-contrast colors to improve visibility, making it easier for users to distinguish elements on the screen. Additionally, the app offers high-quality audio feedback, delivering clear and precise information about bus numbers and other relevant details.",
+  "visionVerseContent4": "This application empowers visually impaired users by making public transportation more accessible and user-friendly."
+}

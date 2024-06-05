@@ -5,26 +5,21 @@ namespace Core\Helper;
 use Core\Helper\Logger\LogLevel;
 
 abstract class Logger {
-    private       $logFileHandle = null;
+    private       $logFileHandle = false;
 
     private string $logFilePath = '';
     private array $levels = [];
 
     public function __construct(string $logFilePath = __DIR__ . '/logs/app.log', array $levels = [LogLevel::DEBUG]) {
-        // Open the stream to the log file for appending
-        $this->logFileHandle = fopen($logFilePath, 'a');
-
         $this->logFilePath = $logFilePath;
         $this->levels = $levels;
-
-        if ($this->logFileHandle === false) {
-            throw new \RuntimeException("Failed to open log file: $logFilePath");
-        }
     }
 
     public function __destruct() {
         // Close the log file handle when the logger is no longer needed
-        fclose($this->logFileHandle);
+        if ($this->logFileHandle !== false){
+            fclose($this->logFileHandle);
+        }
     }
 
     /**
@@ -167,8 +162,11 @@ abstract class Logger {
         fwrite($this->logFileHandle, $logEntry);
     }
 
-    private function createLogHandle(){
-        $this->logFileHandle = fopen($this->logFileHandle, 'a');
+    private function createLogHandle(): void {
+        $this->logFileHandle = fopen($this->logFilePath, 'a');
+        if ($this->logFileHandle === false) {
+            throw new \RuntimeException("Failed to open log file: $this->logFilePath");
+        }
     }
 }
 

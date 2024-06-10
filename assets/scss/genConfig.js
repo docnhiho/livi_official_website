@@ -15,10 +15,11 @@ exports.list = {
     // "files/service/aiParking.scss":           "../css/service/aiParking.css",
     // "files/service/elp.scss":           "../css/service/elp.css",
     // "files/service/xtalab.scss":           "../css/service/xtalab.css",
-     "files/service/visionVerse.scss":           "../css/service/visionVerse.css",
+    // "files/service/visionVerse.scss":           "../css/service/visionVerse.css",
     // "files/recruitment/index.scss":           "../css/recruitment/index.css",
     // "files/policy/index.scss":           "../css/policy/index.css",
     // "files/company/index.scss":           "../css/company/index.css",
     // "files/termsOfUse/index.scss":           "../css/termsOfUse/index.css",
-     "files/pdfSynthetic/index.scss":           "../css/pdfSynthetic/index.css",
+    // "files/pdfSynthetic/index.scss":           "../css/pdfSynthetic/index.css",
+     "files/technology/lvIntelligence.scss":           "../css/technology/lvIntelligence.css"
 }

@@ -1133,7 +1133,7 @@ header {
 
           .header-item-menu {
             display: block;
-            margin-bottom: 7.5px;
+            margin-bottom: 10px;
 
             &.active {
               > .header-link-menu {
@@ -1146,11 +1146,19 @@ header {
 
             .header-submenu {
               margin-left: 10px;
+              margin-top: 10px;
               width: max-content;
 
               &-child {
                 margin-left: 10px;
+                margin-top: 10px;
                 width: max-content;
+              }
+              @include responsiveMin(768px){
+                margin-top: 0px;
+                &-child{
+                  margin-top: 0;
+                }
               }
             }
           }

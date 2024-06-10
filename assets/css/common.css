@@ -1388,7 +1388,7 @@ header .header-cover .header-main .header-menu-box .header-menu.active {
 }
 header .header-cover .header-main .header-menu-box .header-menu .header-item-menu {
   display: block;
-  margin-bottom: 7.5px;
+  margin-bottom: 10px;
 }
 header .header-cover .header-main .header-menu-box .header-menu .header-item-menu.active > .header-link-menu {
   font-size: 120%;
@@ -1396,11 +1396,21 @@ header .header-cover .header-main .header-menu-box .header-menu .header-item-men
 }
 header .header-cover .header-main .header-menu-box .header-menu .header-item-menu .header-submenu {
   margin-left: 10px;
+  margin-top: 10px;
   width: max-content;
 }
 header .header-cover .header-main .header-menu-box .header-menu .header-item-menu .header-submenu-child {
   margin-left: 10px;
+  margin-top: 10px;
   width: max-content;
+}
+@media only screen and (min-width: 768px) {
+  header .header-cover .header-main .header-menu-box .header-menu .header-item-menu .header-submenu {
+    margin-top: 0px;
+  }
+  header .header-cover .header-main .header-menu-box .header-menu .header-item-menu .header-submenu-child {
+    margin-top: 0;
+  }
 }
 header .header-cover .header-main .header-zoomText .zoomText-icon {
   user-select: none;

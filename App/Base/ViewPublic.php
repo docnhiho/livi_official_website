@@ -201,7 +201,7 @@ abstract class ViewPublic extends View {
 
     private function setDefaultData() {
         // For metadata
-        $this->metaData->author      = 'lightVision';
+        $this->metaData->author      = 'LightVision';
         $this->metaData->title       = 'Light Vision | AI solutions';
         $this->metaData->description = 'Company specializing in AI solutions and applications';
         $this->metaData->ogSitename  = 'Light Vision';

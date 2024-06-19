@@ -1320,7 +1320,20 @@ header {
     }
 
     @include responsiveMin(768px) {
-      padding: 15px 7.5px 70px 7.5px;
+      padding: 7.5px 15px;
+      &.textLevel-0{
+        padding-bottom: 50px;
+      }
+      &.textLevel-1{
+        padding-bottom: 70px;
+      }
+      &.textLevel-2{
+        padding-bottom: 100px;
+      }
+      &.textLevel-3{
+        padding-bottom: 110px;
+      }
+
       .header-main {
         position: relative;
 

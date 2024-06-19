@@ -711,21 +711,32 @@ function goToTop() {
 
         };
         this.zoomText = function (zoomIndex) {
+            const shrinkText = $('.header-zoomText .shrinkText');
+            const enlargeText = $('.header-zoomText .enlargeText');
+            const headerCover = $('.header-cover');
+            const aiParkingFeatureItem = $('.service-aiParking-feature-item');
+
             if (zoomIndex == 0) {
-                $('.header-zoomText .shrinkText').addClass('disabledIcon');
+                shrinkText.addClass('disabledIcon');
                 $('html').css('font-size', '0.875rem');
+                headerCover.addClass('textLevel-0').removeClass('textLevel-1 textLevel-2 textLevel-3');
             } else if (zoomIndex == 1) {
-                $('.header-zoomText .shrinkText').removeClass('disabledIcon');
+                shrinkText.removeClass('disabledIcon');
+                enlargeText.removeClass('disabledIcon');
                 $('html').css('font-size', '1rem');
-                $('.service-aiParking-feature-item').css('height', '300px');
+                aiParkingFeatureItem.css('height', '300px');
+                headerCover.addClass('textLevel-1').removeClass('textLevel-0 textLevel-2 textLevel-3');
             } else if (zoomIndex == 2) {
-                $('.header-zoomText .enlargeText').removeClass('disabledIcon');
+                shrinkText.removeClass('disabledIcon');
+                enlargeText.removeClass('disabledIcon');
                 $('html').css('font-size', '1.25rem');
-                $('.service-aiParking-feature-item').css('height', '350px');
+                aiParkingFeatureItem.css('height', '350px');
+                headerCover.addClass('textLevel-2').removeClass('textLevel-0 textLevel-1 textLevel-3');
             } else if (zoomIndex == 3) {
-                $('.header-zoomText .enlargeText').addClass('disabledIcon');
+                enlargeText.addClass('disabledIcon');
                 $('html').css('font-size', '1.5rem');
-                $('.service-aiParking-feature-item').css('height', '450px');
+                aiParkingFeatureItem.css('height', '450px');
+                headerCover.addClass('textLevel-3').removeClass('textLevel-0 textLevel-1 textLevel-2');
             }
         }
 

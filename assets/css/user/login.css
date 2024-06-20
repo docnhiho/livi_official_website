@@ -27,6 +27,14 @@
   border-radius: 20px;
   margin-bottom: 30px;
 }
+.login-page .login-mainContent .logIn-form-main {
+  position: relative;
+}
+.login-page .login-mainContent .logIn-form-main .showPw {
+  position: absolute;
+  top: 67px;
+  right: 10px;
+}
 .login-page .login-mainContent .logIn-form .login-btn {
   font-size: 16px;
   margin-right: 50px;

@@ -92,6 +92,11 @@
         $('.login-page .login-mainContent .login-btn').click(function () {
             self.login();
         });
+        $('.login-page .login-mainContent .showPw').click(function () {
+            var passwordField = $('#login-page-password');
+            var type = passwordField.attr('type') === 'password' ? 'text' : 'password';
+            passwordField.attr('type', type);
+        });
     };
     $(document).ready(function () {
         getTrans(['notification', 'user'])

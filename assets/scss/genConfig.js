@@ -2,10 +2,11 @@ exports.list = {
     "files/common.scss":                  "../css/common.css",
     // "files/errors/notFound.scss":         "../css/errors/notFound.css",
     // "files/user/register.scss":           "../css/user/register.css",
-    // "files/user/login.scss":              "../css/user/login.css",
+     "files/user/login.scss":              "../css/user/login.css",
     // "files/user/profile.scss":            "../css/user/profile.css",
     // "files/user/index.scss":              "../css/user/index.css",
     // "files/user/profileNotFound.scss":    "../css/user/profileNotFound.css",
+    // "files/user/resetPass.scss":    "../css/user/resetPass.css",
     // "files/admin/common.scss":            "../css/admin/common.css",
     // "files/admin/dashboard.scss":         "../css/admin/dashboard.css",
     // "files/admin/settingParam.scss":      "../css/admin/settingParam.css",
@@ -21,5 +22,5 @@ exports.list = {
     // "files/company/index.scss":           "../css/company/index.css",
     // "files/termsOfUse/index.scss":           "../css/termsOfUse/index.css",
     // "files/pdfSynthetic/index.scss":           "../css/pdfSynthetic/index.css",
-     "files/technology/lvIntelligence.scss":           "../css/technology/lvIntelligence.css"
+    // "files/technology/lvIntelligence.scss":           "../css/technology/lvIntelligence.css"
 }

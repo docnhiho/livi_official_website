@@ -1,12 +1,12 @@
 {{domain_name|html}}
-Reset password
+{{user.resetPw||trans}}
 
-Hello {{user_name}}.
+{{user.resetPwHi||trans}} {{user_name}}.
 
-We received a request to reset the password for your account
-To reset your password reset, please visit the following link from your browser.
+{{user.resetMailReason||trans}}
+{{user.resetMailPlainClick||trans}}
 {{link|html}}
 
-If you do not need to reset the password for your account, please ignore this email.
+{{user.resetMailCancel||trans}}
 
-Best regards!
+{{user.resetMailBestRegards||trans}}

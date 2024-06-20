@@ -9,6 +9,7 @@ use App\Model\ResetPassModel as ResetPassModel;
 use App\Helper\TemplateUtil as TemplateUtil;
 use App\Config\Routes as Routes;
 use App\Config\Mail as MailConfig;
+use App\Helper\LangUtil;
 
 class UserAPIController extends \App\Base\Controller\APIController {
 
@@ -54,7 +55,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
 
                 //Content
                 $mail->isHTML(true);
-                $mail->Subject = 'Đặt lại mật khẩu';
+                $mail->Subject = 'Reset Password';
                 $mail->Body = $templateUtil->getFromTemplateFile('user/email-reset-pass.html', [
                     'domain_name' => $domainName,
                     'user_name'   => $userModel->fieldName->getValue(),
@@ -68,7 +69,7 @@ class UserAPIController extends \App\Base\Controller\APIController {
 
                 $mail->send();
             } catch (\Exception $ex) {
-
+                var_dump($ex);
                 $this->api->setNG(LangUtil::trans('notification.userAPIUnableToSendAuthenticationInfo'));
             }
         }

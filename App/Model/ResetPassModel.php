@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use App\Model\UserModel as UserModel;
+use App\Helper\LangUtil;
 
 class ResetPassModel extends \App\Base\Model {
 

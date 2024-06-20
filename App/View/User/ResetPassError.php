@@ -8,8 +8,8 @@ class ResetPassError extends \App\Base\ViewPublic{
     public $errors = [];
 
     protected function init() {
-        $this->metaData->addCSS(MetaData::ASSET_FOLDER . 'css/user/resetPassError.min.css');
-        $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/user/resetPassError.js');
+        $this->metaData->addCSS(MetaData::ASSET_FOLDER . 'css/user/resetPass.min.css');
+        $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/user/resetPass.js');
     }
 
     protected function renderMain() {

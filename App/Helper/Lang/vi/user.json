@@ -53,5 +53,11 @@
   "resetPwNewPwRepeat": "Lặp lại mật khẩu",
   "resetPwOKBtn": "Xác nhận",
   "resetSuccessful": "Mật khẩu của bạn đã được thay đổi thành công.",
-  "resetMoveToLogin": "Đi đến trang đăng nhập"
+  "resetMoveToLogin": "Đi đến trang đăng nhập",
+  "resetMailReason": "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.",
+  "resetMailClick": "Để đặt lại mật khẩu của bạn, vui lòng nhấp vào nút bên dưới.",
+  "resetMailOtherWayToClick": "Hoặc truy cập liên kết sau từ trình duyệt của bạn.",
+  "resetMailCancel": "Nếu bạn không cần đặt lại mật khẩu cho tài khoản của mình, vui lòng bỏ qua email này.",
+  "resetMailPlainClick": "Để đặt lại mật khẩu của bạn, vui lòng truy cập liên kết sau từ trình duyệt của bạn.",
+  "resetMailBestRegards": "Trân trọng!"
 }

@@ -53,5 +53,11 @@
   "resetPwNewPwRepeat": "비밀번호 반복",
   "resetPwOKBtn": "확인하다",
   "resetSuccessful": "귀하의 비밀번호가 성공적으로 변경되었습니다.",
-  "resetMoveToLogin": "로그인 페이지로 이동"
+  "resetMoveToLogin": "로그인 페이지로 이동",
+  "resetMailReason": "귀하의 계정 비밀번호 재설정 요청을 받았습니다.",
+  "resetMailClick": "비밀번호를 재설정하려면 아래 버튼을 클릭하십시오.",
+  "resetMailOtherWayToClick": "또는 브라우저에서 다음 링크를 방문하십시오.",
+  "resetMailCancel": "계정의 비밀번호를 재설정할 필요가 없으면 이 이메일을 무시하십시오.",
+  "resetMailPlainClick": "비밀번호를 재설정하려면 브라우저에서 다음 링크를 방문하십시오.",
+  "resetMailBestRegards": "감사합니다!"
 }

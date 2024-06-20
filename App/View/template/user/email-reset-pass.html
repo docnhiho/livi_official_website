@@ -1,21 +1,21 @@
 <div style="padding: 15px; text-align: center; background-color: #5C8FFF; background: linear-gradient(#5C8FFF, #916CFF)">
     <h1>{{domain_name}}</h1>
-    <p>Reset password</p>
+    <p>{{user.resetPw||trans}}</p>
 </div>
 <div style="margin-top: 15px;">
-    Hello <b>{{user_name}}</b>
+    {{user.resetPwHi||trans}} <b>{{user_name}}</b>
     <br>
     <br>
-    <p>We received a request to reset the password for your account</p>
-    <p>To reset your password, please click the button below</p>
-    <a href="{{link}}" title="Reset password" style="display: inline-block; background-color: #7fb0f9; padding: 7.5px 15px; border-radius: 5px;">Reset password</a>
+    <p>{{user.resetMailReason||trans}}</p>
+    <p>{{user.resetMailClick||trans}}</p>
+    <a href="{{link}}" title="Reset password" style="display: inline-block; background-color: #7fb0f9; padding: 7.5px 15px; border-radius: 5px;">{{user.resetPw||trans}}</a>
 
-    <p>Or visit the following link from your browser.</p>
+    <p>{{user.resetMailOtherWayToClick||trans}}</p>
     <a href="{{link}}" title="Đặt lại mật khẩu">{{link}}</a>
 
     <br>
     <br>
-    <p>If you do not need to reset the password for your account, please ignore this email.</p>
+    <p>{{user.resetMailCancel||trans}}</p>
 
-    Best regards!
+    {{user.resetMailBestRegards||trans}}
 </div>

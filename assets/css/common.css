@@ -1318,6 +1318,12 @@ header .header-cover .header-main .header-logo-area .header-logo {
   height: 50px;
   width: auto;
 }
+header .header-cover .header-main .header-logo-area .header-logo.mobile-show-logo {
+  display: block;
+}
+header .header-cover .header-main .header-logo-area .header-logo.desktop-show-logo {
+  display: none;
+}
 @media only screen and (max-width: 470px) {
   header .header-cover .header-main .header-logo-area .header-logo {
     height: 30px;
@@ -1493,6 +1499,9 @@ header .header-cover .header-main .header-info {
   display: inline-flex;
   align-items: center;
 }
+header .header-cover .header-main .header-info .header-user-area {
+  font-size: 1rem;
+}
 @media only screen and (max-width: 768px) {
   header .header-cover .header-main .header-info .header-user-area .mobile-hide {
     display: none;
@@ -1565,6 +1574,12 @@ header .header-cover .header-main .header-info .header-user-area .header-userIco
     position: relative;
     /* menu */
     /*infoUSer */
+  }
+  header .header-cover .header-main .header-logo-area .header-logo.mobile-show-logo {
+    display: none;
+  }
+  header .header-cover .header-main .header-logo-area .header-logo.desktop-show-logo {
+    display: block;
   }
   header .header-cover .header-main .header-menu-box {
     position: absolute;

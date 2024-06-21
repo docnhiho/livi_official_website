@@ -1050,6 +1050,12 @@ header {
           display: block;
           height: 50px;
           width: auto;
+          &.mobile-show-logo{
+            display: block;
+          }
+          &.desktop-show-logo{
+            display: none;
+          }
           @include responsiveMax(470px) {
             height: 30px;
           }
@@ -1337,7 +1343,16 @@ header {
       .header-main {
         position: relative;
 
-
+        .header-logo-area{
+          .header-logo{
+            &.mobile-show-logo{
+              display: none;
+            }
+            &.desktop-show-logo{
+              display: block;
+            }
+          }
+        }
         /* menu */
 
         .header-menu-box {

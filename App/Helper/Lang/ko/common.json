@@ -31,13 +31,13 @@
   "logoutBtn": "로그아웃",
   "notFound": "존재하지 않는 페이지입니다.",
   "notFoundBackHome": "홈페이지로 돌아갑니다.",
-  "menuTechnologyLvIntelligence": "LV 인텔리전스",
-  "menuTechnologyIrEngine": "IR 엔진",
+  "menuTechnologyLvIntelligence": "LV Intelligence",
+  "menuTechnologyIrEngine": "IR engine",
   "menuAddNews": "소식",
   "menuBZItems": "BZ Items",
   "menuLiviLife": "LIVI life",
   "menuNotice": "공지사항",
-  "menuPdfSynthetic": "PDF 합성",
+  "menuPdfSynthetic": "서비스 자료",
   "goToTop": "위로",
   "timeSecond": "초"
 }

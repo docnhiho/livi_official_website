@@ -60,3 +60,12 @@ $main-color-text-dark: #000080;
     padding: 30px 15px;
 
 }
+
+@mixin strokeText($textColor, $strokeColor, $strokeWidth){
+    color: $textColor;
+    text-shadow:
+            #{-$strokeWidth}px #{-$strokeWidth}px 0 $strokeColor,
+            #{$strokeWidth}px #{-$strokeWidth}px 0 $strokeColor,
+            #{-$strokeWidth}px  #{$strokeWidth}px 0 $strokeColor,
+            #{$strokeWidth}px  #{$strokeWidth}px 0 $strokeColor;
+}

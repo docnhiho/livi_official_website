@@ -1432,8 +1432,9 @@ header .header-cover .header-main .header-zoomText .zoomText-icon.disabledIcon {
   }
 }
 header .header-cover .header-main .header-lang {
-  height: 40px;
-  width: 40px;
+  position: relative;
+  padding: 7.5px 15px;
+  border: 1px solid #ccc;
 }
 header .header-cover .header-main .header-lang img {
   display: block;
@@ -1441,66 +1442,45 @@ header .header-cover .header-main .header-lang img {
   height: 100%;
 }
 header .header-cover .header-main .header-lang .translate-icon {
-  font-size: 2rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  user-select: none;
 }
 header .header-cover .header-main .header-lang .lang-area {
-  position: relative;
-  height: 120px;
-  background: #ccc;
+  position: absolute;
+  width: max-content;
+  right: 0;
+  top: 100%;
+  padding: 7.5px 15px;
+  margin-top: 1px;
+  background: #eee;
   border-radius: 15px;
+  border: 1px solid #ccc;
   z-index: 999;
 }
 header .header-cover .header-main .header-lang .lang-area .lang-item {
-  position: absolute;
-  left: 5px;
+  display: block;
 }
 header .header-cover .header-main .header-lang .lang-area .lang-item img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
   width: 30px;
   height: 30px;
 }
-header .header-cover .header-main .header-lang .lang-area .lang-item.en {
-  top: 10px;
-}
-header .header-cover .header-main .header-lang .lang-area .lang-item.ko {
-  top: 45px;
-}
-header .header-cover .header-main .header-lang .lang-area .lang-item.vi {
-  top: 80px;
+header .header-cover .header-main .header-lang .lang-area .lang-item .lang-item-text {
+  display: inline-block;
+  vertical-align: middle;
 }
 @media only screen and (max-width: 470px) {
-  header .header-cover .header-main .header-lang {
-    height: 30px;
-    width: 30px;
-  }
-  header .header-cover .header-main .header-lang .translate-icon {
-    font-size: 1.5rem;
-  }
-  header .header-cover .header-main .header-lang .lang-area {
-    height: 92px;
-  }
-  header .header-cover .header-main .header-lang .lang-area .lang-item {
-    left: 3px;
-  }
   header .header-cover .header-main .header-lang .lang-area .lang-item img {
     width: 24px;
     height: 24px;
-  }
-  header .header-cover .header-main .header-lang .lang-area .lang-item.en {
-    top: 5px;
-  }
-  header .header-cover .header-main .header-lang .lang-area .lang-item.ko {
-    top: 34px;
-  }
-  header .header-cover .header-main .header-lang .lang-area .lang-item.vi {
-    top: 63px;
   }
 }
 header .header-cover .header-main .header-info {
   display: inline-flex;
   align-items: center;
-}
-header .header-cover .header-main .header-info .header-user-area {
-  font-size: 1rem;
 }
 @media only screen and (max-width: 768px) {
   header .header-cover .header-main .header-info .header-user-area .mobile-hide {

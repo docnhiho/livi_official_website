@@ -760,6 +760,7 @@ function goToTop() {
         $('.header-lang .translate-icon').click(function () {
             $('.header-lang .lang-area').toggleClass('hide');
         });
+        $('.header-lang .header-lang-current').html(langSelected.toUpperCase());
 
         //menu
         $('.header-menu-box .header-menu-btnshow').click(function () {

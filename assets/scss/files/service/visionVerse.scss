@@ -1,16 +1,6 @@
 @import "../../_common.scss";
 
-
 .visionVerse{
-  &-item{
-    margin-bottom: 50px;
-    @include responsiveMin(768px){
-      margin-bottom: 70px;
-    }
-    @include responsiveMin(992px){
-      margin-bottom: 100px;
-    }
-  }
   &-banner{
     &-main{
       img{

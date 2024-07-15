@@ -1,11 +1,6 @@
 @import "../../_common.scss";
 
 .elp {
-
-  &-item {
-    margin-bottom: 100px;
-  }
-
   &-banner {
     padding-top: 50px;
     padding-bottom: 30px;
@@ -38,15 +33,12 @@
         margin-top: 50px;
         margin-bottom: 50px;
         margin-left: 50px;
-
       }
     }
 
     &-item-right {
       padding-bottom: 100px;
-      &-slideImg {
-
-      }
+      &-slideImg {}
 
       &-slideBar {
         text-align: center;

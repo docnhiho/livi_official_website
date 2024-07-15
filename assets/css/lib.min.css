@@ -113,6 +113,10 @@
     content: "\f02b";
 }
 
+.myicon-arrow-right:before {
+    content: "\f356";
+}
+
 .myicon-chevron-left:before {
     content: "\f053";
 }

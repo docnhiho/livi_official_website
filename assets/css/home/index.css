@@ -74,9 +74,6 @@
 .home .home-service .home-service-item {
   margin-bottom: 100px;
 }
-.home .home-achievement {
-  margin-bottom: 100px;
-}
 @keyframes openBox {
   0% {
     transform: rotateX(120deg);
@@ -105,9 +102,6 @@
 }
 .home .home-achievement .home-achievement-box .home-achievement-item.delay {
   animation-delay: 0.8s;
-}
-.home .home-coreValue {
-  padding-bottom: 90px;
 }
 .home .home-coreValue .home-coreValue-list {
   background-color: #1A2B6D;
@@ -162,17 +156,16 @@
 }
 .home .home-partner {
   background: #8db3d3;
-  margin-bottom: 100px;
 }
-.home .home-partner .home-partner-hidderOverflow {
+.home .home-partner .home-partner-hiddenOverflow {
   overflow: hidden;
 }
-.home .home-partner .home-partner-hidderOverflow .home-partner-list {
+.home .home-partner .home-partner-hiddenOverflow .home-partner-list {
   display: flex;
   flex-wrap: nowrap;
   transition-duration: 0.6s;
 }
-.home .home-partner .home-partner-hidderOverflow .home-partner-list .home-partner-item {
+.home .home-partner .home-partner-hiddenOverflow .home-partner-list .home-partner-item {
   display: flex;
   flex: 0 0 50%;
   flex-direction: column;
@@ -182,17 +175,17 @@
   margin-bottom: 30px;
 }
 @media only screen and (min-width: 768px) {
-  .home .home-partner .home-partner-hidderOverflow .home-partner-list .home-partner-item {
+  .home .home-partner .home-partner-hiddenOverflow .home-partner-list .home-partner-item {
     flex: 0 0 25%;
   }
 }
-.home .home-partner .home-partner-hidderOverflow .home-partner-list .home-partner-item .home-partner-item-logo {
+.home .home-partner .home-partner-hiddenOverflow .home-partner-list .home-partner-item .home-partner-item-logo {
   width: 70%;
   margin-right: auto;
   margin-left: auto;
   padding: 7.5px 15px;
 }
-.home .home-partner .home-partner-hidderOverflow .home-partner-list .home-partner-item .home-partner-item-name {
+.home .home-partner .home-partner-hiddenOverflow .home-partner-list .home-partner-item .home-partner-item-name {
   font-weight: 600;
 }
 

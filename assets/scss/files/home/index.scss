@@ -84,7 +84,6 @@
   .home-service {
     .home-service-item {
       margin-bottom: 100px;
-
       .home-service-btn {
       }
     }
@@ -92,7 +91,6 @@
 
 
   .home-achievement {
-    margin-bottom: 100px;
     @include keyFrames(openBox) {
       0% {
         transform: rotateX(120deg);
@@ -129,8 +127,6 @@
   }
 
   .home-coreValue {
-    padding-bottom: 90px;
-
     .home-coreValue-list {
       background-color: $main-color-dark;
       border-radius: 20px;
@@ -191,9 +187,8 @@
 
   .home-partner {
     background: $main-bg-light;
-    margin-bottom: 100px;
 
-    .home-partner-hidderOverflow {
+    .home-partner-hiddenOverflow {
       overflow: hidden;
 
       .home-partner-list {

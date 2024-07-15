@@ -13,7 +13,7 @@ exports.list = {
     // "files/admin/user.scss":              "../css/admin/user.css",
     // "files/home/index.scss":              "../css/home/index.css",
     // "files/contact/index.scss":           "../css/contact/index.css",
-     "files/service/aiParking.scss":           "../css/service/aiParking.css",
+    // "files/service/aiParking.scss":           "../css/service/aiParking.css",
     // "files/service/elp.scss":           "../css/service/elp.css",
     // "files/service/xtalab.scss":           "../css/service/xtalab.css",
     // "files/service/visionVerse.scss":           "../css/service/visionVerse.css",
@@ -23,4 +23,5 @@ exports.list = {
     // "files/termsOfUse/index.scss":           "../css/termsOfUse/index.css",
     // "files/pdfSynthetic/index.scss":           "../css/pdfSynthetic/index.css",
     // "files/technology/lvIntelligence.scss":           "../css/technology/lvIntelligence.css"
+     "files/technology/irEngine.scss":           "../css/technology/irEngine.css"
 }

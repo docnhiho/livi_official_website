@@ -4,28 +4,28 @@
 }
 .irEngine-banner-main {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: flex-end;
 }
 .irEngine-banner-main-text {
-  display: inline-block;
-  vertical-align: middle;
-  width: 50%;
-  padding-left: 10px;
-  padding-right: 10px;
   color: #fff;
+  min-height: 200px;
 }
 .irEngine-banner-main-img {
-  display: inline-block;
-  vertical-align: middle;
   border-radius: 50em;
   overflow: hidden;
+  min-width: 200px;
   box-shadow: 0px 0px 10px 4px #1A2B6D;
-  width: 50%;
   margin: 10px;
 }
 .irEngine-banner-main-img img {
   width: 100%;
+}
+@media only screen and (min-width: 597px) {
+  .irEngine-banner-main {
+    flex-direction: row;
+  }
 }
 @media only screen and (min-width: 768px) {
   .irEngine-banner-main-text {
@@ -77,9 +77,9 @@
   padding: 7.5px 15px;
 }
 .irEngine-tf-idf-main-conclusion {
-  border-radius: 50em;
+  border-radius: 30px;
   margin: 30px;
-  padding: 40px;
+  padding: 30px;
 }
 @media only screen and (min-width: 597px) {
   .irEngine-tf-idf-main-img {

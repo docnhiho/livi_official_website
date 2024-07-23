@@ -9,7 +9,8 @@ class Lang extends \Core\Config\Lang{
         return [
             'en',
             'ko',
-            'vi'
+            'vi',
+            'rus'
         ];
     }
 }

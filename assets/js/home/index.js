@@ -9,6 +9,8 @@
         let partnerList;
         let partnerListSelector = $('.home-partner .home-partner-list');
         let langSelected = $('#pageSetting').data('lang');
+
+        let langPartner = (langSelected === 'ko') ? langSelected : "en";
         this.ajaxUtil
             .setUrl(partnerPath)
             .setMethod('get')
@@ -31,7 +33,7 @@
                     '                             class="home-partner-item-logo-img"' +
                     '                        />' +
                     '                    </div>' +
-                    '                    <p class="home-partner-item-name textColor-dark ">' + partnerList[i][langSelected] + '</p>' +
+                    '                    <p class="home-partner-item-name textColor-dark ">' + partnerList[i][langPartner] + '</p>' +
                     '                </div>');
             }
         }

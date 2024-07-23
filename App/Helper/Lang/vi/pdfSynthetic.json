@@ -1,9 +1,10 @@
 {
   "EnVersion": "Phiên bản tiếng Anh",
   "ViVersion": "Phiên bản tiếng Việt",
-  "aiParkingContent1": "Ứng dụng bãi đậu xe dựa trên công nghệ AI này cách mạng hóa cách mà tài xế tìm và sử dụng chỗ đậu xe. Ứng dụng tự động tìm chỗ trống để đỗ xe, đảm bảo trải nghiệm dễ dàng cho người dùng.",
-  "aiParkingContent2": "Nó có tính năng xác thực xe ra vào bãi đỗ xe tự động, cung cấp quyền truy cập liền mạch vào các cơ sở đậu xe. Ngoài ra, ứng dụng tự động tính hóa đơn, giúp quy trình thanh toán trở nên dễ dàng hơn.",
-  "aiParkingContent3": "Ứng dụng còn bao gồm các tính năng bảo mật tiên tiến để phát hiện đỗ xe trái phép, nâng cao an ninh và tuân thủ quy định. Giải pháp toàn diện này làm cho việc đậu xe trở nên hiệu quả, an toàn và tiện lợi hơn cho tất cả người dùng.",
+  "aiParkingContent1": "AI Parking là dịch vụ chia sẻ chỗ đậu xe dựa trên AI với CCTV, cách mạng hóa cách mà người lái xe tìm và sử dụng chỗ đậu xe.",
+  "aiParkingContent2": "Nó cũng tạo điều kiện thuận lợi cho việc vào và ra khỏi bãi đậu xe thông qua xác thực xe tự động, và đơn giản hóa quy trình thanh toán bằng cách tự động tính phí đậu xe.",
+  "aiParkingContent3": "Các tính năng bảo mật nâng cao để phát hiện đậu xe trái phép cũng được bao gồm, tăng cường an toàn và tuân thủ.",
+  "aiParkingContent4": "Giải pháp AI Parking này mang đến trải nghiệm đậu xe hiệu quả, an toàn và tiện lợi hơn cho tất cả người dùng.",
   "xtalabContent1": "XTALAB là một ứng dụng tiên tiến cho Phân tích Hình ảnh TEM, sử dụng công nghệ AI tiên tiến. Với khả năng dự đoán nhóm không gian của tinh thể sử dụng SADPs với độ chính xác trên 92%, XTALAB nổi bật trong lĩnh vực phân tích hình ảnh kính hiển vi.",
   "xtalabContent2": "Ứng dụng có thể tạo ra hình ảnh giống SADP tổng hợp từ các tệp CIF và biến đổi hình ảnh giống SADP tổng hợp (hoặc mô phỏng) thành các biểu diễn thực tế hơn. XTALAB cung cấp các giao diện đơn giản và toàn diện, cho phép người dùng dễ dàng khai thác các thuật toán AI mạnh mẽ của nó. Các thuật toán này, được gắn nhãn XTALABTM, có thể mở rộng để giải quyết các thách thức nghiên cứu trong nhiều lĩnh vực khác nhau.",
   "xtalabContent3": "Đối với phân tích hình ảnh kính hiển vi thường yêu cầu chuyên môn và thời gian phân tích dài, XTALAB cung cấp một giải pháp nhanh chóng và hiệu quả, giảm đáng kể thời gian cần thiết cho phân tích chính xác.",

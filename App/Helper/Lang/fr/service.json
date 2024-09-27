@@ -70,7 +70,7 @@
   "xtalabFeatureItemContent2HTML": "XTALAB<sup>TM</sup> peut générer des images synthétiques de type SADP à partir de fichiers CIF.",
   "xtalabFeatureItemContent3HTML": "XTALAB<sup>TM</sup> peut rendre les images de type SADP plus réalistes à partir d'images SADP synthétiques (ou simulées).",
   "xtalabFeatureItemContent4HTML": "XTALAB<sup>TM</sup> offre des interfaces simples et complètes pour utiliser des algorithmes d'IA dédiés.",
-  "xtalabFeatureItemContent5HTML": "Les algorithmes d’IA composant XTALAB<sup>TM</sup> peuvent être facilement étendus pour résoudre des problèmes dans divers domaines de recherche.”,
+  "xtalabFeatureItemContent5HTML": "Les algorithmes d’IA composant XTALAB<sup>TM</sup> peuvent être facilement étendus pour résoudre des problèmes dans divers domaines de recherche.",
   "xtalabType": "Nous offrons des solutions basées sur l'IA pour l'analyse des structures cristallines des matériaux sous deux formats différents.",
   "xtalabTypeContent1": "La solution autonome est idéale pour les grandes entreprises recherchant une analyse de données sécurisée et le traitement de vastes ensembles de données.",
   "xtalabTypeContent2": "La solution basée sur le web est adaptée à l'analyse de volumes de données plus petits, ce qui la rend idéale pour les chercheurs individuels dans les écoles et les instituts de recherche.",
@@ -101,7 +101,7 @@
   "visionVerseBenefitItemContent5": "Conçu spécifiquement pour répondre aux besoins des personnes malvoyantes, améliorant ainsi leur trajet quotidien et leur qualité de vie globale.",
   "visionVerseBenefitItemContent6": "Économisez de l'argent en utilisant les transports en commun plutôt que des alternatives plus coûteuses comme les taxis.",
   "visionVerseBenefitItemContent7": "Réduisez votre empreinte carbone en utilisant les transports en commun, contribuant ainsi à diminuer les émissions et à préserver une planète plus saine.",
-  "visionVerseFeedbackHeader": "Que disent les utilisateurs de Vision Verse?"
+  "visionVerseFeedbackHeader": "Que disent les utilisateurs de Vision Verse?",
   "visionVerseFeedbackName1": "Kim Young-soo",
   "visionVerseFeedbackName2": "Park Ji-hyu",
   "visionVerseFeedbackName3": "Lee Min-ho",
@@ -125,5 +125,5 @@
   "visionVerseFeedbackContent9": "J'aime l'aspect écologique de cette application. Grâce à elle, j'utilise davantage les transports en commun, ce qui m'aide à réduire mon empreinte carbone.",
   "visionVerseFeedbackContent10": "L'assistance vocale de l'application est fantastique. Elle annonce clairement le numéro du bus, ce qui est extrêmement utile pour les utilisateurs malvoyants comme moi.",
   "visionVerseFeedbackContent11": "Cette application m'a donné un nouveau sentiment de liberté. Je peux voyager de manière indépendante sans craindre de manquer mon bus.",
-  "visionVerseFeedbackContent12": "La commodité de cette application est incomparable. Elle est précise, facile à utiliser et a considérablement amélioré mes trajets quotidiens.",
+  "visionVerseFeedbackContent12": "La commodité de cette application est incomparable. Elle est précise, facile à utiliser et a considérablement amélioré mes trajets quotidiens."
 }

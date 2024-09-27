@@ -153,7 +153,7 @@
 
     };
     $(document).ready(function () {
-        getTrans(['service', 'notification'])
+        getTrans(['service', 'notification','user'])
             .then(function (result) {
                 new user(result.data);
             })

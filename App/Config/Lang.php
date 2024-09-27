@@ -10,7 +10,8 @@ class Lang extends \Core\Config\Lang{
             'en',
             'ko',
             'vi',
-            'rus'
+            'rus',
+            'fr'
         ];
     }
 }
